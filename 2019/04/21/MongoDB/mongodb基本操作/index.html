@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文主要介绍mongodb的一些基本操作，如创建、更新、查找、删除记录和创建索引。 1. 安装MongoDB安装可以参考前两篇文章，分别介绍了在Windows和Ubuntu上安装的步骤。 使用mongod启动MongoDB 123456789$.&#x2F;mongodTue Sep 11 21:55:36…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MongoDB基本操作">
+<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/index.html">
+<meta property="og:site_name" content="Zong&#39;s Blog">
+<meta property="og:description" content="本文主要介绍mongodb的一些基本操作，如创建、更新、查找、删除记录和创建索引。 1. 安装MongoDB安装可以参考前两篇文章，分别介绍了在Windows和Ubuntu上安装的步骤。 使用mongod启动MongoDB 123456789$.&#x2F;mongodTue Sep 11 21:55:36…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
+<meta property="article:modified_time" content="2022-02-19T14:21:30.827Z">
+<meta property="article:author" content="Zong">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/","path":"2019/04/21/MongoDB/mongodb基本操作/","title":"MongoDB基本操作"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MongoDB基本操作 | Zong's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Zong's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">鎶€鏈崥瀹?</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85MongoDB"><span class="nav-number">1.</span> <span class="nav-text">1. 安装MongoDB</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E8%BF%9E%E6%8E%A5%E5%88%B0MongoDB"><span class="nav-number">2.</span> <span class="nav-text">2. 连接到MongoDB</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA%E6%95%B0%E6%8D%AE%E5%BA%93%E6%88%96%E9%9B%86%E5%90%88%EF%BC%88%E8%A1%A8%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">3. 创建数据库或集合（表）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%8F%92%E5%85%A5%E6%95%B0%E6%8D%AE"><span class="nav-number">4.</span> <span class="nav-text">4. 插入数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E6%9B%B4%E6%96%B0%E6%95%B0%E6%8D%AE"><span class="nav-number">5.</span> <span class="nav-text">5. 更新数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E6%9F%A5%E8%AF%A2%E6%95%B0%E6%8D%AE"><span class="nav-number">6.</span> <span class="nav-text">6. 查询数据</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-%E6%9F%A5%E8%AF%A2%E9%9B%86%E5%90%88users%E7%9A%84%E6%89%80%E6%9C%89%E6%95%B0%E6%8D%AE"><span class="nav-number">6.1.</span> <span class="nav-text">6.1 查询集合users的所有数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-2-%E6%9F%A5%E8%AF%A2username%E4%B8%BAgoogle%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="nav-number">6.2.</span> <span class="nav-text">6.2 查询username为google的数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-3-%E6%9F%A5%E8%AF%A2username%E9%95%BF%E5%BA%A6%E5%B0%8F%E4%BA%8E%E7%AD%89%E4%BA%8E2%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="nav-number">6.3.</span> <span class="nav-text">6.3 查询username长度小于等于2的数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-4-%E6%9F%A5%E8%AF%A2%E5%8C%85%E5%90%ABusername%E5%AD%97%E6%AE%B5%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="nav-number">6.4.</span> <span class="nav-text">6.4 查询包含username字段的数据</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-%E5%88%A0%E9%99%A4%E6%95%B0%E6%8D%AE"><span class="nav-number">7.</span> <span class="nav-text">7. 删除数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#8-%E7%B4%A2%E5%BC%95"><span class="nav-number">8.</span> <span class="nav-text">8. 索引</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#8-1-%E6%9F%A5%E7%9C%8B%E9%9B%86%E5%90%88users%E6%89%80%E6%9C%89%E7%B4%A2%E5%BC%95%EF%BC%8C%E9%BB%98%E8%AE%A4-id%E6%98%AF%E4%B8%BB%E9%94%AE%E5%B9%B6%E8%87%AA%E5%8A%A8%E5%88%9B%E5%BB%BA%E3%80%82"><span class="nav-number">8.1.</span> <span class="nav-text">8.1 查看集合users所有索引，默认_id是主键并自动创建。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-2-%E4%BD%BF%E7%94%A8db-tablename-ensureIndex-column-%E5%91%BD%E4%BB%A4%E5%88%9B%E5%BB%BA%E7%B4%A2%E5%BC%95"><span class="nav-number">8.2.</span> <span class="nav-text">8.2 使用db.tablename.ensureIndex(column)命令创建索引</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-3-%E4%BD%BF%E7%94%A8db-tablename-dropIndex-column-%E5%91%BD%E4%BB%A4%E5%88%A0%E9%99%A4%E7%B4%A2%E5%BC%95"><span class="nav-number">8.3.</span> <span class="nav-text">8.3 使用db.tablename.dropIndex(column)命令删除索引</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-4-%E4%BD%BF%E7%94%A8db-tablename-ensureIndex-column-unique-true-%E5%91%BD%E4%BB%A4%E5%88%9B%E5%BB%BA%E5%94%AF%E4%B8%80%E7%B4%A2%E5%BC%95"><span class="nav-number">8.4.</span> <span class="nav-text">8.4 使用db.tablename.ensureIndex({column},{unique:true})命令创建唯一索引</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#9-%E5%B8%AE%E5%8A%A9"><span class="nav-number">9.</span> <span class="nav-text">9. 帮助</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#9-1-help-%E6%89%80%E6%9C%89%E5%8F%AF%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="nav-number">9.1.</span> <span class="nav-text">9.1 help - 所有可用命令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-2-db-help-%E6%98%BE%E7%A4%BAdb%E5%B8%AE%E5%8A%A9"><span class="nav-number">9.2.</span> <span class="nav-text">9.2 db.help() - 显示db帮助</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-3-db-collection-help-%E6%98%BE%E7%A4%BAcollection%E5%B8%AE%E5%8A%A9"><span class="nav-number">9.3.</span> <span class="nav-text">9.3 db.collection.help() - 显示collection帮助</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-4-db-collection-function-help-%E6%98%BE%E7%A4%BAfunction%E5%B8%AE%E5%8A%A9"><span class="nav-number">9.4.</span> <span class="nav-text">9.4 db.collection.function.help() - 显示function帮助</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Zong</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">167</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Zong">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Zong's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MongoDB基本操作 | Zong's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MongoDB基本操作
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2019-04-21 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-21T00:00:00+08:00">2019-04-21</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/MongoDB/" itemprop="url" rel="index"><span itemprop="name">MongoDB</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文主要介绍mongodb的一些基本操作，如创建、更新、查找、删除记录和创建索引。</p>
+<h2 id="1-安装MongoDB"><a href="#1-安装MongoDB" class="headerlink" title="1. 安装MongoDB"></a>1. 安装MongoDB</h2><p>安装可以参考前两篇文章，分别介绍了在Windows和Ubuntu上安装的步骤。</p>
+<p>使用<code>mongod</code>启动MongoDB</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$./mongod</span><br><span class="line">Tue Sep 11 21:55:36 [initandlisten] MongoDB starting :</span><br><span class="line">pid=72280 port=27017 dbpath=/data/db/ 64-bit host=Yongs-MacBook-Air.local</span><br><span class="line">Tue Sep 11 21:55:36 [initandlisten] db version v2.0.7, pdfile version 4.5</span><br><span class="line">Tue Sep 11 21:55:36 [initandlisten] options: &#123;&#125;</span><br><span class="line">Tue Sep 11 21:55:36 [initandlisten] journal dir=/data/db/journal</span><br><span class="line">Tue Sep 11 21:55:36 [initandlisten] recover : no journal files present, no recovery needed</span><br><span class="line">Tue Sep 11 21:55:36 [websvr] admin web console waiting for connections on port 28017</span><br><span class="line">Tue Sep 11 21:55:36 [initandlisten] waiting for connections on port 27017</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-连接到MongoDB"><a href="#2-连接到MongoDB" class="headerlink" title="2. 连接到MongoDB"></a>2. 连接到MongoDB</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$ ./mongo</span><br><span class="line">MongoDB shell version: 2.0.7</span><br><span class="line">connecting to: test</span><br></pre></td></tr></table></figure>
+
+<h2 id="3-创建数据库或集合（表）"><a href="#3-创建数据库或集合（表）" class="headerlink" title="3. 创建数据库或集合（表）"></a>3. 创建数据库或集合（表）</h2><p>MongoDB中，在第一次插入数据时数据库和集合会被自动创建。使用<code>use database-name</code>切换到数据库（即使该数据库没有被创建）。</p>
+<p>下面例子中，插入数据后，数据库<code>mkyong</code>和集合<code>users</code>都会被创建。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ ./mongo</span><br><span class="line">MongoDB shell version: 2.0.7</span><br><span class="line">connecting to: test</span><br><span class="line">&gt; use mkyong</span><br><span class="line">switched to db mkyong</span><br><span class="line"></span><br><span class="line">&gt; db.users.insert(&#123;username:&quot;mkyong&quot;,password:&quot;123456&quot;&#125;)</span><br><span class="line">&gt; db.users.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f45cd17f6c778042c3c07&quot;), &quot;username&quot; : &quot;mkyong&quot;, &quot;password&quot; : &quot;123456&quot; &#125;</span><br></pre></td></tr></table></figure>
+
+<p>你应该知道的三个数据库命令：</p>
+<ol>
+<li><code>show dbs</code> - 显示所有数据库</li>
+<li><code>use db_name</code> - 切换到<code>db_name</code>数据库</li>
+<li><code>show collections</code> - 显示当前数据库的所有集合</li>
+</ol>
+<p><strong>在MongoDB中，集合对应SQL中的表。</strong></p>
+<h2 id="4-插入数据"><a href="#4-插入数据" class="headerlink" title="4. 插入数据"></a>4. 插入数据</h2><p>使用<code>db.tablename.insert({data})</code>或<code>db.tablename.save({data})</code>命令插入数据。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.save(&#123;username:&quot;google&quot;,password:&quot;google123&quot;&#125;)</span><br><span class="line">&gt; db.users.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f45cd17f6c778042c3c07&quot;), &quot;username&quot; : &quot;mkyong&quot;, &quot;password&quot; : &quot;123456&quot; &#125;</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f48ea17f6c778042c3c0a&quot;), &quot;username&quot; : &quot;google&quot;, &quot;password&quot; : &quot;google123&quot; &#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="5-更新数据"><a href="#5-更新数据" class="headerlink" title="5. 更新数据"></a>5. 更新数据</h2><p>使用<code>db.tablename.update({criteria},{$set: {new value}})</code>命令更新数据。<br>下面例子更新了用户名为<code>mkyong</code>的密码。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.update(&#123;username:&quot;mkyong&quot;&#125;,&#123;$set:&#123;password:&quot;hello123&quot;&#125;&#125;)</span><br><span class="line">&gt; db.users.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f48ea17f6c778042c3c0a&quot;), &quot;username&quot; : &quot;google&quot;, &quot;password&quot; : &quot;google123&quot; &#125;</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f45cd17f6c778042c3c07&quot;), &quot;password&quot; : &quot;hello123&quot;, &quot;username&quot; : &quot;mkyong&quot; &#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="6-查询数据"><a href="#6-查询数据" class="headerlink" title="6. 查询数据"></a>6. 查询数据</h2><p>使用<code>db.tablename.find({criteria})</code>命令查询数据。</p>
+<h3 id="6-1-查询集合users的所有数据"><a href="#6-1-查询集合users的所有数据" class="headerlink" title="6.1 查询集合users的所有数据"></a>6.1 查询集合<code>users</code>的所有数据</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f48ea17f6c778042c3c0a&quot;), &quot;username&quot; : &quot;google&quot;, &quot;password&quot; : &quot;google123&quot; &#125;</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f45cd17f6c778042c3c07&quot;), &quot;password&quot; : &quot;hello123&quot;, &quot;username&quot; : &quot;mkyong&quot; &#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-2-查询username为google的数据"><a href="#6-2-查询username为google的数据" class="headerlink" title="6.2 查询username为google的数据"></a>6.2 查询username为google的数据</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find(&#123;username:&quot;google&quot;&#125;)</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f48ea17f6c778042c3c0a&quot;), &quot;username&quot; : &quot;google&quot;, &quot;password&quot; : &quot;google123&quot; &#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-3-查询username长度小于等于2的数据"><a href="#6-3-查询username长度小于等于2的数据" class="headerlink" title="6.3 查询username长度小于等于2的数据"></a>6.3 查询username长度小于等于2的数据</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">db.users.find(&#123;$where:&quot;this.username.length&lt;=2&quot;&#125;)</span><br></pre></td></tr></table></figure>
+
+<h3 id="6-4-查询包含username字段的数据"><a href="#6-4-查询包含username字段的数据" class="headerlink" title="6.4 查询包含username字段的数据"></a>6.4 查询包含username字段的数据</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">db.users.find(&#123;username:&#123;$exists : true&#125;&#125;)</span><br></pre></td></tr></table></figure>
+
+<h2 id="7-删除数据"><a href="#7-删除数据" class="headerlink" title="7. 删除数据"></a>7. 删除数据</h2><p>使用<code>db.tablename.remove({criteria})</code>命令删除数据。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.remove(&#123;username:&quot;google&quot;&#125;)</span><br><span class="line">&gt; db.users.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;504f45cd17f6c778042c3c07&quot;), &quot;password&quot; : &quot;hello123&quot;, &quot;username&quot; : &quot;mkyong&quot; &#125;</span><br></pre></td></tr></table></figure>
+
+<p><em><strong>注意：</strong></em><br><em>删除集合中的所有数据，使用<code>db.tablename.remove()</code></em><br><em>删除集合，使用<code>db.tablename.drop()</code></em></p>
+<h2 id="8-索引"><a href="#8-索引" class="headerlink" title="8. 索引"></a>8. 索引</h2><p>索引能加快查询数据的速度。</p>
+<h3 id="8-1-查看集合users所有索引，默认-id是主键并自动创建。"><a href="#8-1-查看集合users所有索引，默认-id是主键并自动创建。" class="headerlink" title="8.1 查看集合users所有索引，默认_id是主键并自动创建。"></a>8.1 查看集合<code>users</code>所有索引，默认<code>_id</code>是主键并自动创建。</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.getIndexes()</span><br><span class="line">[</span><br><span class="line">	&#123;</span><br><span class="line">		&quot;v&quot; : 1,</span><br><span class="line">		&quot;key&quot; : &#123;</span><br><span class="line">			&quot;_id&quot; : 1</span><br><span class="line">		&#125;,</span><br><span class="line">		&quot;ns&quot; : &quot;mkyong.users&quot;,</span><br><span class="line">		&quot;name&quot; : &quot;_id_&quot;</span><br><span class="line">	&#125;</span><br><span class="line">]</span><br><span class="line">&gt;</span><br></pre></td></tr></table></figure>
+
+<h3 id="8-2-使用db-tablename-ensureIndex-column-命令创建索引"><a href="#8-2-使用db-tablename-ensureIndex-column-命令创建索引" class="headerlink" title="8.2 使用db.tablename.ensureIndex(column)命令创建索引"></a>8.2 使用<code>db.tablename.ensureIndex(column)</code>命令创建索引</h3><p>下面例子在<code>username</code>列创建索引。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.ensureIndex(&#123;username:1&#125;)</span><br><span class="line">&gt; db.users.getIndexes()</span><br><span class="line">[</span><br><span class="line">	&#123;</span><br><span class="line">		&quot;v&quot; : 1,</span><br><span class="line">		&quot;key&quot; : &#123;</span><br><span class="line">			&quot;_id&quot; : 1</span><br><span class="line">		&#125;,</span><br><span class="line">		&quot;ns&quot; : &quot;mkyong.users&quot;,</span><br><span class="line">		&quot;name&quot; : &quot;_id_&quot;</span><br><span class="line">	&#125;,</span><br><span class="line">	&#123;</span><br><span class="line">		&quot;v&quot; : 1,</span><br><span class="line">		&quot;key&quot; : &#123;</span><br><span class="line">			&quot;username&quot; : 1</span><br><span class="line">		&#125;,</span><br><span class="line">		&quot;ns&quot; : &quot;mkyong.users&quot;,</span><br><span class="line">		&quot;name&quot; : &quot;username_1&quot;</span><br><span class="line">	&#125;</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+
+<h3 id="8-3-使用db-tablename-dropIndex-column-命令删除索引"><a href="#8-3-使用db-tablename-dropIndex-column-命令删除索引" class="headerlink" title="8.3 使用db.tablename.dropIndex(column)命令删除索引"></a>8.3 使用<code>db.tablename.dropIndex(column)</code>命令删除索引</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.dropIndex(&#123;username:1&#125;)</span><br><span class="line">&#123; &quot;nIndexesWas&quot; : 2, &quot;ok&quot; : 1 &#125;</span><br><span class="line">&gt; db.users.getIndexes()</span><br><span class="line">[</span><br><span class="line">	&#123;</span><br><span class="line">		&quot;v&quot; : 1,</span><br><span class="line">		&quot;key&quot; : &#123;</span><br><span class="line">			&quot;_id&quot; : 1</span><br><span class="line">		&#125;,</span><br><span class="line">		&quot;ns&quot; : &quot;mkyong.users&quot;,</span><br><span class="line">		&quot;name&quot; : &quot;_id_&quot;</span><br><span class="line">	&#125;</span><br><span class="line">]</span><br><span class="line">&gt;</span><br></pre></td></tr></table></figure>
+
+<h3 id="8-4-使用db-tablename-ensureIndex-column-unique-true-命令创建唯一索引"><a href="#8-4-使用db-tablename-ensureIndex-column-unique-true-命令创建唯一索引" class="headerlink" title="8.4 使用db.tablename.ensureIndex({column},{unique:true})命令创建唯一索引"></a>8.4 使用<code>db.tablename.ensureIndex({column},{unique:true})</code>命令创建唯一索引</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.ensureIndex(&#123;username:1&#125;,&#123;unique:true&#125;);</span><br><span class="line">&gt; db.users.getIndexes()</span><br><span class="line">[</span><br><span class="line">	&#123;</span><br><span class="line">		&quot;v&quot; : 1,</span><br><span class="line">		&quot;key&quot; : &#123;</span><br><span class="line">			&quot;_id&quot; : 1</span><br><span class="line">		&#125;,</span><br><span class="line">		&quot;ns&quot; : &quot;mkyong.users&quot;,</span><br><span class="line">		&quot;name&quot; : &quot;_id_&quot;</span><br><span class="line">	&#125;,</span><br><span class="line">	&#123;</span><br><span class="line">		&quot;v&quot; : 1,</span><br><span class="line">		&quot;key&quot; : &#123;</span><br><span class="line">			&quot;username&quot; : 1</span><br><span class="line">		&#125;,</span><br><span class="line">		&quot;unique&quot; : true,</span><br><span class="line">		&quot;ns&quot; : &quot;mkyong.users&quot;,</span><br><span class="line">		&quot;name&quot; : &quot;username_1&quot;</span><br><span class="line">	&#125;</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+
+<h2 id="9-帮助"><a href="#9-帮助" class="headerlink" title="9. 帮助"></a>9. 帮助</h2><p>最后，使用<code>help()</code>命令提供帮助手册。</p>
+<h3 id="9-1-help-所有可用命令"><a href="#9-1-help-所有可用命令" class="headerlink" title="9.1 help - 所有可用命令"></a>9.1 <code>help</code> - 所有可用命令</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&gt; help</span><br><span class="line">	db.help()                    help on db methods</span><br><span class="line">	db.mycoll.help()             help on collection methods</span><br><span class="line">	rs.help()                    help on replica set methods</span><br><span class="line">	help admin                   administrative help</span><br><span class="line">	help connect                 connecting to a db help</span><br><span class="line">	help keys                    key shortcuts</span><br><span class="line">	//...</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-2-db-help-显示db帮助"><a href="#9-2-db-help-显示db帮助" class="headerlink" title="9.2 db.help() - 显示db帮助"></a>9.2 <code>db.help()</code> - 显示db帮助</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.help()</span><br><span class="line">DB methods:</span><br><span class="line">	db.addUser(username, password[, readOnly=false])</span><br><span class="line">	db.auth(username, password)</span><br><span class="line">	db.cloneDatabase(fromhost)</span><br><span class="line">	db.commandHelp(name) returns the help for the command</span><br><span class="line">	db.copyDatabase(fromdb, todb, fromhost)</span><br><span class="line">	//...</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-3-db-collection-help-显示collection帮助"><a href="#9-3-db-collection-help-显示collection帮助" class="headerlink" title="9.3 db.collection.help() - 显示collection帮助"></a>9.3 <code>db.collection.help()</code> - 显示collection帮助</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.help()</span><br><span class="line">DBCollection help</span><br><span class="line">	db.users.find().help() - show DBCursor help</span><br><span class="line">	db.users.count()</span><br><span class="line">	db.users.dataSize()</span><br><span class="line">	db.users.distinct( key ) - eg. db.users.distinct( &#x27;x&#x27; )</span><br><span class="line">	db.users.drop() drop the collection</span><br><span class="line">	db.users.dropIndex(name)</span><br><span class="line">	//...</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-4-db-collection-function-help-显示function帮助"><a href="#9-4-db-collection-function-help-显示function帮助" class="headerlink" title="9.4 db.collection.function.help() - 显示function帮助"></a>9.4 <code>db.collection.function.help()</code> - 显示function帮助</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find().help()</span><br><span class="line">find() modifiers</span><br><span class="line">	.sort( &#123;...&#125; )</span><br><span class="line">	.limit( n )</span><br><span class="line">	.skip( n )</span><br><span class="line">	.count() - total # of objects matching query, ignores skip,limit</span><br><span class="line">	.size() - total # of objects cursor would return, honors skip,limit</span><br><span class="line">	.explain([verbose])</span><br><span class="line">    //...</span><br></pre></td></tr></table></figure>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/" rel="prev" title="Spring Data MongoDB：使用GridFS保存二进制文件">
+                  <i class="fa fa-angle-left"></i> Spring Data MongoDB：使用GridFS保存二进制文件
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/" rel="next" title="Spring Data MongoDB删除">
+                  Spring Data MongoDB删除 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments gitalk-container"></div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Zong</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.css" integrity="sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U=" crossorigin="anonymous">
+
+<script class="next-config" data-name="gitalk" type="application/json">{"enable":true,"github_id":"zkzong","repo":"zkzong.github.io","client_id":"73066bdec38692537c94","client_secret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","admin_user":"zkzong","distraction_free_mode":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","language":null,"body":null,"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.min.js","integrity":"sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="},"path_md5":"e93bd8d9ec15901b628713b84c6667b0"}</script>
+<script src="/js/third-party/comments/gitalk.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="第1章 入门1.1 Spring风云再起1.1.1 重新认识Spring1.1.2 Spring Boot精要四个核心：  自动配置：针对很多Spring应用程序常见的应用功能，Spring Boot能自动提供相关配置。 起步依赖：告诉Spring Boot需要什么功能，他就能引入需要的库。 命令…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Spring Boot实战">
+<meta property="og:url" content="http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/index.html">
+<meta property="og:site_name" content="Zong&#39;s Blog">
+<meta property="og:description" content="第1章 入门1.1 Spring风云再起1.1.1 重新认识Spring1.1.2 Spring Boot精要四个核心：  自动配置：针对很多Spring应用程序常见的应用功能，Spring Boot能自动提供相关配置。 起步依赖：告诉Spring Boot需要什么功能，他就能引入需要的库。 命令…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
+<meta property="article:modified_time" content="2022-02-19T14:21:30.834Z">
+<meta property="article:author" content="Zong">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/","path":"2019/04/18/Spring Boot/Spring Boot实战/","title":"Spring Boot实战"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Spring Boot实战 | Zong's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Zong's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">鎶€鏈崥瀹?</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC1%E7%AB%A0-%E5%85%A5%E9%97%A8"><span class="nav-number">1.</span> <span class="nav-text">第1章 入门</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-1-Spring%E9%A3%8E%E4%BA%91%E5%86%8D%E8%B5%B7"><span class="nav-number">1.1.</span> <span class="nav-text">1.1 Spring风云再起</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-1-%E9%87%8D%E6%96%B0%E8%AE%A4%E8%AF%86Spring"><span class="nav-number">1.1.1.</span> <span class="nav-text">1.1.1 重新认识Spring</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-2-Spring-Boot%E7%B2%BE%E8%A6%81"><span class="nav-number">1.1.2.</span> <span class="nav-text">1.1.2 Spring Boot精要</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-3-Spring-Boot%E4%B8%8D%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">1.1.3.</span> <span class="nav-text">1.1.3 Spring Boot不是什么</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-2-Spring-Boot%E5%85%A5%E9%97%A8"><span class="nav-number">1.2.</span> <span class="nav-text">1.2 Spring Boot入门</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-1-%E5%AE%89%E8%A3%85Spring-Boot-CLI"><span class="nav-number">1.2.1.</span> <span class="nav-text">1.2.1 安装Spring Boot CLI</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-2-%E4%BD%BF%E7%94%A8Spring-Initializr%E5%88%9D%E5%A7%8B%E5%8C%96Spring-Boot%E9%A1%B9%E7%9B%AE"><span class="nav-number">1.2.2.</span> <span class="nav-text">1.2.2 使用Spring Initializr初始化Spring Boot项目</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-3-%E5%B0%8F%E7%BB%93"><span class="nav-number">1.3.</span> <span class="nav-text">1.3 小结</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC2%E7%AB%A0-%E5%BC%80%E5%8F%91%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">2.</span> <span class="nav-text">第2章 开发第一个应用程序</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-%E8%BF%90%E7%94%A8Spring-Boot"><span class="nav-number">2.1.</span> <span class="nav-text">2.1 运用Spring Boot</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-1-%E6%9F%A5%E7%9C%8B%E5%88%9D%E5%A7%8B%E5%8C%96%E7%9A%84Spring-Boot%E6%96%B0%E9%A1%B9%E7%9B%AE"><span class="nav-number">2.1.1.</span> <span class="nav-text">2.1.1 查看初始化的Spring Boot新项目</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-2-Spring-Boot%E9%A1%B9%E7%9B%AE%E6%9E%84%E5%BB%BA%E8%BF%87%E7%A8%8B%E8%A7%A3%E6%9E%90"><span class="nav-number">2.1.2.</span> <span class="nav-text">2.1.2 Spring Boot项目构建过程解析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-%E4%BD%BF%E7%94%A8%E8%B5%B7%E6%AD%A5%E4%BE%9D%E8%B5%96"><span class="nav-number">2.2.</span> <span class="nav-text">2.2 使用起步依赖</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-1-%E6%8C%87%E5%AE%9A%E5%9F%BA%E4%BA%8E%E5%8A%9F%E8%83%BD%E7%9A%84%E4%BE%9D%E8%B5%96"><span class="nav-number">2.2.1.</span> <span class="nav-text">2.2.1 指定基于功能的依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-2-%E8%A6%86%E7%9B%96%E8%B5%B7%E6%AD%A5%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E4%BC%A0%E9%80%92%E4%BE%9D%E8%B5%96"><span class="nav-number">2.2.2.</span> <span class="nav-text">2.2.2 覆盖起步依赖引入的传递依赖</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-3-%E4%BD%BF%E7%94%A8%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE"><span class="nav-number">2.3.</span> <span class="nav-text">2.3 使用自动配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-1-%E4%B8%93%E6%B3%A8%E4%BA%8E%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E5%8A%9F%E8%83%BD"><span class="nav-number">2.3.1.</span> <span class="nav-text">2.3.1 专注于应用程序功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-2-%E8%BF%90%E8%A1%8C%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">2.3.2.</span> <span class="nav-text">2.3.2 运行应用程序</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-3-%E5%88%9A%E5%88%9A%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">2.3.3.</span> <span class="nav-text">2.3.3 刚刚发生了什么</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-4-%E5%B0%8F%E7%BB%93"><span class="nav-number">2.4.</span> <span class="nav-text">2.4 小结</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC3%E7%AB%A0-%E8%87%AA%E5%AE%9A%E4%B9%89%E9%85%8D%E7%BD%AE"><span class="nav-number">3.</span> <span class="nav-text">第3章 自定义配置</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#3-1-%E8%A6%86%E7%9B%96Spring-Boot%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE"><span class="nav-number">3.1.</span> <span class="nav-text">3.1 覆盖Spring Boot自动配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-1-%E4%BF%9D%E6%8A%A4%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">3.1.1.</span> <span class="nav-text">3.1.1 保护应用程序</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-2-%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE"><span class="nav-number">3.1.2.</span> <span class="nav-text">3.1.2 创建自定义的安全配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-3-%E6%8E%80%E5%BC%80%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE%E7%9A%84%E7%A5%9E%E7%A7%98%E9%9D%A2%E7%BA%B1"><span class="nav-number">3.1.3.</span> <span class="nav-text">3.1.3 掀开自动配置的神秘面纱</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-2-%E9%80%9A%E8%BF%87%E5%B1%9E%E6%80%A7%E6%96%87%E4%BB%B6%E5%A4%96%E7%BD%AE%E9%85%8D%E7%BD%AE"><span class="nav-number">3.2.</span> <span class="nav-text">3.2 通过属性文件外置配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-1-%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE%E5%BE%AE%E8%B0%83"><span class="nav-number">3.2.1.</span> <span class="nav-text">3.2.1 自动配置微调</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-2-%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8FBean%E7%9A%84%E9%85%8D%E7%BD%AE%E5%A4%96%E7%BD%AE"><span class="nav-number">3.2.2.</span> <span class="nav-text">3.2.2 应用程序Bean的配置外置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-3-%E4%BD%BF%E7%94%A8Profile%E8%BF%9B%E8%A1%8C%E9%85%8D%E7%BD%AE"><span class="nav-number">3.2.3.</span> <span class="nav-text">3.2.3 使用Profile进行配置</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-3-%E5%AE%9A%E5%88%B6%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E9%94%99%E8%AF%AF%E9%A1%B5%E9%9D%A2"><span class="nav-number">3.3.</span> <span class="nav-text">3.3 定制应用程序错误页面</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC4%E7%AB%A0-%E6%B5%8B%E8%AF%95"><span class="nav-number">4.</span> <span class="nav-text">第4章 测试</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#4-1-%E9%9B%86%E6%88%90%E6%B5%8B%E8%AF%95%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE"><span class="nav-number">4.1.</span> <span class="nav-text">4.1 集成测试自动配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-2-%E6%B5%8B%E8%AF%95Web%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">4.2.</span> <span class="nav-text">4.2 测试Web应用程序</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-1-%E6%A8%A1%E6%8B%9FSpring-MVC"><span class="nav-number">4.2.1.</span> <span class="nav-text">4.2.1 模拟Spring MVC</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-2-%E6%B5%8B%E8%AF%95Web%E5%AE%89%E5%85%A8"><span class="nav-number">4.2.2.</span> <span class="nav-text">4.2.2 测试Web安全</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-3-%E6%B5%8B%E8%AF%95%E8%BF%90%E8%A1%8C%E4%B8%AD%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">4.3.</span> <span class="nav-text">4.3 测试运行中应用程序</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-1-%E7%94%A8%E9%9A%8F%E6%9C%BA%E7%AB%AF%E5%8F%A3%E5%90%AF%E5%8A%A8%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">4.3.1.</span> <span class="nav-text">4.3.1 用随机端口启动服务器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-2-%E4%BD%BF%E7%94%A8Selenium%E6%B5%8B%E8%AF%95HTML%E9%A1%B5%E9%9D%A2"><span class="nav-number">4.3.2.</span> <span class="nav-text">4.3.2 使用Selenium测试HTML页面</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC5%E7%AB%A0-Spring-Boot-CLI"><span class="nav-number">5.</span> <span class="nav-text">第5章 Spring Boot CLI</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC7%E7%AB%A0-%E6%B7%B1%E5%85%A5Actuator"><span class="nav-number">6.</span> <span class="nav-text">第7章 深入Actuator</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#7-1-%E6%8F%AD%E7%A7%98Actuator%E7%9A%84%E7%AB%AF%E7%82%B9"><span class="nav-number">6.1.</span> <span class="nav-text">7.1 揭秘Actuator的端点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-2-%E8%BF%9E%E6%8E%A5Actuator%E7%9A%84%E8%BF%9C%E7%A8%8Bshell"><span class="nav-number">6.2.</span> <span class="nav-text">7.2 连接Actuator的远程shell</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC8%E7%AB%A0-%E9%83%A8%E7%BD%B2Spring-Boot%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">7.</span> <span class="nav-text">第8章 部署Spring Boot应用程序</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#8-1-%E8%A1%A1%E9%87%8F%E5%A4%9A%E7%A7%8D%E9%83%A8%E7%BD%B2%E6%96%B9%E5%BC%8F"><span class="nav-number">7.1.</span> <span class="nav-text">8.1 衡量多种部署方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#8-2-%E9%83%A8%E7%BD%B2%E5%88%B0%E5%BA%94%E7%94%A8%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">7.2.</span> <span class="nav-text">8.2 部署到应用服务器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#8-2-1-%E6%9E%84%E5%BB%BAWAR%E6%96%87%E4%BB%B6"><span class="nav-number">7.2.1.</span> <span class="nav-text">8.2.1 构建WAR文件</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Spring-Boot%E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7"><span class="nav-number">8.</span> <span class="nav-text">Spring Boot开发者工具</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%AF"><span class="nav-number">8.1.</span> <span class="nav-text">自动重启</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%A8%E5%B1%80%E9%85%8D%E7%BD%AE%E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7"><span class="nav-number">8.2.</span> <span class="nav-text">全局配置开发者工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Spring-Boot%E4%BE%9D%E8%B5%96"><span class="nav-number">8.3.</span> <span class="nav-text">Spring Boot依赖</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Zong</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">167</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Zong">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Zong's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Spring Boot实战 | Zong's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Spring Boot实战
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2019-04-18 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-18T00:00:00+08:00">2019-04-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Spring-Boot/" itemprop="url" rel="index"><span itemprop="name">Spring Boot</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="第1章-入门"><a href="#第1章-入门" class="headerlink" title="第1章 入门"></a>第1章 入门</h1><h2 id="1-1-Spring风云再起"><a href="#1-1-Spring风云再起" class="headerlink" title="1.1 Spring风云再起"></a>1.1 Spring风云再起</h2><h3 id="1-1-1-重新认识Spring"><a href="#1-1-1-重新认识Spring" class="headerlink" title="1.1.1 重新认识Spring"></a>1.1.1 重新认识Spring</h3><h3 id="1-1-2-Spring-Boot精要"><a href="#1-1-2-Spring-Boot精要" class="headerlink" title="1.1.2 Spring Boot精要"></a>1.1.2 Spring Boot精要</h3><p>四个核心：</p>
+<ul>
+<li>自动配置：针对很多Spring应用程序常见的应用功能，Spring Boot能自动提供相关配置。</li>
+<li>起步依赖：告诉Spring Boot需要什么功能，他就能引入需要的库。</li>
+<li>命令行界面：这是Spring Boot的可选特性，借此你只需写代码就能完成完整的应用程序，无需传统项目构建。</li>
+<li>Actuator：让你能够深入运行中的Spring Boot应用程序，一探究竟。</li>
+</ul>
+<h3 id="1-1-3-Spring-Boot不是什么"><a href="#1-1-3-Spring-Boot不是什么" class="headerlink" title="1.1.3 Spring Boot不是什么"></a>1.1.3 Spring Boot不是什么</h3><ol>
+<li>Spring Boot不是应用服务器，只是嵌入了Servlet容器。</li>
+<li>Spring Boot没有实现诸如JPA或JMS之类的企业级Java规范，不过它自动配置了某个JPA实现的Bean，以此支持JPA。</li>
+<li>Spring Boot没有引入任何形式的代码生成，而是利用了Spring 4的条件化配置特性，<br>以及Maven和Gradle提供的传递依赖解析，以此实现Spring应用程序上下文里的自动配置。</li>
+</ol>
+<h2 id="1-2-Spring-Boot入门"><a href="#1-2-Spring-Boot入门" class="headerlink" title="1.2 Spring Boot入门"></a>1.2 Spring Boot入门</h2><h3 id="1-2-1-安装Spring-Boot-CLI"><a href="#1-2-1-安装Spring-Boot-CLI" class="headerlink" title="1.2.1 安装Spring Boot CLI"></a>1.2.1 安装Spring Boot CLI</h3><p>Spring Boot CLI有好几种安装方式：</p>
+<ul>
+<li>用下载的分发包进行安装</li>
+<li>用Groovy Environment Manager进行安装</li>
+<li>通过OS X Homebrew进行安装</li>
+<li>使用MacPorts进行安装</li>
+</ul>
+<h3 id="1-2-2-使用Spring-Initializr初始化Spring-Boot项目"><a href="#1-2-2-使用Spring-Initializr初始化Spring-Boot项目" class="headerlink" title="1.2.2 使用Spring Initializr初始化Spring Boot项目"></a>1.2.2 使用Spring Initializr初始化Spring Boot项目</h3><p>Spring Initializr有几种用法：</p>
+<ul>
+<li>通过Web界面使用</li>
+<li>通过Spring Tool Suite使用</li>
+<li>通过IntelliJ IDEA使用</li>
+<li>使用Spring Boot CLI使用</li>
+</ul>
+<ol>
+<li>使用Spring Initializr的Web界面<br><a target="_blank" rel="noopener" href="http://start.spring.io/">http://start.spring.io</a></li>
+<li>在Spring Tool Suite里创建Spring Boot项目</li>
+<li>在IntelliJ IDEA里创建Spring Boot项目</li>
+<li>在Spring Boot CLI里使用Initializr</li>
+</ol>
+<h2 id="1-3-小结"><a href="#1-3-小结" class="headerlink" title="1.3 小结"></a>1.3 小结</h2><h1 id="第2章-开发第一个应用程序"><a href="#第2章-开发第一个应用程序" class="headerlink" title="第2章 开发第一个应用程序"></a>第2章 开发第一个应用程序</h1><h2 id="2-1-运用Spring-Boot"><a href="#2-1-运用Spring-Boot" class="headerlink" title="2.1 运用Spring Boot"></a>2.1 运用Spring Boot</h2><h3 id="2-1-1-查看初始化的Spring-Boot新项目"><a href="#2-1-1-查看初始化的Spring-Boot新项目" class="headerlink" title="2.1.1 查看初始化的Spring Boot新项目"></a>2.1.1 查看初始化的Spring Boot新项目</h3><p>@SpringBootApplication将三个有用的注解组合在一起：</p>
+<ul>
+<li>Spring的@Configuration</li>
+<li>Spring的@ComponentScan</li>
+<li>Spring Boot的@EnableAutoConfiguration</li>
+</ul>
+<h3 id="2-1-2-Spring-Boot项目构建过程解析"><a href="#2-1-2-Spring-Boot项目构建过程解析" class="headerlink" title="2.1.2 Spring Boot项目构建过程解析"></a>2.1.2 Spring Boot项目构建过程解析</h3><p>Spring Boot为Gradle和Maven提供了构建插件，以便辅助构建Spring Boot项目。</p>
+<p>要是选择用Maven来构建应用程序， Initializr会替你生成一个pom.xml文件，其中<br>使用了Spring Boot的Maven插件。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;parent&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;&#123;springBootVersion&#125;&lt;/version&gt;</span><br><span class="line">    &lt;relativePath/&gt; &lt;!-- lookup parent from repository --&gt;</span><br><span class="line">&lt;/parent&gt;</span><br></pre></td></tr></table></figure>
+<p>pom.xml里的<dependency>没有指定版本。</p>
+<h2 id="2-2-使用起步依赖"><a href="#2-2-使用起步依赖" class="headerlink" title="2.2 使用起步依赖"></a>2.2 使用起步依赖</h2><p>只在构建文件里指定这些功能，让构建过程自己搞明白我们要什么东西，这正是Spring Boot起步依赖的功能。</p>
+<h3 id="2-2-1-指定基于功能的依赖"><a href="#2-2-1-指定基于功能的依赖" class="headerlink" title="2.2.1 指定基于功能的依赖"></a>2.2.1 指定基于功能的依赖</h3><p>Spring Boot通过提供众多起步依赖降低项目依赖的复杂度。起步依赖本质上是一个Maven项<br>目对象模型（Project Object Model， POM），定义了对其他库的传递依赖，这些东西加在一起即<br>支持某项功能。很多起步依赖的命名都暗示了它们提供的某种或某类功能。</p>
+<p>我们并不需要指定版本号，起步依赖本身的版本是由正在使用的Spring Boot的版本来决定<br>的，而起步依赖则会决定它们引入的传递依赖的版本。</p>
+<p>查看依赖树：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gradle dependencies</span><br><span class="line">mvn dependency:tree</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-2-2-覆盖起步依赖引入的传递依赖"><a href="#2-2-2-覆盖起步依赖引入的传递依赖" class="headerlink" title="2.2.2 覆盖起步依赖引入的传递依赖"></a>2.2.2 覆盖起步依赖引入的传递依赖</h3><p>Gradle</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">compile(&quot;org.springframework.boot:spring-boot-starter-web&quot;) &#123;</span><br><span class="line">	exclude group: &#x27;com.fasterxml.jackson.core&#x27;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>Maven</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">	&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">	&lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;</span><br><span class="line">	&lt;exclusions&gt;</span><br><span class="line">		&lt;exclusion&gt;</span><br><span class="line">			&lt;groupId&gt;com.fasterxml.jackson.core&lt;/groupId&gt;</span><br><span class="line">		&lt;/exclusion&gt;</span><br><span class="line">	&lt;/exclusions&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-3-使用自动配置"><a href="#2-3-使用自动配置" class="headerlink" title="2.3 使用自动配置"></a>2.3 使用自动配置</h2><h3 id="2-3-1-专注于应用程序功能"><a href="#2-3-1-专注于应用程序功能" class="headerlink" title="2.3.1 专注于应用程序功能"></a>2.3.1 专注于应用程序功能</h3><h3 id="2-3-2-运行应用程序"><a href="#2-3-2-运行应用程序" class="headerlink" title="2.3.2 运行应用程序"></a>2.3.2 运行应用程序</h3><h3 id="2-3-3-刚刚发生了什么"><a href="#2-3-3-刚刚发生了什么" class="headerlink" title="2.3.3 刚刚发生了什么"></a>2.3.3 刚刚发生了什么</h3><p>Spring条件化配置：实现Condition接口，覆盖它的matches()方法。</p>
+<h2 id="2-4-小结"><a href="#2-4-小结" class="headerlink" title="2.4 小结"></a>2.4 小结</h2><p>起步依赖帮助你专注于应用程序需要的功能类型，而非提供该功能的具体版本。与此同时，自动配置把你从样板式的配置中解放了出来。这些配置在没有Spring Boot的Spring应用程序里非常常见。</p>
+<h1 id="第3章-自定义配置"><a href="#第3章-自定义配置" class="headerlink" title="第3章 自定义配置"></a>第3章 自定义配置</h1><p>两种影响自动配置的方式——使用显式配置进行覆盖和使用属性进行精细化配置</p>
+<h2 id="3-1-覆盖Spring-Boot自动配置"><a href="#3-1-覆盖Spring-Boot自动配置" class="headerlink" title="3.1 覆盖Spring Boot自动配置"></a>3.1 覆盖Spring Boot自动配置</h2><h3 id="3-1-1-保护应用程序"><a href="#3-1-1-保护应用程序" class="headerlink" title="3.1.1 保护应用程序"></a>3.1.1 保护应用程序</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">compile(&quot;org.springframework.boot:spring-boot-starter-security&quot;)</span><br><span class="line"></span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<p>用户名：user，密码：在打印日志中</p>
+<h3 id="3-1-2-创建自定义的安全配置"><a href="#3-1-2-创建自定义的安全配置" class="headerlink" title="3.1.2 创建自定义的安全配置"></a>3.1.2 创建自定义的安全配置</h3><h3 id="3-1-3-掀开自动配置的神秘面纱"><a href="#3-1-3-掀开自动配置的神秘面纱" class="headerlink" title="3.1.3 掀开自动配置的神秘面纱"></a>3.1.3 掀开自动配置的神秘面纱</h3><h2 id="3-2-通过属性文件外置配置"><a href="#3-2-通过属性文件外置配置" class="headerlink" title="3.2 通过属性文件外置配置"></a>3.2 通过属性文件外置配置</h2><p>Spring Boot自动配置的Bean提供了300多个用于微调的属性。</p>
+<p>Spring Boot应用程序有多种设置途径。Spring Boot能从多种属性源获得属性，包括如下几处：</p>
+<ol>
+<li>命令行参数</li>
+<li>java:comp&#x2F;env里的JNDI属性</li>
+<li>JVM系统属性</li>
+<li>操作系统环境变量</li>
+<li>随机生成的带random.*前缀的属性（在设置其他属性时，可以引用它们，比如${random.long}）</li>
+<li>应用程序以外的application.properties或者application.yml文件</li>
+<li>打包在应用程序内的application.properties或者application.yml文件</li>
+<li>通过@PropertySource标注的属性源</li>
+<li>默认属性</li>
+</ol>
+<p>这个列表按照优先级排序</p>
+<p>application.properties和application.yml文件能放在以下四个位置：</p>
+<ol>
+<li>外置，在相对于应用程序运行目录的&#x2F;config子目录里</li>
+<li>外置，在应用程序运行的目录里</li>
+<li>内置，在config包内</li>
+<li>内置，在Classpath根目录</li>
+</ol>
+<p>这个列表按照优先级排序</p>
+<p>如果在同一优先级位置同时有application.properties和application.yml，那么&#x3D;&#x3D;application. yml里的属性会覆盖application.properties里的属性&#x3D;&#x3D;。（&#x3D;&#x3D;写反了？&#x3D;&#x3D;）</p>
+<h3 id="3-2-1-自动配置微调"><a href="#3-2-1-自动配置微调" class="headerlink" title="3.2.1 自动配置微调"></a>3.2.1 自动配置微调</h3><p>禁用模板缓存<br>spring.thymeleaf.cache&#x3D;false</p>
+<p>配置嵌入式服务器<br>server.port&#x3D;8080</p>
+<p>HTTPS服务：</p>
+<p>用JDK的keytool工具来创建一个密钥存储（keystore）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">server.port = 8443</span><br><span class="line">server.ssl.key-store = classpath:mykeys.jks</span><br><span class="line">server.ssl.key-store-password = 123456</span><br><span class="line">server.ssl.key-password = 123456</span><br></pre></td></tr></table></figure>
+
+<p>配置日志</p>
+<p>配置数据源</p>
+<h3 id="3-2-2-应用程序Bean的配置外置"><a href="#3-2-2-应用程序Bean的配置外置" class="headerlink" title="3.2.2 应用程序Bean的配置外置"></a>3.2.2 应用程序Bean的配置外置</h3><p>Spring Boot的属性解析器会自动把驼峰规则的属性和使用连字符或下划线的同名属性关联起来。</p>
+<h3 id="3-2-3-使用Profile进行配置"><a href="#3-2-3-使用Profile进行配置" class="headerlink" title="3.2.3 使用Profile进行配置"></a>3.2.3 使用Profile进行配置</h3><p>@Profile</p>
+<p>设置spring.profiles.active属性就能激活Profile，任意设置配置属性的方式都能用于设置这个值。</p>
+<h2 id="3-3-定制应用程序错误页面"><a href="#3-3-定制应用程序错误页面" class="headerlink" title="3.3 定制应用程序错误页面"></a>3.3 定制应用程序错误页面</h2><h1 id="第4章-测试"><a href="#第4章-测试" class="headerlink" title="第4章 测试"></a>第4章 测试</h1><p>Spring的SpringJUnit4ClassRunner可以在基于Junit的应用程序测试里加载Spring应用程序上下文。</p>
+<ol>
+<li>使用特定于Profile的属性文件<br>使用application.properties可以创建额外的属性文件，遵循application-{profile}.properties这种命名格式，就能提供特定于Profile的属性。</li>
+<li>使用多Profile YAML文件进行配置<br>如果使用YAML来配置属性，则可以遵循与配置文件相同的命名规范，即创建application-<br>{profile}.yml这样的YAML文件，并将与Profile无关的属性继续放在application.yml里。<br>但既然用了YAML，就可以把所有Profile的配置属性都放在一个application.yml文件里。<br><strong>使用一组三个连字符（—）作为分隔符。</strong></li>
+</ol>
+<h2 id="4-1-集成测试自动配置"><a href="#4-1-集成测试自动配置" class="headerlink" title="4.1 集成测试自动配置"></a>4.1 集成测试自动配置</h2><p>在大多数情况下，为Spring Boot应用程序编写测试时应该用@SpringApplicationConfiguration代替@ContextConfiguration。</p>
+<h2 id="4-2-测试Web应用程序"><a href="#4-2-测试Web应用程序" class="headerlink" title="4.2 测试Web应用程序"></a>4.2 测试Web应用程序</h2><p>两个方案：</p>
+<ul>
+<li>Spring Mock MVC</li>
+<li>Web集成测试</li>
+</ul>
+<h3 id="4-2-1-模拟Spring-MVC"><a href="#4-2-1-模拟Spring-MVC" class="headerlink" title="4.2.1 模拟Spring MVC"></a>4.2.1 模拟Spring MVC</h3><p>要在测试里设置Mock MVC，可以使用MockMvcBuilders，该类提供了两个静态方法。</p>
+<ul>
+<li>standaloneSetup()：构建一个Mock MVC，提供一个或多个手工创建并配置的控制器。</li>
+<li>webAppContextSetup()：使用Spring应用程序上下文来构建Mock MVC，该上下文里<br>可以包含一个或多个配置好的控制器。</li>
+</ul>
+<p>两者的主要区别在于， standaloneSetup()希望你手工初始化并注入你要测试的控制器，<br>而webAppContextSetup()则基于一个WebApplicationContext的实例，通常由Spring加载。<br>前者同单元测试更加接近，你可能只想让它专注于单一控制器的测试，而后者让Spring加载控制<br>器及其依赖，以便进行完整的集成测试。</p>
+<h3 id="4-2-2-测试Web安全"><a href="#4-2-2-测试Web安全" class="headerlink" title="4.2.2 测试Web安全"></a>4.2.2 测试Web安全</h3><p>经过身份验证的请求又该如何发起呢？ Spring Security提供了两个注解。</p>
+<ul>
+<li>@WithMockUser：加载安全上下文，其中包含一个UserDetails，使用了给定的用户名、<br>密码和授权。</li>
+<li>@WithUserDetails：根据给定的用户名查找UserDetails对象，加载安全上下文。</li>
+</ul>
+<h2 id="4-3-测试运行中应用程序"><a href="#4-3-测试运行中应用程序" class="headerlink" title="4.3 测试运行中应用程序"></a>4.3 测试运行中应用程序</h2><p>@WebIntegrationTest</p>
+<h3 id="4-3-1-用随机端口启动服务器"><a href="#4-3-1-用随机端口启动服务器" class="headerlink" title="4.3.1 用随机端口启动服务器"></a>4.3.1 用随机端口启动服务器</h3><p>@SpringApplicationConfiguration和@WebIntegrationTest已经被@SpringBootTest替代。</p>
+<h3 id="4-3-2-使用Selenium测试HTML页面"><a href="#4-3-2-使用Selenium测试HTML页面" class="headerlink" title="4.3.2 使用Selenium测试HTML页面"></a>4.3.2 使用Selenium测试HTML页面</h3><p><code>testCompile(&quot;org.seleniumhq.selenium:selenium-java:2.45.0&quot;)</code></p>
+<h1 id="第5章-Spring-Boot-CLI"><a href="#第5章-Spring-Boot-CLI" class="headerlink" title="第5章 Spring Boot CLI"></a>第5章 Spring Boot CLI</h1><p>Spring Boot CLI施展了很多技能。</p>
+<ul>
+<li>CLI可以利用Spring Boot的自动配置和起步依赖。</li>
+<li>CLI可以检测到正在使用的特定类，自动解析合适的依赖库来支持那些类。</li>
+<li>CLI知道多数常用类都在哪些包里，如果用到了这些类，它会把那些包加入Groovy的默认<br>包里。</li>
+<li>应用自动依赖解析和自动配置后， CLI可以检测到当前运行的是一个Web应用程序，并自<br>动引入嵌入式Web容器（默认是Tomcat）供应用程序使用。</li>
+</ul>
+<h1 id="第7章-深入Actuator"><a href="#第7章-深入Actuator" class="headerlink" title="第7章 深入Actuator"></a>第7章 深入Actuator</h1><h2 id="7-1-揭秘Actuator的端点"><a href="#7-1-揭秘Actuator的端点" class="headerlink" title="7.1 揭秘Actuator的端点"></a>7.1 揭秘Actuator的端点</h2><p><strong>Actuator的端点</strong></p>
+<table>
+<thead>
+<tr>
+<th>HTTP方法</th>
+<th>路 径</th>
+<th>描 述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td>&#x2F;autoconfig</td>
+<td>提供了一份自动配置报告，记录哪些自动配置条件通过了，哪些没通过</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;configprops</td>
+<td>描述配置属性（包含默认值）如何注入Bean</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;beans</td>
+<td>描述应用程序上下文里全部的Bean，以及它们的关系</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;dump</td>
+<td>获取线程活动的快照</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;env</td>
+<td>获取全部环境属性</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;env&#x2F;{name}</td>
+<td>根据名称获取特定的环境属性值</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;health</td>
+<td>报告应用程序的健康指标，这些值由HealthIndicator的实现类提供</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;info</td>
+<td>获取应用程序的定制信息，这些信息由info打头的属性提供</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;mappings</td>
+<td>描述全部的URI路径，以及它们和控制器（包含Actuator端点）的映射关系</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;metrics</td>
+<td>报告各种应用程序度量信息，比如内存用量和HTTP请求计数</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;metrics&#x2F;{name}</td>
+<td>报告指定名称的应用程序度量值</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>&#x2F;shutdown</td>
+<td>关闭应用程序，要求endpoints.shutdown.enabled设置为true</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>&#x2F;trace</td>
+<td>提供基本的HTTP请求跟踪信息（时间戳、 HTTP头等）</td>
+</tr>
+</tbody></table>
+<h2 id="7-2-连接Actuator的远程shell"><a href="#7-2-连接Actuator的远程shell" class="headerlink" title="7.2 连接Actuator的远程shell"></a>7.2 连接Actuator的远程shell</h2><p>Gradle：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">compile(&quot;org.springframework.boot:spring-boot-starter-remote-shell&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>Maven：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-boot-starter-remote-shell&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+
+<p>ssh user@localhost -p 2000</p>
+<p>密码在日志中</p>
+<h1 id="第8章-部署Spring-Boot应用程序"><a href="#第8章-部署Spring-Boot应用程序" class="headerlink" title="第8章 部署Spring Boot应用程序"></a>第8章 部署Spring Boot应用程序</h1><h2 id="8-1-衡量多种部署方式"><a href="#8-1-衡量多种部署方式" class="headerlink" title="8.1 衡量多种部署方式"></a>8.1 衡量多种部署方式</h2><p>Spring Boot应用程序有多种构建和运行方式：</p>
+<ul>
+<li>在IDE中运行应用程序（涉及Spring ToolSuite或IntelliJ IDEA）。</li>
+<li>使用Maven的spring-boot:run或Gradle的bootRun，在命令行里运行。</li>
+<li>使用Maven或Gradle生成可运行的JAR文件，随后在命令行中运行。</li>
+<li>使用Spring Boot CLI在命令行中运行Groovy脚本。</li>
+<li>使用Spring Boot CLI来生成可运行的JAR文件，随后在命令行中运行。</li>
+</ul>
+<h2 id="8-2-部署到应用服务器"><a href="#8-2-部署到应用服务器" class="headerlink" title="8.2 部署到应用服务器"></a>8.2 部署到应用服务器</h2><h3 id="8-2-1-构建WAR文件"><a href="#8-2-1-构建WAR文件" class="headerlink" title="8.2.1 构建WAR文件"></a>8.2.1 构建WAR文件</h3><p>Gradle：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">apply plugin: &#x27;war&#x27;</span><br><span class="line"></span><br><span class="line">war &#123;</span><br><span class="line">    baseName = &#x27;test&#x27;</span><br><span class="line">    version = &#x27;0.0.1-SNAPSHOT&#x27;</span><br><span class="line">    archiveName = &#x27;demo.war&#x27;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>archiveName：打包后的包名</p>
+<p>Maven：<br><code>&lt;packaging&gt;war&lt;/packaging&gt;</code></p>
+<p>要使用SpringBootServletInitializer，只需创建一个子类，覆盖configure()方法<br>来指定Spring配置类。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">TestServletInitializer</span> <span class="keyword">extends</span> <span class="title class_">SpringBootServletInitializer</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">SpringApplicationBuilder</span> <span class="title function_">configure</span><span class="params">(SpringApplicationBuilder builder)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> builder.sources(Ch08DeployApplication.class);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>构建命令：</p>
+<p><code>gradle build</code></p>
+<p><code>mvn package</code></p>
+<p>如果没有删除Application里的main()方法，构建过程生成的WAR文件仍可直接运行，一如可执行的JAR文件：</p>
+<p><code>java -jar readinglist-0.0.1-SNAPSHOT.war</code></p>
+<p>这样一来，同一个部署产物就能有两种部署方式了！</p>
+<p><strong>如果war包放在外部容器中运行，需要使用SpringBootServletInitializer，如果通过java -jar运行则不需要。</strong></p>
+<h1 id="Spring-Boot开发者工具"><a href="#Spring-Boot开发者工具" class="headerlink" title="Spring Boot开发者工具"></a>Spring Boot开发者工具</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">compile &quot;org.springframework.boot:spring-boot-devtools&quot;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-boot-devtools&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+
+<h2 id="自动重启"><a href="#自动重启" class="headerlink" title="自动重启"></a>自动重启</h2><p>IDEA不能自动重启的解决办法：<br><a target="_blank" rel="noopener" href="http://blog.csdn.net/u012410733/article/details/54316548">http://blog.csdn.net/u012410733/article/details/54316548</a></p>
+<p>可以设置spring.devtools.restart.exclude属性来覆盖默认的重启排除目录。</p>
+<p>如果想彻底关闭自动重启，可以将spring.devtools.restart.enabled设置<br>为false。</p>
+<p>还可以设置一个触发文件，必须修改这个文件才能触发重启。只需设置spring.devtools.restart.triggerfile属性。</p>
+<h2 id="全局配置开发者工具"><a href="#全局配置开发者工具" class="headerlink" title="全局配置开发者工具"></a>全局配置开发者工具</h2><p>可以在主目录（home directory）里创建一个名为.spring-boot-devtools.<br>properties的文件。（请注意，文件名用“ .”开头。）</p>
+<p>要是想覆盖这些配置，可以在每个项目的application.properties或application.yml文件里设置<br>特定于每个项目的属性。</p>
+<h2 id="Spring-Boot依赖"><a href="#Spring-Boot依赖" class="headerlink" title="Spring Boot依赖"></a>Spring Boot依赖</h2><p>如果你正在使用的起步依赖没有覆盖到某个库，而你需要使用这个库，<br>那就得在Maven或Gradle的构建说明里显式地声明这个依赖。</p>
+<p>请注意，在这两种情况下，都不需要指定版本号， Spring Boot的依赖管理会替你处理这个问<br>题的。但是，如果想覆盖Spring Boot选择的版本，你也可以显式地提供一个版本号。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%20CommandLineRunner%E5%92%8CApplicationRunner/" rel="prev" title="Spring Boot CommandLineRunner和ApplicationRunner">
+                  <i class="fa fa-angle-left"></i> Spring Boot CommandLineRunner和ApplicationRunner
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-1/" rel="next" title="Spring Boot使用Servlet，Filter和Listener-1">
+                  Spring Boot使用Servlet，Filter和Listener-1 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments gitalk-container"></div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Zong</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.css" integrity="sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U=" crossorigin="anonymous">
+
+<script class="next-config" data-name="gitalk" type="application/json">{"enable":true,"github_id":"zkzong","repo":"zkzong.github.io","client_id":"73066bdec38692537c94","client_secret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","admin_user":"zkzong","distraction_free_mode":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","language":null,"body":null,"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.min.js","integrity":"sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="},"path_md5":"84a6cb4e57358f575611a16e3451fde1"}</script>
+<script src="/js/third-party/comments/gitalk.js" defer></script>
+
+</body>
+</html>
