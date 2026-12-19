@@ -1,0 +1,179 @@
+# Fluid theme overrides for Zong's Blog
+# Default config: node_modules/hexo-theme-fluid/_config.yml
+# Docs: https://hexo.fluid-dev.com/docs/guide/
+
+# 浏览器标签 / Apple 设备图标
+favicon: /img/fluid.png
+apple_touch_icon: /img/fluid.png
+
+# 代码块：复制按钮、语言标签、行号与高亮
+code:
+  copy_btn: true
+  language:
+    enable: true
+  highlight:
+    enable: true
+    line_number: true
+    lib: highlightjs
+    highlightjs:
+      style: "github gist"
+      style_dark: "dark"
+
+# 打字机副标题、标题锚点、加载进度条
+fun_features:
+  typing:
+    enable: true
+    typeSpeed: 70
+    cursorChar: "_"
+    loop: false
+  anchorjs:
+    enable: true
+  progressbar:
+    enable: true
+
+# 暗色模式（菜单中显示切换按钮）
+dark_mode:
+  enable: true
+  default: auto
+
+font:
+  font_size: 16px
+  letter_spacing: 0.02em
+
+# 图片懒加载
+lazyload:
+  enable: true
+
+# Canonical（配合 _config.yml 中的 url）
+canonical:
+  enable: true
+
+# 导航栏
+navbar:
+  blog_title: "Zong's Blog"
+  menu:
+    - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
+    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
+    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }
+    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
+
+# 本地搜索：由 Fluid 内置生成器输出 /local-search.xml
+search:
+  enable: true
+  path: /local-search.xml
+  generate_path: /local-search.xml
+  field: post
+  content: true
+
+# 首页
+index:
+  banner_img: /img/default.png
+  banner_img_height: 100
+  banner_mask_alpha: 0.3
+  slogan:
+    enable: true
+    # 为空时使用 _config.yml 中的 subtitle
+    text: ""
+  auto_excerpt:
+    enable: true
+  post_meta:
+    date: true
+    category: true
+    tag: true
+
+# 文章页
+post:
+  banner_img: /img/default.png
+  banner_img_height: 70
+  banner_mask_alpha: 0.3
+  meta:
+    author:
+      enable: false
+    date:
+      enable: true
+      format: "YYYY-MM-DD"
+    wordcount:
+      enable: true
+    min2read:
+      enable: true
+      awl: 2
+      # 每分钟约 300 字（awl * wpm），与中文技术文章阅读速度一致
+      wpm: 150
+    views:
+      enable: true
+      source: "busuanzi"
+  updated:
+    enable: false
+  category_bar:
+    enable: false
+  toc:
+    enable: true
+    expand_all: true
+    placement: right
+  copyright:
+    enable: false
+  prev_next:
+    enable: true
+  image_caption:
+    enable: true
+  image_zoom:
+    enable: true
+  comments:
+    enable: true
+    type: gitalk
+
+# 页脚访问统计（Busuanzi）
+footer:
+  statistics:
+    enable: true
+    source: "busuanzi"
+
+# Gitalk 评论（与 NexT 时期保持相同的仓库和 page.path MD5 映射）
+gitalk:
+  clientID: 73066bdec38692537c94
+  clientSecret: b1e5d41ba29fae3ae6eaae2b7920971f33730a9f
+  repo: zkzong.github.io
+  owner: zkzong
+  admin: ['zkzong']
+  language: zh-CN
+  distractionFreeMode: true
+  createIssueManually: true
+
+# 归档页
+archive:
+  banner_img: /img/default.png
+  banner_img_height: 60
+  banner_mask_alpha: 0.3
+
+# 分类页（Fluid 自动生成 /categories/ 页面）
+category:
+  enable: true
+  banner_img: /img/default.png
+  banner_img_height: 60
+  banner_mask_alpha: 0.3
+
+# 标签页（Fluid 自动生成 /tags/ 页面）
+tag:
+  enable: true
+  banner_img: /img/default.png
+  banner_img_height: 80
+  banner_mask_alpha: 0.3
+
+# 关于页
+about:
+  enable: true
+  banner_img: /img/default.png
+  banner_img_height: 60
+  banner_mask_alpha: 0.3
+  avatar: /img/avatar.png
+  name: "Zong"
+  intro: "Java 后端开发，记录学习与总结"
+  icons:
+    - { class: "iconfont icon-github-fill", link: "https://github.com/zkzong", tip: "GitHub" }
+
+# 关闭未使用的自动页面
+page404:
+  enable: true
+links:
+  enable: false

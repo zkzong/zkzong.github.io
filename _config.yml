@@ -50,16 +50,6 @@ highlight:
 marked:
   lazyload: true # add loading="lazy" to images
 
-# Word count / reading time (hexo-word-counter)
-symbols_count_time:
-  symbols: true
-  time: true
-  total_symbols: true
-  total_time: true
-  exclude_codeblock: true
-  wpm: 300
-  suffix: 分钟
-
 # Home page setting
 # path: Root path for your blogs index page. (default = '')
 # per_page: Posts displayed per page. (0 = disable pagination)
@@ -89,13 +79,7 @@ pagination_dir: page
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: next
-
-search:
-  path: search.xml
-  field: post
-  format: html
-  limit: 10000
+theme: fluid
 
 # RSS feed (hexo-generator-feed)
 feed:

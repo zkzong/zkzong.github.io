@@ -1,6 +1,6 @@
 # Zong's Blog
 
-基于 [Hexo 8](https://hexo.io/) + [NexT 8](https://theme-next.js.org/) 的个人技术博客源码。
+基于 [Hexo 8](https://hexo.io/) + [Fluid](https://hexo.fluid-dev.com/) 的个人技术博客源码。
 
 - 线上地址：<https://zkzong.github.io/>
 - 源码分支：`hexo`
@@ -11,27 +11,31 @@
 | 组件 | 版本 / 说明 |
 | --- | --- |
 | Hexo | 8.1.2（内置 Nunjucks 模板渲染） |
-| 主题 | NexT 8.29.1，Gemini 配色，源码位于 `themes/next/` |
-| 搜索 | `hexo-generator-searchdb`，生成 `search.xml` |
-| 评论 | Gitalk |
+| 主题 | [Fluid](https://github.com/fluid-dev/hexo-theme-fluid) 1.9.9（npm 安装，位于 `node_modules/hexo-theme-fluid`） |
+| 搜索 | Fluid 内置本地搜索，生成 `local-search.xml` |
+| 评论 | Gitalk（issue 映射与 NexT 时期保持一致） |
 | 统计 | Busuanzi 访问计数 |
 | 部署 | `hexo-deployer-git` 推送到 `master` 分支 |
 
 ```text
 .
 ├── _config.yml            # Hexo 站点配置（标题、链接、部署等）
-├── _config.next.yml       # NexT 主题定制配置（菜单、Gitalk、搜索、Busuanzi 等）
+├── _config.fluid.yml      # Fluid 主题定制配置（菜单、Gitalk、搜索、Busuanzi 等）
+├── _config.next.yml       # 旧 NexT 配置（已停用，仅保留用于回退）
 ├── package.json           # 依赖与 npm 脚本
 ├── scripts/
 │   └── auto-excerpt.js    # 自动生成首页 150 字摘要
 ├── source/
 │   ├── _posts/            # 文章，按技术分类放在子目录中
-│   ├── about/             # 关于页
-│   ├── categories/        # 分类页
-│   └── tags/              # 标签页
-└── themes/
-    └── next/              # NexT 主题（除定制配置外不建议直接改）
+│   └── about/             # 关于页（需 `layout: about`）
+└── themes/                # 旧主题目录（Fluid 通过 npm 安装，不使用此目录）
 ```
+
+说明：
+
+- 分类页 `/categories/`、标签页 `/tags/` 和 404 页面由 Fluid 自动生成，无需在 `source/` 下创建对应页面。
+- 关于页 `source/about/index.md` 的 Front Matter 需要包含 `layout: about`，内容展示由 `_config.fluid.yml` 中的 `about` 配置控制。
+- 主题自带的图标、默认头图等静态资源位于 `node_modules/hexo-theme-fluid/source/img/`；如需替换为个人头像或背景图，可放到 `source/img/` 并在 `_config.fluid.yml` 中修改路径。
 
 生成产物（不纳入 Git）：`public/`、`db.json`、`.deploy_git/`、`node_modules/`。
 
@@ -207,6 +211,7 @@ git push origin hexo
 注意事项：
 
 - `.gitignore` 已忽略 `node_modules/`、`public/`、`db.json`、`npm-debug.log`、`.deploy_git/`、`.idea/`，不要把它们重新加入版本控制。
-- 主题定制放在根目录 `_config.next.yml`，升级 `themes/next/` 时不会丢失配置。
+- 主题定制放在根目录 `_config.fluid.yml`，升级 `hexo-theme-fluid` 时不会丢失配置；完整默认配置见 `node_modules/hexo-theme-fluid/_config.yml`。
+- 依赖安装时如遇 peer dependency 冲突，可使用 `npm install --legacy-peer-deps`。
 - `_config.yml` 需使用 UTF-8（无 BOM）编码编辑；在 PowerShell 5 中避免用 `Get-Content` 默认编码读取后再 `Set-Content -Encoding utf8` 写回，否则中文会乱码。
 - 若合并了新的依赖或修改了 `package.json`，记得同步提交 `package-lock.json`。
