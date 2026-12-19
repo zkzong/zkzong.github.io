@@ -6,7 +6,7 @@ categories: Java
 
 ## 1. Java类装载过程
 
-![类加载过程](http://upload-images.jianshu.io/upload_images/292448-0ae50e84c96b2abb.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![类加载过程](<Class.forName()与ClassLoader.loadClass()的区别/292448-0ae50e84c96b2abb.webp>)
 
 **装载**：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成Java.lang.class对象； 
 

@@ -44,7 +44,7 @@ for [Windows](http://docs.docker.com/windows/started/) and [Mac OS X](http://doc
 
 上一节运行`docker run hello-world`命令。使用这个命令完成使用Docker的主要任务。命令分三部分：
 
-![http://docs.docker.com/tutimg/container_explainer.png](http://docs.docker.com/tutimg/container_explainer.png)
+![http://docs.docker.com/tutimg/container_explainer.png](docker入门/container_explainer.png)
 
 ## 4. 查找并运行whalesay镜像
 
@@ -53,12 +53,12 @@ for [Windows](http://docs.docker.com/windows/started/) and [Mac OS X](http://doc
 ### 4.1 定位whalesay镜像
 
 1. 打开浏览器进入DockerHub
-![http://docs.docker.com/tutimg/browse_and_search.png](http://docs.docker.com/tutimg/browse_and_search.png)
+![http://docs.docker.com/tutimg/browse_and_search.png](docker入门/browse_and_search.png)
 2. 单击`Browse & Search`
 3. 在搜索框中输入`whalesay`
-![http://docs.docker.com/tutimg/image_found.png](http://docs.docker.com/tutimg/image_found.png)
+![http://docs.docker.com/tutimg/image_found.png](docker入门/image_found.png)
 4. 单击docker/whalesay镜像
-![http://docs.docker.com/tutimg/whale_repo.png](http://docs.docker.com/tutimg/whale_repo.png)
+![http://docs.docker.com/tutimg/whale_repo.png](docker入门/whale_repo.png)
 每个镜像仓库包含镜像信息。信息中包含如镜像是哪种软件和怎么使用等信息。
 
 ### 4.2 在容器中运行whalesay
@@ -86,7 +86,7 @@ for [Windows](http://docs.docker.com/windows/started/) and [Mac OS X](http://doc
 ## 6. 创建Docker Hub账号和资源
 
 和GitHub账号的注册基本一致，在此不详细介绍。
-![http://docs.docker.com/tutimg/add_repository.png](http://docs.docker.com/tutimg/add_repository.png)
+![http://docs.docker.com/tutimg/add_repository.png](docker入门/add_repository.png)
 
 ## 7. Tag、push、pull镜像
 
@@ -97,7 +97,7 @@ for [Windows](http://docs.docker.com/windows/started/) and [Mac OS X](http://doc
 1. 使用`docker images`列出本地镜像
 2. 找到`docker-whale`镜像的`IMAGE ID`
 3. 使用`IMAGE ID`和`docker tag`命令tag`docker-whale`镜像
-![http://docs.docker.com/tutimg/tagger.png](http://docs.docker.com/tutimg/tagger.png)
+![http://docs.docker.com/tutimg/tagger.png](docker入门/tagger.png)
 `$ docker tag 7d9495d03763 maryatdocker/docker-whale:latest`
 4. 使用`docker push`命令把镜像push到资源库
 `docker push maryatdocker/docker-whale`

@@ -14,7 +14,7 @@ Spring MVC提供model-view-controller架构和已有组件，可以开发灵活�
 ## 1.1 DispatcherServlet
 Spring MVC框架通过DispatcherServlet处理所有的HTTP请求和响应。Spring MVC中DispatcherServlet的请求流程如下图：
 
-![请求流程](http://upload-images.jianshu.io/upload_images/292448-c92eea1a7983d364.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![请求流程](<Spring MVC tutorialspoint/292448-c92eea1a7983d364.webp>)
 
 DispatcherServlet对传入的HTTP请求的事件响应顺序如下：
 

@@ -16,10 +16,10 @@ Map 这样 `Key Value` 的数据结构在开发中是非常经典的结构，�
 
 ### Base 1.7
 
-![1.7 HashMap结构](http://upload-images.jianshu.io/upload_images/292448-5cc05a04cc19f9ec.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![1.7 HashMap结构](HashMap和ConcurrentHashMap原理解析/292448-5cc05a04cc19f9ec.webp)
 
 先来看看 1.7 中的实现：
-![1.7 HashMap实现](http://upload-images.jianshu.io/upload_images/292448-4f03d9ed6ba9139f.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![1.7 HashMap实现](HashMap和ConcurrentHashMap原理解析/292448-4f03d9ed6ba9139f.webp)
 
 图中标记的是 HashMap 中比较核心的几个成员变量，它们的含义分别是：
 1. 初始化桶大小，因为底层是数组，所以这是数组默认的大小。
@@ -65,7 +65,7 @@ transient Entry<K,V>[] table = (Entry<K,V>[]) EMPTY_TABLE;
 
 这个数组，那么它又是如何定义的呢？
 
-![Entry](http://upload-images.jianshu.io/upload_images/292448-19fd1e8de8d406db.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Entry](HashMap和ConcurrentHashMap原理解析/292448-19fd1e8de8d406db.webp)
 
 Entry 是 HashMap 中的一个内部类，从它的成员变量很容易看出：
 
@@ -179,7 +179,7 @@ final Entry<K,V> getEntry(Object key) {
 
 1.8 HashMap 结构图：
 
-[![1.8 HashMap结构](http://upload-images.jianshu.io/upload_images/292448-3b9a0547062ad603.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://ws3.sinaimg.cn/large/006tNc79gy1ftivc5xwb2j30lh0c5dgh.jpg) 
+[![1.8 HashMap结构](HashMap和ConcurrentHashMap原理解析/292448-3b9a0547062ad603.webp)](https://ws3.sinaimg.cn/large/006tNc79gy1ftivc5xwb2j30lh0c5dgh.jpg) 
 
 先来看看几个核心的成员变量：
 
@@ -219,7 +219,7 @@ Node 的核心组成其实也是和 1.7 中的 HashEntry 一样，存放的都�
 
 #### put 方法
 
-[![image](http://upload-images.jianshu.io/upload_images/292448-b4fcb69e43286a47.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://ws4.sinaimg.cn/large/006tNc79gy1ftius4g5wuj30pz0lk0x9.jpg) 
+[![image](HashMap和ConcurrentHashMap原理解析/292448-b4fcb69e43286a47.webp)](https://ws4.sinaimg.cn/large/006tNc79gy1ftius4g5wuj30pz0lk0x9.jpg) 
 
 看似要比 1.7 的复杂，我们一步步拆解：
 
@@ -293,7 +293,7 @@ for (int i = 0; i < 1000; i++) {
 
 如下图：
 
-![环形链表造成死循环](http://upload-images.jianshu.io/upload_images/292448-1ce54aa60faad818.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![环形链表造成死循环](HashMap和ConcurrentHashMap原理解析/292448-1ce54aa60faad818.webp)
 
 ### 遍历方式
 
@@ -331,7 +331,7 @@ ConcurrentHashMap 同样也分为 1.7 、1.8 版，两者在实现上略有不�
 
 先来看看 1.7 的实现，下面是他的结构图：
 
-[![1.7 ConcurrentHashMap结构图](http://upload-images.jianshu.io/upload_images/292448-c13eb00f528b6e64.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://ws4.sinaimg.cn/large/006tNc79gy1ftj0evlsrgj30dw073gm2.jpg) 
+[![1.7 ConcurrentHashMap结构图](HashMap和ConcurrentHashMap原理解析/292448-c13eb00f528b6e64.webp)](https://ws4.sinaimg.cn/large/006tNc79gy1ftj0evlsrgj30dw073gm2.jpg) 
 
 如图所示，是由 Segment 数组、HashEntry 组成，和 HashMap 一样，仍然是数组加链表。
 
@@ -364,7 +364,7 @@ static final class Segment<K, V> extends ReentrantLock implements Serializable {
 
 看看其中 HashEntry 的组成：
 
-[![HashEntry](http://upload-images.jianshu.io/upload_images/292448-732fb535749ef736.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://ws1.sinaimg.cn/large/006tNc79gy1ftj0mugrgnj30mo06l0tq.jpg) 
+[![HashEntry](HashMap和ConcurrentHashMap原理解析/292448-732fb535749ef736.webp)](https://ws1.sinaimg.cn/large/006tNc79gy1ftj0mugrgnj30mo06l0tq.jpg) 
 
 和 HashMap 非常类似，唯一的区别就是其中的核心数据如 value ，以及链表都是 volatile 修饰的，保证了获取时的可见性。
 
@@ -439,12 +439,12 @@ final V put(K key, int hash, V value, boolean onlyIfAbsent) {
 
 首先第一步的时候会尝试获取锁，如果获取失败肯定就有其他线程存在竞争，则利用 `scanAndLockForPut()` 自旋获取锁。
 
-[![获取锁](http://upload-images.jianshu.io/upload_images/292448-dc48342426882f42.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://ws4.sinaimg.cn/large/006tNc79gy1ftj2a3a5b7j30qj0f9dis.jpg) 
+[![获取锁](HashMap和ConcurrentHashMap原理解析/292448-dc48342426882f42.webp)](https://ws4.sinaimg.cn/large/006tNc79gy1ftj2a3a5b7j30qj0f9dis.jpg) 
 
 1.  尝试自旋获取锁。
 2.  如果重试的次数达到了 `MAX_SCAN_RETRIES` 则改为阻塞锁获取，保证能获取成功。
 
-[![put方法](http://upload-images.jianshu.io/upload_images/292448-286bebeea90b5a6f.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://ws4.sinaimg.cn/large/006tKfTcgy1ftj2lxexeqj30rw0lfwie.jpg) 
+[![put方法](HashMap和ConcurrentHashMap原理解析/292448-286bebeea90b5a6f.webp)](https://ws4.sinaimg.cn/large/006tKfTcgy1ftj2lxexeqj30rw0lfwie.jpg) 
 
 再结合图看看 put 的流程。
 
@@ -493,13 +493,13 @@ ConcurrentHashMap 的 get 方法是非常高效的，**因为整个过程都不�
 
 首先来看下底层的组成结构：
 
-![1.8 ConcurrentHashMap结构图](http://upload-images.jianshu.io/upload_images/292448-0670eb5f6a7f20bd.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![1.8 ConcurrentHashMap结构图](HashMap和ConcurrentHashMap原理解析/292448-0670eb5f6a7f20bd.webp)
 
 看起来是不是和 1.8 HashMap 结构类似？
 
 其中抛弃了原有的 Segment 分段锁，而采用了 `CAS + synchronized` 来保证并发安全性。
 
-![Node类](http://upload-images.jianshu.io/upload_images/292448-9ad1459601947f57.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Node类](HashMap和ConcurrentHashMap原理解析/292448-9ad1459601947f57.webp)
 
 也将 1.7 中存放数据的 HashEntry 改为 Node，但作用都是相同的。
 
@@ -509,7 +509,7 @@ ConcurrentHashMap 的 get 方法是非常高效的，**因为整个过程都不�
 
 重点来看看 put 函数：
 
-![put方法](http://upload-images.jianshu.io/upload_images/292448-edf4d0b20afdf7c8.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![put方法](HashMap和ConcurrentHashMap原理解析/292448-edf4d0b20afdf7c8.webp)
 
 1. 根据 key 计算出 hashcode 。
 2. 判断是否需要进行初始化。
@@ -520,7 +520,7 @@ ConcurrentHashMap 的 get 方法是非常高效的，**因为整个过程都不�
 
 #### get 方法
 
-![get方法](http://upload-images.jianshu.io/upload_images/292448-ccdabb94bc6bf28f.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![get方法](HashMap和ConcurrentHashMap原理解析/292448-ccdabb94bc6bf28f.webp)
 
 *   根据计算出来的 hashcode 寻址，如果就在桶上那么直接返回值。
 *   如果是红黑树那就按照树的方式获取值。

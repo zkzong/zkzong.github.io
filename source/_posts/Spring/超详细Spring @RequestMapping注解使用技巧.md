@@ -14,7 +14,7 @@ categories: Spring
 
 在对 Spring MVC 进行配置的时候, 你需要指定请求与处理方法之间的映射关系。
 
-[![Spring MVC请求过程](http://upload-images.jianshu.io/upload_images/292448-cbf2023fd40d3c4e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)](https://i2.wp.com/springframework.guru/wp-content/uploads/2017/09/mvc.png) 
+[![Spring MVC请求过程](<超详细Spring @RequestMapping注解使用技巧/292448-cbf2023fd40d3c4e.webp>)](https://i2.wp.com/springframework.guru/wp-content/uploads/2017/09/mvc.png) 
 
 要配置 Web 请求的映射，就需要你用上 @RequestMapping 注解。
 

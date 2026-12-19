@@ -12,7 +12,7 @@ categories: JVM
 
 我们的Java HTTP服务属于OLTP类型，对成功率和响应时间的要求比较高，在生产环境中出现偶现的成功率突然下降然后又自动恢复的情况，如图所示：
 
-![](http://upload-images.jianshu.io/upload_images/292448-7a26f1eb93dae367.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-7a26f1eb93dae367.webp>)
 
 JVM和GC相关的参数如下：
 
@@ -57,7 +57,7 @@ jmap -histo:live PID
 
 如果Cache内容过多也会导致JVM老年代容易被用满导致频繁GC，因此调出GC日志进行查看，发现每次GC以后内存使用一般是从20G降低到5G左右，因此常驻内存的Cache不是导致GC长时间卡顿的根本原因。对于GC LOG的查看有多种方式，使用VisualVM比较直观，需要使用VisualGC：
 
-![](http://upload-images.jianshu.io/upload_images/292448-632740fc2428e4ff.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-632740fc2428e4ff.webp>)
 
 从图中我们可以看到Eden区和老年代的空间分配，由于整体内存是20G，设置`-XX:NewRatio=2`。因此老年代是14G，Eden区＋S0+S1=7G。
 
@@ -84,7 +84,7 @@ jmap -histo:live PID
 
 首先补充一下CMS的相关知识，在CMS整个过程中有两个步骤是STW的，如图红色部分：
 
-![](http://upload-images.jianshu.io/upload_images/292448-1a0da18dd572c207.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-1a0da18dd572c207.webp>)
 
 CMS并非没有暂停，而是用两次短暂停来替代串行标记整理算法的长暂停，它的收集周期是这样：
 
@@ -96,13 +96,13 @@ CMS并非没有暂停，而是用两次短暂停来替代串行标记整理算�
 
 通过GC日志和成功率下降的时间点进行比对发现并不是每一次老年代GC都会导致成功率的下降，但是从中发现了一个规律：
 
-![](http://upload-images.jianshu.io/upload_images/292448-1de777a5285dc4cd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-1de777a5285dc4cd.webp>)
 
 前两次GC CMS-Remark过程在4s左右造成了成功率的下降，但是第三次GC并没有对成功率造成明显的影响，CMS-Remark只有0.18s。Java HTTP 服务是通过Nginx进行反向代理的，nginx设置的超时时间是3s，所以如果GC卡顿在3s以内就不会对成功率造成太大的影响。
 
 从GC日志中又发现一个信息：
 
-![](https://upload-images.jianshu.io/upload_images/292448-2fb127bcc81ae0fa.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-2fb127bcc81ae0fa.webp>)
 
 在文档和相关资料中没有找到蓝色部分的含义，猜测是remark处理的内存量，处理的越多就越慢。添加下面两个参数强制在remark阶段和FULL GC阶段之前先在进行一次年轻代的GC，这样需要进行处理的内存量就不会太多。
 
@@ -117,8 +117,8 @@ CMS并非没有暂停，而是用两次短暂停来替代串行标记整理算�
 
 调优以后效果很明显，下面是两台配置完全相同的服务器在同一时间段的成功率和响应时间监控图，第一个没有添加强制年轻代GC的参数。
 
-![](https://upload-images.jianshu.io/upload_images/292448-7b30aa2ba7127a14.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![](https://upload-images.jianshu.io/upload_images/292448-4ca2f9af93be9f06.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-7b30aa2ba7127a14.webp>)
+![](<JVM系列(六)-Java服务GC参数调优案例/292448-4ca2f9af93be9f06.webp>)
 
 ## 结论
 

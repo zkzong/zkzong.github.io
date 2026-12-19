@@ -33,7 +33,7 @@ categories: Spring
 
 **1. 首先建立一个简单的 Java 项目**（Maven Project），目录结构如下：
 
-![目录结构](http://upload-images.jianshu.io/upload_images/292448-6ae030a7f3424ed7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![目录结构](为什么要用SLF4J/292448-6ae030a7f3424ed7.webp)
 
 **2. 在 pom.xml 中增加 SLF4J API 依赖包**
 
@@ -90,7 +90,7 @@ public class App {
 
 运行程序，即可看到如下图输出：
 
-![slf4j_jdk14](http://upload-images.jianshu.io/upload_images/292448-7f1c8a4e562b8d0e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![slf4j_jdk14](为什么要用SLF4J/292448-7f1c8a4e562b8d0e.webp)
 
 **4. Simple 日志系统**
 
@@ -105,7 +105,7 @@ public class App {
 
 运行程序，即可看到如下图不同输出：
 
-![slf4j_simple](http://upload-images.jianshu.io/upload_images/292448-fb752741037b6ea9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![slf4j_simple](为什么要用SLF4J/292448-fb752741037b6ea9.webp)
 
 **5. Log4j 日志系统（最常用）**
 
@@ -125,7 +125,7 @@ public class App {
 
 Log4j 除了导入 jar 包后，还需要增加一下日志格式的配置文件，我新增了一个`log4j.properties`的日志配置文件，具体 Log4j 详细配置我之前在 [《log4j 项目中的详细配置》](http://blog.mayongfa.cn/128.html) 这篇博客中写过。运行程序，即可看到如下图输出（输出格式可自己配置）：
 
-![slf4j_log4j](http://upload-images.jianshu.io/upload_images/292448-898e648cea010886.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![slf4j_log4j](为什么要用SLF4J/292448-898e648cea010886.webp)
 
 **6. Logback 日志系统**
 
@@ -145,7 +145,7 @@ Log4j 除了导入 jar 包后，还需要增加一下日志格式的配置文件
 
 运行程序，也可看到如下图日志输出：
 
-![slf4j_logback](http://upload-images.jianshu.io/upload_images/292448-422cb16ce7a0d75a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![slf4j_logback](为什么要用SLF4J/292448-422cb16ce7a0d75a.webp)
 
 ## 总结一下
 

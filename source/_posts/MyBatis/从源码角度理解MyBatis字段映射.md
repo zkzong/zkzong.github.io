@@ -166,7 +166,7 @@ public String findPropertyName(String name) {
 }
 ```
 
-![大小写不敏感](http://upload-images.jianshu.io/upload_images/292448-5e3ffa7836f72460.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![大小写不敏感](从源码角度理解MyBatis字段映射/292448-5e3ffa7836f72460.webp)
 
 ## 2. Select .... AS
 
@@ -292,7 +292,7 @@ List<ResultMap> resultMaps = mappedStatement.getResultMaps();
 
 在这次的ResultMap中，相比之前方案，其属性更加的丰富起来。将之前写的Result的信息保存在resultMappings，idResultMappings等中，以备后续使用。
 
-![resultMappings](http://upload-images.jianshu.io/upload_images/292448-73956168a0b02a6e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![resultMappings](从源码角度理解MyBatis字段映射/292448-73956168a0b02a6e.webp)
 
 后续的函数走向和方案一二一致，但在创建自动映射的时候出现了不同。
 
@@ -345,7 +345,7 @@ foundValues = applyAutomaticMappings(rsw, resultMap, metaObject, columnPrefix) |
 
 之后继续往下走，使用applyPropertyMappings来创建对象。其用到了propertyMappings，里面包含了字段名，列名，字段的类型和对应的处理器。
 
-![propertyMappings](http://upload-images.jianshu.io/upload_images/292448-2ccc0ef42b243d04.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![propertyMappings](从源码角度理解MyBatis字段映射/292448-2ccc0ef42b243d04.webp)
 
 遍历整个Mappings。
 
@@ -371,7 +371,7 @@ metaObject.setValue(property, value);
 
 最后就完成了整个类的赋值。
 
-![赋值](http://upload-images.jianshu.io/upload_images/292448-9271873a13994420.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![赋值](从源码角度理解MyBatis字段映射/292448-9271873a13994420.webp)
 
 ## 总结
 

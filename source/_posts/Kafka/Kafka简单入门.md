@@ -28,7 +28,7 @@ Kafka目前主要作为一个分布式的发布订阅式的消息系统使用，
 
 **　　1.3.1 消息传输流程**
 
-![image](http://upload-images.jianshu.io/upload_images/292448-a31a171ae06d7305.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](Kafka简单入门/292448-a31a171ae06d7305.webp)
 
 　　　　**Producer**即生产者，向Kafka集群发送消息，在发送消息之前，会对消息进行分类，即Topic，上图展示了两个producer发送了分类为topic1的消息，另外一个发送了topic2的消息。
 
@@ -40,17 +40,17 @@ Kafka目前主要作为一个分布式的发布订阅式的消息系统使用，
 
 **　　1.3.2 kafka****服务器消息存储策略**
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-0c284f0d2766bae6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-0c284f0d2766bae6.webp)
 
 　　　　谈到kafka的存储，就不得不提到分区，即partitions，创建一个topic时，同时可以指定分区数目，分区数越多，其吞吐量也越大，但是需要的资源也越多，同时也会导致更高的不可用性，kafka在接收到生产者发送的消息之后，会根据均衡策略将消息存储到不同的分区中。
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-0ca2cb3bde6c18ea.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-0ca2cb3bde6c18ea.webp)
 
 　　在每个分区中，消息以顺序存储，最晚接收的的消息会最后被消费。
 
 **　　1.3.3 与生产者的交互**
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-6c727e5f47a7834f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-6c727e5f47a7834f.webp)
 
 　　　　生产者在向kafka集群发送消息的时候，可以通过指定分区来发送到指定的分区中
 
@@ -60,7 +60,7 @@ Kafka目前主要作为一个分布式的发布订阅式的消息系统使用，
 
 **　　1.3.4  与消费者的交互**
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-0b1c5f1f7f0c0fef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-0b1c5f1f7f0c0fef.webp)
 
 　　　　在消费者消费消息时，kafka使用offset来记录当前消费的位置
 
@@ -113,7 +113,7 @@ cd进入kafka解压目录，输入
 
 `启动zookeeper成功后会看到如下的输出`
 
-![image](http://upload-images.jianshu.io/upload_images/292448-4aaf71881e19ffe0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](Kafka简单入门/292448-4aaf71881e19ffe0.webp)
 
 　　　　2.启动kafka
 
@@ -123,7 +123,7 @@ cd进入kafka解压目录，输入
 
 `启动kafka成功后会看到如下的输出`
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-e54704b4e6a97c1f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-e54704b4e6a97c1f.webp)
 
 ### 2.5.       创建第一个消息
 
@@ -137,7 +137,7 @@ cd进入kafka解压目录，输入
 
 `　　　　创建一个名为test的topic`
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-543fa2f828e83cc8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-543fa2f828e83cc8.webp)
 
         　在创建topic后可以通过输入
 
@@ -153,7 +153,7 @@ cd进入kafka解压目录，输入
 
 `　　　可以创建一个用于消费topic为test的消费者`
 
- ![image](http://upload-images.jianshu.io/upload_images/292448-d67aee917834a3e6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+ ![image](Kafka简单入门/292448-d67aee917834a3e6.webp)
 
          消费者创建完成之后，因为还没有发送任何数据，因此这里在执行后没有打印出任何数据
 
@@ -171,7 +171,7 @@ cd进入kafka解压目录，输入
 
 在发送完消息之后，可以回到我们的消息消费者终端中，可以看到，终端中已经打印出了我们刚才发送的消息
 
-![image](http://upload-images.jianshu.io/upload_images/292448-6a11a41d8dde042d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](Kafka简单入门/292448-6a11a41d8dde042d.webp)
 
 ## 3.       在java程序中使用kafka
 
@@ -179,7 +179,7 @@ cd进入kafka解压目录，输入
 
 　　　　**3.1  创建Topic**
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-e5e3ec636b3b9198.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-e5e3ec636b3b9198.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public static void main(String[] args) { //创建topic
     Properties props = new Properties();
@@ -197,7 +197,7 @@ cd进入kafka解压目录，输入
     }
 }</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-2280fd9c0ccd0c7e.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-2280fd9c0ccd0c7e.webp)](javascript:void(0); "复制代码") 
 
 　　使用AdminClient API可以来控制对kafka服务器进行配置，我们这里使用
 
@@ -207,7 +207,7 @@ cd进入kafka解压目录，输入
 
 **3.2  Producer生产者发送消息**
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-af90e0eca11ae2fe.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-af90e0eca11ae2fe.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public static void main(String[] args){
     Properties props = new Properties();
@@ -227,13 +227,13 @@ cd进入kafka解压目录，输入
 
 }</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-b679e022e8af0b8b.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-b679e022e8af0b8b.webp)](javascript:void(0); "复制代码") 
 
 使用producer发送完消息可以通过2.5中提到的服务器端消费者监听到消息。也可以使用接下来介绍的java消费者程序来消费消息
 
 **3.3 Consumer消费者消费消息**
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-39a37d677f75eccb.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-39a37d677f75eccb.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public static void main(String[] args){
     Properties props = new Properties();
@@ -253,7 +253,7 @@ cd进入kafka解压目录，输入
     }
 }</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-9083c8cd0db98f77.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-9083c8cd0db98f77.webp)](javascript:void(0); "复制代码") 
 
 这里我们使用Consume API 来创建了一个普通的java消费者程序来监听名为“topic-test”的Topic，每当有生产者向kafka服务器发送消息，我们的消费者就能收到发送的消息。
 
@@ -267,7 +267,7 @@ Spring-kafka是正处于孵化阶段的一个spring子项目，能够使用sprin
 
 1.  引入pom文件
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-64e676f3eddd38f3.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-64e676f3eddd38f3.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;"><!--kafka start-->
 <dependency>
@@ -286,7 +286,7 @@ Spring-kafka是正处于孵化阶段的一个spring子项目，能够使用sprin
     <version>1.3.0.RELEASE</version>
 </dependency></pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-3fe1dc17205ebd9a.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-3fe1dc17205ebd9a.webp)](javascript:void(0); "复制代码") 
 
 1.  创建配置类
 
@@ -301,7 +301,7 @@ Spring-kafka是正处于孵化阶段的一个spring子项目，能够使用sprin
 
 在kafkaConfig类中添加配置
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-603f22499deb4f87.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-603f22499deb4f87.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">@Configuration
 @EnableKafka public class KafkaConfig { //topic config Topic的配置开始
@@ -314,13 +314,13 @@ Spring-kafka是正处于孵化阶段的一个spring子项目，能够使用sprin
     } //topic的配置结束
  }</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-cba97701860c6ab5.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-cba97701860c6ab5.webp)](javascript:void(0); "复制代码") 
 
 1.  配置生产者Factory及Template
 
 在上面的配置文件中追加
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-d33ca8712b521874.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-d33ca8712b521874.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">//producer config start
  @Bean public ProducerFactory<Integer, String> producerFactory() { return new DefaultKafkaProducerFactory<Integer,String>(producerConfigs());
@@ -339,13 +339,13 @@ Spring-kafka是正处于孵化阶段的一个spring子项目，能够使用sprin
     @Bean public KafkaTemplate<Integer, String> kafkaTemplate() { return new KafkaTemplate<Integer, String>(producerFactory());
     } //producer config end</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-0e9da68de3327f1f.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-0e9da68de3327f1f.webp)](javascript:void(0); "复制代码") 
 
 5.配置ConsumerFactory
 
 在上面的配置文件中追加
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-60fc6f38c0a66432.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-60fc6f38c0a66432.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">//consumer config start
  @Bean public ConcurrentKafkaListenerContainerFactory<Integer,String> kafkaListenerContainerFactory(){
@@ -366,11 +366,11 @@ Spring-kafka是正处于孵化阶段的一个spring子项目，能够使用sprin
         props.put("value.deserializer", "org.apache.kafka.common.serialization.StringDeserializer"); return props;
     } //consumer config end</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-2b191c39b7242ed4.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-2b191c39b7242ed4.webp)](javascript:void(0); "复制代码") 
 
 **4.2  创建消息生产者**
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-3166a5fb6b0b8d2c.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-3166a5fb6b0b8d2c.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">//使用spring-kafka的template发送一条消息 发送多条消息只需要循环多次即可
 public static void main(String[] args) throws ExecutionException, InterruptedException {
@@ -386,13 +386,13 @@ public static void main(String[] args) throws ExecutionException, InterruptedExc
         });
 }</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-5192b20868fe1c35.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-5192b20868fe1c35.webp)](javascript:void(0); "复制代码") 
 
 **4.3    创建消息消费者**
 
 我们首先创建一个一个用于消息监听的类，当名为”topic-test”的topic接收到消息之后，我们的这个listen方法就会调用。
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-540f9545d687731c.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-540f9545d687731c.webp)](javascript:void(0); "复制代码") 
 
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public class SimpleConsumerListener { private final static Logger logger = LoggerFactory.getLogger(SimpleConsumerListener.class); private final CountDownLatch latch1 = new CountDownLatch(1);
 
@@ -401,7 +401,7 @@ public static void main(String[] args) throws ExecutionException, InterruptedExc
     }
 }</pre>
 
-[![复制代码](http://upload-images.jianshu.io/upload_images/292448-843ac4cd7745182a.gif?imageMogr2/auto-orient/strip)](javascript:void(0); "复制代码") 
+[![复制代码](Kafka简单入门/292448-843ac4cd7745182a.webp)](javascript:void(0); "复制代码") 
 
  我们同时也需要将这个类作为一个Bean配置到KafkaConfig中
 

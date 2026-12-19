@@ -23,7 +23,7 @@ jvm体系总体分四大块：
 
 这里画了一个思维导图，将所有的知识点进行了陈列，因为图比较大可以点击右键下载了放大查看。
 
-![](http://upload-images.jianshu.io/upload_images/292448-a71835d403e25743.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(八)-jvm知识点总览/292448-a71835d403e25743.webp>)
 
 ## 类的加载机制
 
@@ -42,7 +42,7 @@ jvm体系总体分四大块：
 
 类的生命周期包括这几个部分，加载、连接、初始化、使用和卸载，其中前三部是类的加载的过程,如下图；
 
-![image](http://upload-images.jianshu.io/upload_images/292448-0c839b7f3d8808c6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<JVM系列(八)-jvm知识点总览/292448-0c839b7f3d8808c6.webp>)
 
 *   加载：查找并加载类的二进制数据，在Java堆中也创建一个java.lang.Class类的对象
 *   连接：连接又包含三块内容：验证、准备、解析。1）验证：文件格式、元数据、字节码、符号引用验证；2）准备：为类的静态变量分配内存，并将其初始化为默认值；3）解析：把类中的符号引用转换为直接引用
@@ -56,7 +56,7 @@ jvm体系总体分四大块：
 
 **类加载器**
 
-![类加载器](http://upload-images.jianshu.io/upload_images/292448-31c4bf5e34f956bc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![类加载器](<JVM系列(八)-jvm知识点总览/292448-31c4bf5e34f956bc.webp>)
 
 *   启动类加载器：Bootstrap ClassLoader，负责加载存放在JDK\jre\lib(JDK代表JDK的安装目录，下同)下，或被-Xbootclasspath参数指定的路径中的，并且能被虚拟机识别的类库。
 *   扩展类加载器：Extension ClassLoader，该加载器由sun.misc.Launcher$ExtClassLoader实现，它负责加载DK\jre\lib\ext目录中，或者由java.ext.dirs系统变量指定的路径中的所有类库（如javax.*开头的类），开发者可以直接使用扩展类加载器。
@@ -77,7 +77,7 @@ jvm体系总体分四大块：
 
 **jvm内存结构**
 
-![jvm内存结构](http://upload-images.jianshu.io/upload_images/292448-bf3254e5339d4b30.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![jvm内存结构](<JVM系列(八)-jvm知识点总览/292448-bf3254e5339d4b30.webp>)
 
 > 方法区和堆是所有线程共享的内存区域；而java栈、本地方法栈和程序计数器是运行是线程私有的内存区域。
 
@@ -154,11 +154,11 @@ GC最基础的算法有三种：标记 -清除算法、复制算法、标记-压
 
 Young GC日志：
 
-![Young GC日志](https://upload-images.jianshu.io/upload_images/292448-2a176b301d4f30d8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Young GC日志](<JVM系列(八)-jvm知识点总览/292448-2a176b301d4f30d8.webp>)
 
 Full GC日志：
 
-![Full GC日志](https://upload-images.jianshu.io/upload_images/292448-1ce98453e9ddfa91.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Full GC日志](<JVM系列(八)-jvm知识点总览/292448-1ce98453e9ddfa91.webp>)
 
 
 **调优命令**

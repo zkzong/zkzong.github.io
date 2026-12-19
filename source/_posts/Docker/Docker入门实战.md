@@ -15,7 +15,7 @@ categories: Docker
 Docker是一个开源的应用容器引擎，让开发者可以打包他们的应用以及依赖包到一个可移植的容器中，然后发布到任何流行的Linux机器上，也可以实现虚拟化，容器是完全使用沙箱机制，相互之间不会有任何接口。
 
 Docker是世界领先的软件容器平台。开发人员利用Docker可以消除协作编码时“在我的机器上可正常工作”的问题。运维人员利用Docker可以在隔离容器中并行运行和管理应用，获得更好的计算密度。企业利用Docker可以构建敏捷的软件交付管道，以更快的速度、更高的安全性和可靠的信誉为Linux和Windows Server应用发布新功能。
-![Docker](https://upload-images.jianshu.io/upload_images/292448-b047255e21509400.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Docker](Docker入门实战/292448-b047255e21509400.webp)
 
 ## Docker优点
 
@@ -30,7 +30,7 @@ Docker让开发者可以打包他们的应用以及依赖包到一个可移植�
 
 ## Docker架构
 Docker使用C/S架构，Client通过接口与Server进程通信实现容器的构建，运行和发布，如图：
-![Docker架构](https://upload-images.jianshu.io/upload_images/292448-d2128dffe09df25b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Docker架构](Docker入门实战/292448-d2128dffe09df25b.webp)
 
 ### Host（Docker 宿主机）
 

@@ -30,7 +30,7 @@ JPA仅仅是一种规范，也就是说JPA仅仅定义了一些接口，而接�
 
 JPA是一套ORM规范，Hibernate实现了JPA规范！如图：
 
-![JPA规范与ORM框架之间的关系](https://upload-images.jianshu.io/upload_images/292448-feea516e5970b6d6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![JPA规范与ORM框架之间的关系](<JPA、Hibernate、Spring Data JPA之间的关系/292448-feea516e5970b6d6.webp>)
 
 
 **什么是spring data jpa？**
@@ -39,7 +39,7 @@ spirng data jpa是spring提供的一套简化JPA开发的框架，按照约定�
 
 Spring Data JPA 可以理解为 JPA 规范的再次封装抽象，底层还是使用了 Hibernate 的 JPA 技术实现。如图：
 
-![spring data jpa、jpa以及ORM框架之间的关系](https://upload-images.jianshu.io/upload_images/292448-abf082949a72c72a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![spring data jpa、jpa以及ORM框架之间的关系](<JPA、Hibernate、Spring Data JPA之间的关系/292448-abf082949a72c72a.webp>)
 
 
 接口约定命名规则：

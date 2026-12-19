@@ -20,7 +20,7 @@ Server部分包括Admin用户界面并独立运行于被监控应用。Client部
 这样，即使应用挂掉了或者不能正常运行，监控的Server依然正常运行。假如你有多个应用（比如Spring Boot微服务应用），每个应用运行多个实例。对于传统的Actuator监控，很难单独访问每个应用，因为你要跟踪有多少实例及它们在哪运行。
 
 对于Spring Boot Admin，被监控应用的每个实例（Client）在启动时注册到Server，每个实例在Admin Server就有一个单点，就可以检查它们的状态了。
-![Spring Boot Admin](https://upload-images.jianshu.io/upload_images/292448-8fd9e6ea8a1709a6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Spring Boot Admin](<Spring Boot Admin入门指南/292448-8fd9e6ea8a1709a6.webp>)
 
 ## Server配置
 首先对Spring Boot Admin Server进行配置。
@@ -47,7 +47,7 @@ Server部分包括Admin用户界面并独立运行于被监控应用。Client部
 }
 ```
 现在运行程序并在浏览器打开`http://localhost:8080/`，可以看到如下界面：
-![Admin Server](https://upload-images.jianshu.io/upload_images/292448-2d3bb1c6a118fe1a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Admin Server](<Spring Boot Admin入门指南/292448-2d3bb1c6a118fe1a.webp>)
 
 Server运行正常，但是没有Client注册。
 
@@ -71,7 +71,7 @@ spring.boot.admin.client.url=http://localhost:8080
 
 打开Admin Server界面就可以看到Client应用了。点击应用名称显示应用详情页。
 
-![应用详情页](https://upload-images.jianshu.io/upload_images/292448-e39086793a9d0a69.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![应用详情页](<Spring Boot Admin入门指南/292448-e39086793a9d0a69.webp>)
 
 如果你看到上面最少信息的界面，意味着你的项目中没有添加Actuator。记住，Spring Boot Admin使用Actuator端点监控应用运行状况。幸运的是，只需要在项目中添加依赖，自动配置会解决其他问题。
 
@@ -88,7 +88,7 @@ management.endpoints.web.exposure.include=*
 ```
 
 暴露Actuator端点后就可以在Admin Server上看到更多的信息了。
-![image.png](https://upload-images.jianshu.io/upload_images/292448-64cf77cd77e14cf5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](<Spring Boot Admin入门指南/292448-64cf77cd77e14cf5.webp>)
 
 更多细节可以查看[这篇文章](https://www.vojtechruzicka.com/spring-boot-actuator/)。
 
@@ -169,7 +169,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 这段代码的作用是：限制只有通过HTTP基本认证和登录用户可以使用Admin管理界面。登录界面和静态资源（javascript, HTML, CSS）是公开的，否则无法登录。它是基于cookie的CSRF保护。你可以看到在CSRF保护中有些路径被忽略了，因为Admin Server[缺少适当的支持](http://codecentric.github.io/spring-boot-admin/current/#_csrf_on_actuator_endpoints)。
 
 重启Server，可以看到更加美观的登录界面。
-![Spring Boot Admin Server登录界面](https://upload-images.jianshu.io/upload_images/292448-8d42699dcfe8a688.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Spring Boot Admin Server登录界面](<Spring Boot Admin入门指南/292448-8d42699dcfe8a688.webp>)
 
 ## 云服务发现
 
@@ -180,7 +180,7 @@ Spring Boot Admin client并不是唯一可以注册应用到Server的方式。Ad
 服务监控后，如果服务出错当然希望能够得到通知。Spring Boot Admin提供了多种通知选项。
 
 第一次访问Admin Server页面时，它会提示要求显示推送通知的权限。一旦出现问题，你会收到提示信息。
-![通知](https://upload-images.jianshu.io/upload_images/292448-ec1562c77afcfb9e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![通知](<Spring Boot Admin入门指南/292448-ec1562c77afcfb9e.webp>)
 
 其他通知需要简单配置。一般只需要在`application.properties`配置就行。目前支持的服务有：
 * Mail

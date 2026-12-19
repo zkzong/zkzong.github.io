@@ -14,7 +14,7 @@ RocketMQ由四部分组成，先来直观地了解一下这些角色以及各自
 
 为了消除单点故障，增加可靠性或增大吞吐量，可以在多台机器上部署多个NameServer和Broker，为每个Broker部署一个或多个Slave。
 
-![RocketMQ各个角色间关系﻿](https://upload-images.jianshu.io/upload_images/292448-3872b423b2cdd4b2.jpeg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1080/q/50)
+![RocketMQ各个角色间关系﻿](RocketMQ生产环境下的配置和使用/292448-3872b423b2cdd4b2.webp)
 
 了解了四种角色以后，再介绍一下Topic和Message Queue这两个名词。一个分布式消息队列中间件部署好以后，可以给很多个业务提供服务，同一个业务也有不同类型的消息要投递，这些不同类型的消息以不同的Topic名称来区分。所以发送和接收消息前，先创建Topic，针对某个Topic发送和接收消息。有了Topic以后，还需要解决性能问题。如果一个Topic要发送和接收的数据量非常大，需要能支持增加并行处理的机器来提高处理速度，这时候一个Topic可以根据需求设置一个或多个Message Queue，Message Queue类似分区或Partition。Topic有了多个Message Queue后，消息可以并行地向各个Message Queue发送，消费者也可以并行地从多个Message Queue读取消息并消费。
 
@@ -222,7 +222,7 @@ mvn spring-boot:run
 
 服务启动后，在浏览器里访问server_ip_address:8080（server_ip_address是启动rocketmq-console的机器IP）地址就可看到集群的状态。
 
-![rocketmq-console页面](https://upload-images.jianshu.io/upload_images/292448-4df74f9cf252ea06.jpeg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1080/q/50)
+![rocketmq-console页面](RocketMQ生产环境下的配置和使用/292448-4df74f9cf252ea06.webp)
 
 ### 2.6 本章小结﻿
 

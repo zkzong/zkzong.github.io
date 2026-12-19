@@ -12,23 +12,23 @@ FindBugs有两种安装方式：
 
 ## 2. Eclipse在线安装FindBugs
 1. 打开Help -> Install New Software，点击Add按钮，弹出如下对话框
-![Add Repository](http://img.blog.csdn.net/20151106141307324)
+![Add Repository](<Eclipse MyEclipse安装FindBugs/20151106141307324.jpg>)
 Location的值：`http://findbugs.cs.umd.edu/eclipse`
 按照提示安装，完成之后重启即可。
 
 ## 3. MyEclipse使用插件安装FindBugs
 1. 首先下载FindBugs插件，本文提供一个下载链接：[http://downloads.sourceforge.net/project/findbugs/findbugs%20eclipse%20plugin/1.3.9/edu.umd.cs.findbugs.plugin.eclipse_1.3.9.20090821.zip?use_mirror=ncu](http://downloads.sourceforge.net/project/findbugs/findbugs%20eclipse%20plugin/1.3.9/edu.umd.cs.findbugs.plugin.eclipse_1.3.9.20090821.zip?use_mirror=ncu)，也可去[官网](http://findbugs.sourceforge.net/index.html)下载。
 2. 解压下载的文件，获取如下文件夹
-![文件夹](http://img.blog.csdn.net/20151106141343177)
+![文件夹](<Eclipse MyEclipse安装FindBugs/20151106141343177.jpg>)
 3. 把该文件夹拷贝到MyEclipse安装路径的`Common/plugins`目录下。
 4. 修改bundles.info文件，该文件位于`D:\MyEclipse\MyEclipse 10\configuration\org.eclipse.equinox.simpleconfigurator`目录下。在bundles.info最后一行添加`edu.umd.cs.findbugs.plugin.eclipse,1.3.9.20090821,file:/D:/MyEclipse/Common/plugins/edu.umd.cs.findbugs.plugin.eclipse_1.3.9.20090821/,4,false`
 5. 完成之后重启即可。
 
 ## 4. 使用
 1. 在需要查找bug的java文件、包或项目上点击右键，选择Find Bugs。
-![Find Bugs](http://img.blog.csdn.net/20151106143346740)
+![Find Bugs](<Eclipse MyEclipse安装FindBugs/20151106143346740.png>)
 2. 在Bug Explorer中查看相关的bug情况。
-![Bug Explorer](http://img.blog.csdn.net/20151106143412750)
+![Bug Explorer](<Eclipse MyEclipse安装FindBugs/20151106143412750.jpg>)
 如果没有找到Bug Explorer可以通过Window -> Show View -> Other打开。
 
 参考文章：

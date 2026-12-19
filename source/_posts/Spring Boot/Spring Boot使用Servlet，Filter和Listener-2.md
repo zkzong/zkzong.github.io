@@ -177,5 +177,5 @@ public class SpringBootApp {
 运行`SpringBootApp.java`类。可以通过`Run -> Run as -> Java Application`或者使用`mvn spring-boot：run`命令运行spring boot应用。
 
 启动成功后，在浏览器输入`http://localhost:8080/myServlet?name=Sunil%20Singh%20Bora`。
-![浏览器显示](https://upload-images.jianshu.io/upload_images/292448-8720f2ac8a37aa30.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![浏览器显示](<Spring Boot使用Servlet，Filter和Listener-2/292448-8720f2ac8a37aa30.webp>)
 

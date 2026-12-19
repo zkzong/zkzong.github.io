@@ -237,7 +237,7 @@ tracker_server=192.100.139.122:22122  #tracker服务器IP2和端口
 ```
 /usr/bin/fdfs_test /etc/fdfs/client.conf upload client.conf
 ```
-# ![image](http://upload-images.jianshu.io/upload_images/292448-caf5fea892ba4587.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+# ![image](FastDFS集群部署/292448-caf5fea892ba4587.webp)
 
 ## 五、在所有storage节点安装fastdfs-nginx-module
 

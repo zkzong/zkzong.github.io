@@ -16,15 +16,15 @@ http://localhost:8080/
 粘贴口令，进入安装界面，如果执行默认的安装，Jenkins就自动配置好了Maven、git等常用插件。如果插件安装失败，可以下载后离线安装。插件下载地址：[http://mirrors.jenkins-ci.org/plugins/](http://mirrors.jenkins-ci.org/plugins/)。最后，创建一个admin用户，完成安装。
 用管理员账号登录Jenkins后，第一次使用前，需要在**“系统管理”->“Global Tool Configuration”->“Maven”**中新增一个Maven，直接输入一个名字，选中“自动安装”，Jenkins会自动下载并安装Maven：
 
-![install-maven](http://upload-images.jianshu.io/upload_images/292448-aebe5ea35ebbc3d2?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![install-maven](Jenkins/292448-aebe5ea35ebbc3d2.webp)
 
 然后，在Jenkins首页选择“新建”，输入名字，选择“构建一个maven项目”：
 
-![new-job](http://upload-images.jianshu.io/upload_images/292448-5a70c1790d3193e0?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![new-job](Jenkins/292448-5a70c1790d3193e0.webp)
 
 在配置页中，源码管理选择Git，填入地址：
 
-![git-config](http://upload-images.jianshu.io/upload_images/292448-b657b0155e247d4b?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![git-config](Jenkins/292448-b657b0155e247d4b.webp)
 
 默认使用master分支。如果需要口令，在Credentials中添加用户名/口令，或者使用SSH Key。
 
@@ -35,7 +35,7 @@ http://localhost:8080/
 * * * * *
 ```
 
-![trigger](http://upload-images.jianshu.io/upload_images/292448-602074bf222795c1?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![trigger](Jenkins/292448-602074bf222795c1.webp)
 
 表示每分钟检查一次。如果你觉得太频繁，可以改成“每3分钟检查一次”：
 ```
@@ -53,7 +53,7 @@ mvn clean package
 
 点击一个构建任务，可以在Console Output中看到控制台详细输出，便于出错排查：
 
-![console-output](http://upload-images.jianshu.io/upload_images/292448-c79765e998eec85d?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![console-output](Jenkins/292448-c79765e998eec85d.webp)
 
 ### 如何部署
 

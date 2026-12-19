@@ -175,12 +175,12 @@ public class DruidStatFilter extends WebStatFilter {
 **使用Druid进行SQL监控的效果**
 我们已经配置完成了Druid的监控，在本地运行Spring Boot的Jar包，运行成功后即可访问Druid监控界面，默认访问地址为：`http://localhost:8080/druid/`，最终的效果图如下所示：
 
-![Login.png](https://upload-images.jianshu.io/upload_images/292448-bfe36b4744fcaf70.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Login.png](<实践Druid作为Spring Boot工程的数据源添加SQL监控/292448-bfe36b4744fcaf70.webp>)
 
 可以看到了我们成功的访问了Druid的监控页面，那么现在输入我们在Bean初始化时候设置的用户名、密码（admin/admin）登录监控平台，进入监控平台首页，如下所示：
 
-![image.png](https://upload-images.jianshu.io/upload_images/292448-979b6eb079648f43.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![image.png](https://upload-images.jianshu.io/upload_images/292448-bf0d2568d7e812b3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](<实践Druid作为Spring Boot工程的数据源添加SQL监控/292448-979b6eb079648f43.webp>)
+![image.png](<实践Druid作为Spring Boot工程的数据源添加SQL监控/292448-bf0d2568d7e812b3.webp>)
 有了Web UI我们就可以方便的从这个UI上看到该工程部署起来后数据源初始化配置以及业务级SQL的执行情况。
 
 ## 4. 总结

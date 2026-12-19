@@ -35,9 +35,9 @@ git push origin master
 
 ## 图解模式
 
-![步骤1](https://upload-images.jianshu.io/upload_images/292448-db73aaa39aa4b644.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![步骤2](https://upload-images.jianshu.io/upload_images/292448-ea9bfcf672e6bf72.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![步骤3](https://upload-images.jianshu.io/upload_images/292448-bbd42635dc8b8b2a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![步骤4](https://upload-images.jianshu.io/upload_images/292448-21ddb9cae8f30c44.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![步骤1](Github上怎样把新commits的代码合并到自己的fork上/292448-db73aaa39aa4b644.webp)
+![步骤2](Github上怎样把新commits的代码合并到自己的fork上/292448-ea9bfcf672e6bf72.webp)
+![步骤3](Github上怎样把新commits的代码合并到自己的fork上/292448-bbd42635dc8b8b2a.webp)
+![步骤4](Github上怎样把新commits的代码合并到自己的fork上/292448-21ddb9cae8f30c44.webp)
 
 [https://www.zhihu.com/question/20393785/answer/30725725](https://www.zhihu.com/question/20393785/answer/30725725)

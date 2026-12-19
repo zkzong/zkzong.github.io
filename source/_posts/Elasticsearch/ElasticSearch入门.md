@@ -55,7 +55,7 @@ ElasticSearch的劣势：
 ### 1.2 Windows
 + 下载并解压Zip文件：elasticsearch-5.2.1.zip
 + 加压后的文件放到F:\elasticsearch-5.2.1
-![image.png](https://upload-images.jianshu.io/upload_images/292448-050e92186ef3cc64.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](ElasticSearch入门/292448-050e92186ef3cc64.webp)
 + 设置环境变量
 ```
 PATH = F:\elasticsearch-5.2.1\bin
@@ -64,7 +64,7 @@ PATH = F:\elasticsearch-5.2.1\bin
 ```
 F:/>elasticsearch.bat
 ```
-![image.png](https://upload-images.jianshu.io/upload_images/292448-668e58e8507b647b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](ElasticSearch入门/292448-668e58e8507b647b.webp)
 + 在浏览器中输入`http://localhost:9200`访问ElasticSearch。可以在命令行中使用`Ctrl + C`停止ElasticSearch服务。
 
 ### 1.3 Ubuntu：使用tar文件安装
@@ -118,7 +118,7 @@ $ ./elasticsearch
 
 ## 2. ElasticSearch REST API URL基础
 ElasticSearch REST API URL应该遵循如下格式。
-![image.png](https://upload-images.jianshu.io/upload_images/292448-ad0ce1919b5f5458.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](ElasticSearch入门/292448-ad0ce1919b5f5458.webp)
 + Server可以是任意的服务器名称或主机名，例如“myserver”。有时使用Node + Port的方式，如“”
 ## 3. ElasticSearch术语
 

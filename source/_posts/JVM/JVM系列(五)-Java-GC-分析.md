@@ -108,10 +108,10 @@ Full GC回收日志：
 通过两张图非常明显看出gc日志构成：
 
 Young GC日志：
-![Young GC日志](https://upload-images.jianshu.io/upload_images/292448-e83c7deda8ae909f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Young GC日志](<JVM系列(五)-Java-GC-分析/292448-e83c7deda8ae909f.webp>)
 
 Full GC日志：
-![Full GC日志](https://upload-images.jianshu.io/upload_images/292448-48e15e35fd1eddd8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Full GC日志](<JVM系列(五)-Java-GC-分析/292448-48e15e35fd1eddd8.webp>)
 
 ## GC分析工具
 
@@ -121,17 +121,17 @@ GChisto是一款专业分析gc日志的工具，可以通过gc日志来分析：
 
 配置好本地的jdk环境之后，双击GChisto.jar，在弹出的输入框中点击 add ，选择gc.log日志
 
-![GChisto](http://upload-images.jianshu.io/upload_images/292448-b2bb069a7f61e167.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![GChisto](<JVM系列(五)-Java-GC-分析/292448-b2bb069a7f61e167.webp>)
 
 *   GC Pause Stats：可以查看GC 的次数、GC的时间、GC的开销、最大GC时间和最小GC时间等，以及相应的柱状图。
 
-![GC Pause Stats](https://upload-images.jianshu.io/upload_images/292448-d85fe5050aa1a04a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![GC Pause Stats](<JVM系列(五)-Java-GC-分析/292448-d85fe5050aa1a04a.webp>)
 
 *   GC Pause Distribution：查看GC停顿的详细分布，x轴表示垃圾收集停顿时间，y轴表示是停顿次数。
 
 *   GC Timeline：显示整个时间线上的垃圾收集。
 
-![GC Timeline](https://upload-images.jianshu.io/upload_images/292448-224f3b597cf475c1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![GC Timeline](<JVM系列(五)-Java-GC-分析/292448-224f3b597cf475c1.webp>)
 
 不过这款工具已经不再维护。
 
@@ -143,7 +143,7 @@ GChisto是一款专业分析gc日志的工具，可以通过gc日志来分析：
 
 进入官网，将打包好的zip或者gz为后缀的压缩包上传，过一会就会拿到分析结果。
 
-![image.png](https://upload-images.jianshu.io/upload_images/292448-e5d3098a854dcc97.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
-![image.png](https://upload-images.jianshu.io/upload_images/292448-4f3fbea9abf019e8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image.png](<JVM系列(五)-Java-GC-分析/292448-e5d3098a854dcc97.webp>)
+![image.png](<JVM系列(五)-Java-GC-分析/292448-4f3fbea9abf019e8.webp>)
 
 推荐使用此工具进行gc分析。

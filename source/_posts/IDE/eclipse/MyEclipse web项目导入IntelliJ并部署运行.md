@@ -16,7 +16,7 @@ categories: eclipse
 3. `Deployment | + | Artifact`
 
 支持热部署，修改如下配置：
-![IntelliJ Tomcat Configuration](http://leanote.com/api/file/getImage?fileId=569ef01dab64415be1006c7b)
+![IntelliJ Tomcat Configuration](<MyEclipse web项目导入IntelliJ并部署运行/intellij-hot-deploy.png>)
 
 参考文章：
 [http://my.oschina.net/tsl0922/blog/94621](http://my.oschina.net/tsl0922/blog/94621)

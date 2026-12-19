@@ -297,7 +297,7 @@ S0 S1 E O P YGC YGCT FGC FGCT GCT
 
 在GC优化的开始阶段，我们加上了`-verbosegc`参数，结果如下图所示：
 
-![图1：进行GC优化之前STW的时间](https://upload-images.jianshu.io/upload_images/292448-7118eb3c049a6e83.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![图1：进行GC优化之前STW的时间](<JVM系列(九)-如何优化Java-GC/292448-7118eb3c049a6e83.webp>)
 
 上图是由HPJMeter生成的图片之一。横坐标表示JVM执行的时间，纵坐标表示每次GC的时间。CMS为绿点，表示Full GC的结果，而Parallel Scavenge为蓝点，表示Minor GC的结果。
 
@@ -321,7 +321,7 @@ Full GC的时间缩短了，变成了每次3s，跟15s比有了显著提升。�
 
 **上面哪一种情况最快？**结果显示，内存空间越小，运行结果最少。下图展示了性能最好的Case 6的结果图，它的最慢响应时间只有1.7s，并且响应时间的平均值已经被控制到了1s以内。
 
-![图2：Case 6的持续时间图](http://upload-images.jianshu.io/upload_images/292448-59f4a86a4c092305.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![图2：Case 6的持续时间图](<JVM系列(九)-如何优化Java-GC/292448-59f4a86a4c092305.webp>)
 
 基于上图的结果，按照Case 6调整了GC参数，但这却导致每晚都会发生`OutOfMemoryError`。很难解释发生异常的具体原因，简单地说，应该是批处理程序导致了内存泄漏，我们正在解决相关的问题。
 

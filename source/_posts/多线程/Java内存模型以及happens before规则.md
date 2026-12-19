@@ -42,7 +42,7 @@ categories: 多线程
 
 我们知道CPU的处理速度和主存的读写速度不是一个量级的，为了平衡这种巨大的差距，每个CPU都会有缓存。因此，共享变量会先放在主存中，每个线程都有属于自己的工作内存，并且会把位于主存中的共享变量拷贝到自己的工作内存，之后的读写操作均使用位于工作内存的变量副本，并在某个时刻将工作内存的变量副本写回到主存中去。JMM就从抽象层次定义了这种方式，并且JMM决定了一个线程对共享变量的写入何时对其他线程是可见的。
 
-![image](http://upload-images.jianshu.io/upload_images/292448-8c8712cc83393cde?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<Java内存模型以及happens before规则/292448-8c8712cc83393cde.webp>)
 
 如图为JMM抽象示意图，线程A和线程B之间要完成通信的话，要经历如下两步：
 
@@ -58,7 +58,7 @@ categories: 多线程
 
 一个好的内存模型实际上会放松对处理器和编译器规则的束缚，也就是说软件技术和硬件技术都为同一个目标而进行奋斗：在不改变程序执行结果的前提下，尽可能提高并行度。JMM对底层尽量减少约束，使其能够发挥自身优势。因此，在执行程序时，为了提高性能，编译器和处理器常常会对指令进行重排序。一般重排序可以分为如下三种：
 
-![image](http://upload-images.jianshu.io/upload_images/292448-90309c57cc015c06?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<Java内存模型以及happens before规则/292448-90309c57cc015c06.webp>)
 
 *   编译器优化的重排序。编译器在不改变单线程程序语义的前提下，可以重新安排语句的执行顺序；
 
@@ -170,7 +170,7 @@ A happens-before B,定义1要求A执行结果对B可见，并且A操作的执行
 
 **5.1 JMM的设计**
 
-![image](http://upload-images.jianshu.io/upload_images/292448-36ecac2e6b71662d?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<Java内存模型以及happens before规则/292448-36ecac2e6b71662d.webp>)
 
 JMM是语言级的内存模型，在我的理解中JMM处于中间层，包含了两个方面：（1）内存模型；（2）重排序以及happens-before规则。同时，为了禁止特定类型的重排序会对编译器和处理器指令序列加以控制。
 
@@ -198,7 +198,7 @@ JMM对这两种不同性质的重排序，采取了不同的策略，如下。
 
 **JMM的设计图为：**
 
-![image](http://upload-images.jianshu.io/upload_images/292448-99a5c526fee1fb07?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<Java内存模型以及happens before规则/292448-99a5c526fee1fb07.webp>)
 
 从图可以看出：
 
@@ -212,7 +212,7 @@ JMM对编译器和处理器的束缚已经尽可能少。从上面的分析可�
 
 **5.2 happens-before与JMM的关系**
 
-![image](http://upload-images.jianshu.io/upload_images/292448-786b0acc57ee5875?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<Java内存模型以及happens before规则/292448-786b0acc57ee5875.webp>)
 
 一个happens-before规则对应于一个或多个编译器和处理器重排序规则。对于Java程序员来说，happens-before规则简单易懂，它避免Java程序员为了理解JMM提供的内存可见性保证而去学习复杂的重排序规则以及这些规则的具体实现方法
 

@@ -148,29 +148,29 @@ systemctl restart vsftpd
 （1）公共帐号 ftp 测试
 在公共帐号测试前，我们先建立个测试文件`productinfo.xls`。
 公共帐号登录 ftp 服务器
-![登录](https://upload-images.jianshu.io/upload_images/292448-5d35e6e4a91285fd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![登录](vsftpd安装与配置/292448-5d35e6e4a91285fd.webp)
 登录成功
-![登录成功](https://upload-images.jianshu.io/upload_images/292448-4e4d03754f95841c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![登录成功](vsftpd安装与配置/292448-4e4d03754f95841c.webp)
 测试下载，ok，成功
-![下载](https://upload-images.jianshu.io/upload_images/292448-1cb8f912ea8bbafc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![下载](vsftpd安装与配置/292448-1cb8f912ea8bbafc.webp)
 测试上传文件及文件夹，不成功
-![上传失败](https://upload-images.jianshu.io/upload_images/292448-cb31165e8a41aa1f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![上传失败](vsftpd安装与配置/292448-cb31165e8a41aa1f.webp)
 最后测试限速 50KB/s
-![限速](https://upload-images.jianshu.io/upload_images/292448-dc99eae704aa45c0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![限速](vsftpd安装与配置/292448-dc99eae704aa45c0.webp)
 达成目标。
 （2）客户帐号 vip 测试
 客户帐号 vip 登录
-![登录](https://upload-images.jianshu.io/upload_images/292448-ac204c9cde142045.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![登录](vsftpd安装与配置/292448-ac204c9cde142045.webp)
 登录成功
-![登录成功](https://upload-images.jianshu.io/upload_images/292448-d9288210fa461d98.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![登录成功](vsftpd安装与配置/292448-d9288210fa461d98.webp)
 测试上传，ok，成功
-![上传](https://upload-images.jianshu.io/upload_images/292448-234dd604a8c0714e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![上传](vsftpd安装与配置/292448-234dd604a8c0714e.webp)
 测试下载，ok，成功
-![下载](https://upload-images.jianshu.io/upload_images/292448-844afa1fa769454c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![下载](vsftpd安装与配置/292448-844afa1fa769454c.webp)
 测试删除，ok，不成功
-![删除](https://upload-images.jianshu.io/upload_images/292448-425fd09a48b321d2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![删除](vsftpd安装与配置/292448-425fd09a48b321d2.webp)
 测试限速下载 100KB/s
-![限速](https://upload-images.jianshu.io/upload_images/292448-000ff79c257b347e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![限速](vsftpd安装与配置/292448-000ff79c257b347e.webp)
 达成目标需求。
 
 **常见错误及解决办法**

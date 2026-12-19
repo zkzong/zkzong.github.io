@@ -200,11 +200,11 @@ k2：0000 0000， 0000 0000， 0000 0000， 0001 1111 = 31 = 15 + 16
 
 先上图
 
-![集合](http://upload-images.jianshu.io/upload_images/292448-c4e1e88ac651c01f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![集合](HashMap和Hashtable源码学习和面试总结/292448-c4e1e88ac651c01f.webp)
 
 **Set和List接口是Collection接口的子接口，分别代表无序集合和有序集合，Queue是Java提供的队列实现。**
 
-![Map](http://upload-images.jianshu.io/upload_images/292448-45a9c007bbd27dda.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Map](HashMap和Hashtable源码学习和面试总结/292448-45a9c007bbd27dda.webp)
 
 **Map用于保存具有key-value映射关系的数据。**
 
@@ -228,7 +228,7 @@ HashMap还实现了Cloneable接口，故能被克隆。
 
 ## HashMap的存储结构
 
-![HashMap的存储结构](http://upload-images.jianshu.io/upload_images/292448-44af1c10c16c5afa.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![HashMap的存储结构](HashMap和Hashtable源码学习和面试总结/292448-44af1c10c16c5afa.webp)
 
 紫色部分即代表哈希表本身（其实是一个数组），数组的每个元素都是一个单链表的头节点，链表是用来解决hash地址冲突的，如果不同的key映射到了数组的同一位置处，就将其放入单链表中保存。
 
@@ -431,7 +431,7 @@ Hashtable比较古老， 是JDK1.0就引入的类，而HashMap 是 1.2 引进�
 
 Hashtable是线程安全的，能用于多线程环境中。Hashtable同样也实现了Serializable接口，支持序列化，也实现了Cloneable接口，能被克隆。
 
-![Hashtable](https://upload-images.jianshu.io/upload_images/292448-fde29168d2ef38df.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Hashtable](HashMap和Hashtable源码学习和面试总结/292448-fde29168d2ef38df.webp)
 
 Hashtable继承于Dictionary类，实现了Map接口。Dictionary是声明了操作"键值对"函数接口的抽象类。 有一点注意，Hashtable除了线程安全之外（其实是直接在方法上增加了synchronized关键字，比较古老，落后，低效的同步方式），还有就是它的key、value都不为null。另外Hashtable 也有 **初始容量** 和 **加载因子**。
 
@@ -493,7 +493,7 @@ HashMap和Hashtable都实现了Map接口，但决定用哪一个之前先要弄�
 
 直接分析源码吧
 
-![image](http://upload-images.jianshu.io/upload_images/292448-4595b9ea762e2cbe.gif?imageMogr2/auto-orient/strip)
+![image](HashMap和Hashtable源码学习和面试总结/292448-4595b9ea762e2cbe.webp)
 
  View Code
 

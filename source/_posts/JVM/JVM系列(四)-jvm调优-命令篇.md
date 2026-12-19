@@ -488,11 +488,11 @@ Execute Object Query Language (OQL) query
 ```
 
 一般查看堆异常情况主要看这个两个部分： Show instance counts for all classes (excluding platform)，平台外的所有对象信息。如下图：
-![All Classes (excluding platform)](https://upload-images.jianshu.io/upload_images/292448-abca5802dbdd7f33.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![All Classes (excluding platform)](<JVM系列(四)-jvm调优-命令篇/292448-abca5802dbdd7f33.webp>)
 
 
 Show heap histogram 以树状图形式展示堆情况。如下图：
-![Heap Histogram](http://upload-images.jianshu.io/upload_images/292448-4c26a6e941d38188.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Heap Histogram](<JVM系列(四)-jvm调优-命令篇/292448-4c26a6e941d38188.webp>)
 
 具体排查时需要结合代码，观察是否大量应该被回收的对象在一直被引用或者是否有占用内存特别大的对象无法被回收。
 **一般情况，会下载到客户端用工具来分析**

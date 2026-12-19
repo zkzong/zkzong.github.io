@@ -12,12 +12,12 @@ FastDFS是由淘宝的余庆先生所开发，是一个轻量级、高性能的�
 
 ## FastDFS系统架构
 
-![FastDFS系统架构](https://upload-images.jianshu.io/upload_images/292448-bd5646140d1530be.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![FastDFS系统架构](FastDFS单节点部署/292448-bd5646140d1530be.webp)
 
 
 ## FastDFS文件上传流程
 
-![FastDFS文件上传流程](https://upload-images.jianshu.io/upload_images/292448-071450869726f931.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![FastDFS文件上传流程](FastDFS单节点部署/292448-071450869726f931.webp)
 
     1. client询问tracker上传到的storage，不需要附加参数； 
     2. tracker返回一台可用的storage； 
@@ -25,7 +25,7 @@ FastDFS是由淘宝的余庆先生所开发，是一个轻量级、高性能的�
 
 ## FastDFS文件下载流程
 
-![FastDFS文件下载流程](https://upload-images.jianshu.io/upload_images/292448-930ea1317ab7629c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![FastDFS文件下载流程](FastDFS单节点部署/292448-930ea1317ab7629c.webp)
 
     1. client询问tracker下载文件的storage，参数为文件标识（组名和文件名）； 
     2. tracker返回一台可用的storage； 
@@ -248,7 +248,7 @@ tracker_server=ip01:22122
 （能返回以上文件ID，说明文件已经上传成功）
 
 如果上传报如下错误：
-![上传报错](https://upload-images.jianshu.io/upload_images/292448-68d969ae3a684955.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![上传报错](FastDFS单节点部署/292448-68d969ae3a684955.webp)
 ```
 [root@localhost opt]# /usr/bin/fdfs_upload_file /etc/fdfs/client.conf /opt/bd.png 
 [2018-07-20 16:49:05] ERROR - file: tracker_proto.c, line: 48, server: 192.168.88.61:22122, response status 2 != 0

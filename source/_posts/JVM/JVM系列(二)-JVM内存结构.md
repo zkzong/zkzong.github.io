@@ -8,7 +8,7 @@ categories: JVM
 
 先看一张图，这张图能很清晰的说明JVM内存结构布局。
 
-![JVM内存结构布局](http://upload-images.jianshu.io/upload_images/292448-e001e64fe1a75cb9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![JVM内存结构布局](<JVM系列(二)-JVM内存结构/292448-e001e64fe1a75cb9.webp>)
 
 JVM内存结构主要有三大块：**堆内存**、**方法区**和**栈**。
 
@@ -20,7 +20,7 @@ JVM内存结构主要有三大块：**堆内存**、**方法区**和**栈**。
 
 在通过一张图来了解如何通过参数来控制各区域的内存大小
 
-![内存控制参数](http://upload-images.jianshu.io/upload_images/292448-174aac42ac7feac7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![内存控制参数](<JVM系列(二)-JVM内存结构/292448-174aac42ac7feac7.webp>)
 
 控制参数：
 
@@ -38,7 +38,7 @@ JVM内存结构主要有三大块：**堆内存**、**方法区**和**栈**。
 
 从更高的一个维度再次来看JVM和系统调用之间的关系：
 
-![JVM和系统调用之间的关系](http://upload-images.jianshu.io/upload_images/292448-41fb4f661fb39b5e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![JVM和系统调用之间的关系](<JVM系列(二)-JVM内存结构/292448-41fb4f661fb39b5e.webp>)
 
 ***方法区和堆是所有线程共享的内存区域；而java栈、本地方法栈和程序计数器是运行是线程私有的内存区域。***
 
@@ -66,7 +66,7 @@ Java虚拟机规范对这个区域的限制非常宽松，除了和Java堆一样
 
 方法区有时被称为持久代（PermGen）。
 
-![](https://upload-images.jianshu.io/upload_images/292448-f6bf9054838f6cce.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](<JVM系列(二)-JVM内存结构/292448-f6bf9054838f6cce.webp>)
 
 所有的对象在实例化后的整个运行周期内，都被存放在堆内存中。堆内存又被划分成不同的部分：伊甸区(Eden)，幸存者区域(Survivor Sapce)，老年代（Old Generation Space）。
 
@@ -90,11 +90,11 @@ public class HelloWorld {
 
 这段程序的数据在内存中的存放如下：
 
-![image](http://upload-images.jianshu.io/upload_images/292448-b584308283a99d22.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<JVM系列(二)-JVM内存结构/292448-b584308283a99d22.webp>)
 
 通过JConsole工具可以查看运行中的Java程序（比如Eclipse）的一些信息：堆内存的分配，线程的数量以及加载的类的个数；
 
-![image](http://upload-images.jianshu.io/upload_images/292448-4cfdc42212056036.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![image](<JVM系列(二)-JVM内存结构/292448-4cfdc42212056036.webp>)
 
 ## 程序计数器（Program Counter Register）
 
