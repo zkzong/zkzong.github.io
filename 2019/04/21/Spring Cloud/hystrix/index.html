@@ -17,26 +17,28 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Hytrix使用的两种方式  1.1 通用方式整合Hytrix  在Controller的方法上加上@HystrixCommand注解  12345678910111213141516171819202122232425262728@RestControllerpublic class Movie…">
+    <meta name="description" content="Hytrix 使用的两种方式  1.1 通用方式整合 Hytrix  在 Controller 的方法上加上 @HystrixCommand 注解  12345678910111213141516171819202122232425262728@RestControllerpublic class…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Hystrix">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/Spring%20Cloud/hystrix/index.html">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/Spring%20Cloud/hystrix/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="Hytrix使用的两种方式  1.1 通用方式整合Hytrix  在Controller的方法上加上@HystrixCommand注解  12345678910111213141516171819202122232425262728@RestControllerpublic class Movie…">
+<meta property="og:description" content="Hytrix 使用的两种方式  1.1 通用方式整合 Hytrix  在 Controller 的方法上加上 @HystrixCommand 注解  12345678910111213141516171819202122232425262728@RestControllerpublic class…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.835Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/Spring%20Cloud/hystrix/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/Spring%20Cloud/hystrix/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/Spring%20Cloud/hystrix/","path":"2019/04/21/Spring Cloud/hystrix/","title":"Hystrix"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/Spring%20Cloud/hystrix/","path":"2019/04/21/Spring Cloud/hystrix/","title":"Hystrix"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>Hystrix | Zong's Blog</title>
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -159,7 +164,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -180,6 +185,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -187,6 +195,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring%20Cloud/Spring%20Cloud%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%AE%9E%E6%88%98/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Cloud 微服务实战
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring%20Cloud/Spring%20Cloud/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Cloud
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      PageHelper
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2022/01/23/Spring%20Cloud/%E5%8F%8C%E6%B3%A8%E5%86%8C%E5%8F%8C%E8%AE%A2%E9%98%85%E6%A8%A1%E5%BC%8F/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-23</time>
+        <br>
+      双注册双订阅模式
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB 删除
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -203,7 +256,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/Spring%20Cloud/hystrix/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/Spring%20Cloud/hystrix/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -212,7 +265,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -259,6 +312,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>119</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,17 +336,17 @@
     
     
     <div class="post-body" itemprop="articleBody"><ol>
-<li><p>Hytrix使用的两种方式</p>
-<p> 1.1 通用方式整合Hytrix</p>
-<p> 在Controller的方法上加上@HystrixCommand注解</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">@RestController</span><br><span class="line">public class MovieController &#123;</span><br><span class="line">  private static final Logger LOGGER = LoggerFactory.getLogger(MovieController.class);</span><br><span class="line">  @Autowired</span><br><span class="line">  private RestTemplate restTemplate;</span><br><span class="line">  @Autowired</span><br><span class="line">  private LoadBalancerClient loadBalancerClient;</span><br><span class="line"></span><br><span class="line">  @HystrixCommand(fallbackMethod = &quot;findByIdFallback&quot;)</span><br><span class="line">  @GetMapping(&quot;/user/&#123;id&#125;&quot;)</span><br><span class="line">  public User findById(@PathVariable Long id) &#123;</span><br><span class="line">    return this.restTemplate.getForObject(&quot;http://microservice-provider-user/&quot; + id, User.class);</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  public User findByIdFallback(Long id) &#123;</span><br><span class="line">    User user = new User();</span><br><span class="line">    user.setId(-1L);</span><br><span class="line">    user.setName(&quot;默认用户&quot;);</span><br><span class="line">    return user;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  @GetMapping(&quot;/log-user-instance&quot;)</span><br><span class="line">  public void logUserInstance() &#123;</span><br><span class="line">    ServiceInstance serviceInstance = this.loadBalancerClient.choose(&quot;microservice-provider-user&quot;);</span><br><span class="line">    // 打印当前选择的是哪个节点</span><br><span class="line">    MovieController.LOGGER.info(&quot;&#123;&#125;:&#123;&#125;:&#123;&#125;&quot;, serviceInstance.getServiceId(), serviceInstance.getHost(), serviceInstance.getPort());</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<li><p>Hytrix 使用的两种方式</p>
+<p> 1.1 通用方式整合 Hytrix</p>
+<p> 在 Controller 的方法上加上 @HystrixCommand 注解</p>
+ <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">@RestController</span><br><span class="line">public class MovieController {</span><br><span class="line">  private static final Logger LOGGER = LoggerFactory.getLogger(MovieController.class);</span><br><span class="line">  @Autowired</span><br><span class="line">  private RestTemplate restTemplate;</span><br><span class="line">  @Autowired</span><br><span class="line">  private LoadBalancerClient loadBalancerClient;</span><br><span class="line"></span><br><span class="line">  @HystrixCommand(fallbackMethod = "findByIdFallback")</span><br><span class="line">  @GetMapping("/user/{id}")</span><br><span class="line">  public User findById(@PathVariable Long id) {</span><br><span class="line">    return this.restTemplate.getForObject("http://microservice-provider-user/" + id, User.class);</span><br><span class="line">  }</span><br><span class="line"></span><br><span class="line">  public User findByIdFallback(Long id) {</span><br><span class="line">    User user = new User();</span><br><span class="line">    user.setId(-1L);</span><br><span class="line">    user.setName("默认用户");</span><br><span class="line">    return user;</span><br><span class="line">  }</span><br><span class="line"></span><br><span class="line">  @GetMapping("/log-user-instance")</span><br><span class="line">  public void logUserInstance() {</span><br><span class="line">    ServiceInstance serviceInstance = this.loadBalancerClient.choose("microservice-provider-user");</span><br><span class="line">    // 打印当前选择的是哪个节点</span><br><span class="line">    MovieController.LOGGER.info("{}:{}:{}", serviceInstance.getServiceId(), serviceInstance.getHost(), serviceInstance.getPort());</span><br><span class="line">  }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<p> 1.2 Feign使用Hystrix<br> 为Feign添加回退</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * Feign的fallback测试</span><br><span class="line"> * 使用@FeignClient的fallback属性指定回退类</span><br><span class="line"> * @author 周立</span><br><span class="line"> */</span><br><span class="line">@FeignClient(name = &quot;microservice-provider-user&quot;, fallback = FeignClientFallback.class)</span><br><span class="line">public interface UserFeignClient &#123;</span><br><span class="line">  @RequestMapping(value = &quot;/&#123;id&#125;&quot;, method = RequestMethod.GET)</span><br><span class="line">  public User findById(@PathVariable(&quot;id&quot;) Long id);</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * 回退类FeignClientFallback需实现Feign Client接口</span><br><span class="line"> * FeignClientFallback也可以是public class，没有区别</span><br><span class="line"> * @author 周立</span><br><span class="line"> */</span><br><span class="line">@Component</span><br><span class="line">class FeignClientFallback implements UserFeignClient &#123;</span><br><span class="line">  @Override</span><br><span class="line">  public User findById(Long id) &#123;</span><br><span class="line">    User user = new User();</span><br><span class="line">    user.setId(-1L);</span><br><span class="line">    user.setUsername(&quot;默认用户&quot;);</span><br><span class="line">    return user;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p> 通过Fallback Factory检查回退原因</p>
- <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">@FeignClient(name = &quot;microservice-provider-user&quot;, fallbackFactory = FeignClientFallbackFactory.class)</span><br><span class="line">public interface UserFeignClient &#123;</span><br><span class="line">  @RequestMapping(value = &quot;/&#123;id&#125;&quot;, method = RequestMethod.GET)</span><br><span class="line">  public User findById(@PathVariable(&quot;id&quot;) Long id);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * UserFeignClient的fallbackFactory类，该类需实现FallbackFactory接口，并覆写create方法</span><br><span class="line"> * The fallback factory must produce instances of fallback classes that</span><br><span class="line"> * implement the interface annotated by &#123;@link FeignClient&#125;.</span><br><span class="line"> * @author 周立</span><br><span class="line"> */</span><br><span class="line">@Component</span><br><span class="line">class FeignClientFallbackFactory implements FallbackFactory&lt;UserFeignClient&gt; &#123;</span><br><span class="line">  private static final Logger LOGGER = LoggerFactory.getLogger(FeignClientFallbackFactory.class);</span><br><span class="line"></span><br><span class="line">  @Override</span><br><span class="line">  public UserFeignClient create(Throwable cause) &#123;</span><br><span class="line">    return new UserFeignClient() &#123;</span><br><span class="line">      @Override</span><br><span class="line">      public User findById(Long id) &#123;</span><br><span class="line">        // 日志最好放在各个fallback方法中，而不要直接放在create方法中。</span><br><span class="line">        // 否则在引用启动时，就会打印该日志。</span><br><span class="line">        // 详见https://github.com/spring-cloud/spring-cloud-netflix/issues/1471</span><br><span class="line">        FeignClientFallbackFactory.LOGGER.info(&quot;fallback; reason was:&quot;, cause);</span><br><span class="line">        User user = new User();</span><br><span class="line">        user.setId(-1L);</span><br><span class="line">        user.setUsername(&quot;默认用户&quot;);</span><br><span class="line">        return user;</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+<p> 1.2 Feign 使用 Hystrix<br> 为 Feign 添加回退</p>
+ <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * Feign的fallback测试</span><br><span class="line"> * 使用@FeignClient的fallback属性指定回退类</span><br><span class="line"> * @author 周立</span><br><span class="line"> */</span><br><span class="line">@FeignClient(name = "microservice-provider-user", fallback = FeignClientFallback.class)</span><br><span class="line">public interface UserFeignClient {</span><br><span class="line">  @RequestMapping(value = "/{id}", method = RequestMethod.GET)</span><br><span class="line">  public User findById(@PathVariable("id") Long id);</span><br><span class="line"></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * 回退类FeignClientFallback需实现Feign Client接口</span><br><span class="line"> * FeignClientFallback也可以是public class，没有区别</span><br><span class="line"> * @author 周立</span><br><span class="line"> */</span><br><span class="line">@Component</span><br><span class="line">class FeignClientFallback implements UserFeignClient {</span><br><span class="line">  @Override</span><br><span class="line">  public User findById(Long id) {</span><br><span class="line">    User user = new User();</span><br><span class="line">    user.setId(-1L);</span><br><span class="line">    user.setUsername("默认用户");</span><br><span class="line">    return user;</span><br><span class="line">  }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p> 通过 Fallback Factory 检查回退原因</p>
+ <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">@FeignClient(name = "microservice-provider-user", fallbackFactory = FeignClientFallbackFactory.class)</span><br><span class="line">public interface UserFeignClient {</span><br><span class="line">  @RequestMapping(value = "/{id}", method = RequestMethod.GET)</span><br><span class="line">  public User findById(@PathVariable("id") Long id);</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * UserFeignClient的fallbackFactory类，该类需实现FallbackFactory接口，并覆写create方法</span><br><span class="line"> * The fallback factory must produce instances of fallback classes that</span><br><span class="line"> * implement the interface annotated by {@link FeignClient}.</span><br><span class="line"> * @author 周立</span><br><span class="line"> */</span><br><span class="line">@Component</span><br><span class="line">class FeignClientFallbackFactory implements FallbackFactory&lt;UserFeignClient&gt; {</span><br><span class="line">  private static final Logger LOGGER = LoggerFactory.getLogger(FeignClientFallbackFactory.class);</span><br><span class="line"></span><br><span class="line">  @Override</span><br><span class="line">  public UserFeignClient create(Throwable cause) {</span><br><span class="line">    return new UserFeignClient() {</span><br><span class="line">      @Override</span><br><span class="line">      public User findById(Long id) {</span><br><span class="line">        // 日志最好放在各个fallback方法中，而不要直接放在create方法中。</span><br><span class="line">        // 否则在引用启动时，就会打印该日志。</span><br><span class="line">        // 详见https://github.com/spring-cloud/spring-cloud-netflix/issues/1471</span><br><span class="line">        FeignClientFallbackFactory.LOGGER.info("fallback; reason was:", cause);</span><br><span class="line">        User user = new User();</span><br><span class="line">        user.setId(-1L);</span><br><span class="line">        user.setUsername("默认用户");</span><br><span class="line">        return user;</span><br><span class="line">      }</span><br><span class="line">    };</span><br><span class="line">  }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure></li>
 </ol>
-<p>说明：请务必注意，在Spring Cloud Dalston中，Feign默认是不开启Hystrix的。<br>因此，如使用Dalston请务必额外设置属性：feign.hystrix.enabled&#x3D;true，否则断路器不会生效。<br>而，Spring Cloud Angel&#x2F;Brixton&#x2F;Camden中，Feign默认都是开启Hystrix的。无需设置该属性。</p>
+<p>说明：请务必注意，在 Spring Cloud Dalston 中，Feign 默认是不开启 Hystrix 的。<br>因此，如使用 Dalston 请务必额外设置属性：feign.hystrix.enabled=true，否则断路器不会生效。<br>而，Spring Cloud Angel/Brixton/Camden 中，Feign 默认都是开启 Hystrix 的。无需设置该属性。</p>
 
     </div>
 
@@ -292,13 +360,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/19/FTP/vsftpd%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE/" rel="prev" title="vsftpd安装与配置">
-                  <i class="fa fa-angle-left"></i> vsftpd安装与配置
+                <a href="/2019/04/21/Spring%20Cloud/Spring%20Cloud%20Docker/" rel="prev" title="Spring Cloud Docker">
+                  <i class="fa fa-angle-left"></i> Spring Cloud Docker
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring%20Cloud/zuul/" rel="next" title="Zuul">
-                  Zuul <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/Spring%20Cloud/Spring%20Cloud%E5%BE%AE%E6%9C%8D%E5%8A%A1%E5%AE%9E%E6%88%98/" rel="next" title="Spring Cloud 微服务实战">
+                  Spring Cloud 微服务实战 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -326,6 +394,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -360,6 +442,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

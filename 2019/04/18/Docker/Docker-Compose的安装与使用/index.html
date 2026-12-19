@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Docker Compose简介Docker Compose是一种用于通过使用单个命令创建和启动Docker应用程序的工具。我们可以使用它来配置应用程序的服务。 它是开发，测试和升级环境的利器。 它提供以下命令来管理应用程序的整个生命周期：  启动，停止和重建服务 查看运行服务的状态 测试运行服务…">
+    <meta name="description" content="Docker Compose 简介Docker Compose 是一种用于通过使用单个命令创建和启动 Docker 应用程序的工具。我们可以使用它来配置应用程序的服务。 它是开发，测试和升级环境的利器。 它提供以下命令来管理应用程序的整个生命周期：  启动，停止和重建服务 查看运行服务的状态 测试…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Docker-Compose的安装与使用">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:title" content="Docker-Compose 的安装与使用">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="Docker Compose简介Docker Compose是一种用于通过使用单个命令创建和启动Docker应用程序的工具。我们可以使用它来配置应用程序的服务。 它是开发，测试和升级环境的利器。 它提供以下命令来管理应用程序的整个生命周期：  启动，停止和重建服务 查看运行服务的状态 测试运行服务…">
+<meta property="og:description" content="Docker Compose 简介Docker Compose 是一种用于通过使用单个命令创建和启动 Docker 应用程序的工具。我们可以使用它来配置应用程序的服务。 它是开发，测试和升级环境的利器。 它提供以下命令来管理应用程序的整个生命周期：  启动，停止和重建服务 查看运行服务的状态 测试…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.811Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/","path":"2019/04/18/Docker/Docker-Compose的安装与使用/","title":"Docker-Compose的安装与使用"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/","path":"2019/04/18/Docker/Docker-Compose的安装与使用/","title":"Docker-Compose 的安装与使用"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Docker-Compose的安装与使用 | Zong's Blog</title>
+<title>Docker-Compose 的安装与使用 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">Docker Compose简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E5%AE%89%E8%A3%85"><span class="nav-number">2.</span> <span class="nav-text">Docker Compose安装</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E4%BD%BF%E7%94%A8"><span class="nav-number">3.</span> <span class="nav-text">Docker Compose使用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E5%91%BD%E4%BB%A4"><span class="nav-number">4.</span> <span class="nav-text">Docker Compose命令</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">Docker Compose 简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E5%AE%89%E8%A3%85"><span class="nav-number">2.</span> <span class="nav-text">Docker Compose 安装</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E4%BD%BF%E7%94%A8"><span class="nav-number">3.</span> <span class="nav-text">Docker Compose 使用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Docker-Compose%E5%91%BD%E4%BB%A4"><span class="nav-number">4.</span> <span class="nav-text">Docker Compose 命令</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,37 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Docker/docker%E5%85%A5%E9%97%A8/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      docker 入门
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2022/01/29/Docker/Docker+MySQL%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E5%90%8E%E5%90%AF%E5%8A%A8%E5%A4%B1%E8%B4%A5/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-29</time>
+        <br>
+      Docker+MySQL 修改配置后启动失败
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Docker/Docker%E5%85%A5%E9%97%A8%E5%AE%9E%E6%88%98/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      Docker 入门实战
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +243,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +252,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Docker-Compose的安装与使用 | Zong's Blog">
+      <meta itemprop="name" content="Docker-Compose 的安装与使用 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Docker-Compose的安装与使用
+          Docker-Compose 的安装与使用
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +299,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>430</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,7 +322,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="Docker-Compose简介"><a href="#Docker-Compose简介" class="headerlink" title="Docker Compose简介"></a>Docker Compose简介</h2><p>Docker Compose是一种用于通过使用单个命令创建和启动Docker应用程序的工具。我们可以使用它来配置应用程序的服务。</p>
+    <div class="post-body" itemprop="articleBody"><h2 id="Docker-Compose简介"><a href="#Docker-Compose简介" class="headerlink" title="Docker Compose简介"></a>Docker Compose 简介</h2><p>Docker Compose 是一种用于通过使用单个命令创建和启动 Docker 应用程序的工具。我们可以使用它来配置应用程序的服务。</p>
 <p>它是开发，测试和升级环境的利器。</p>
 <p>它提供以下命令来管理应用程序的整个生命周期：</p>
 <ul>
@@ -277,29 +331,29 @@
 <li>测试运行服务的日志输出</li>
 <li>在服务商运行一次性命令</li>
 </ul>
-<p>要实现Docker Compose，需要包括以下步骤：</p>
+<p>要实现 Docker Compose，需要包括以下步骤：</p>
 <ul>
-<li>将应用程序环境变量放在Docker文件中以公开访问。</li>
+<li>将应用程序环境变量放在 Docker 文件中以公开访问。</li>
 <li>在<code>docker-compose.yml</code>文件中提供和配置服务名称，以便它们可以在隔离的环境中一起运行。</li>
 <li>运行<code>docker-compose up</code>将启动并运行整个应用程序。</li>
 </ul>
-<h2 id="Docker-Compose安装"><a href="#Docker-Compose安装" class="headerlink" title="Docker Compose安装"></a>Docker Compose安装</h2><p>使用以下命令安装Docker Compose：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo curl -L &quot;https://github.com/docker/compose/releases/download/1.23.2/docker-compose-$(uname -s)-$(uname -m)&quot; -o /usr/local/bin/docker-compose</span><br></pre></td></tr></table></figure>
-<p>上面链接下载速度较慢，可以使用国内的镜像，如DaoCloud：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -L https://get.daocloud.io/docker/compose/releases/download/1.23.2/docker-compose-`uname -s`-`uname -m` &gt; /usr/local/bin/docker-compose</span><br></pre></td></tr></table></figure>
+<h2 id="Docker-Compose安装"><a href="#Docker-Compose安装" class="headerlink" title="Docker Compose安装"></a>Docker Compose 安装</h2><p>使用以下命令安装 Docker Compose：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo curl -L "https://github.com/docker/compose/releases/download/1.23.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose</span><br></pre></td></tr></tbody></table></figure>
+<p>上面链接下载速度较慢，可以使用国内的镜像，如 DaoCloud：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -L https://get.daocloud.io/docker/compose/releases/download/1.23.2/docker-compose-`uname -s`-`uname -m` &gt; /usr/local/bin/docker-compose</span><br></pre></td></tr></tbody></table></figure>
 
 <p>给<code>docker-compose</code>添加执行的权限：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo chmod +x /usr/local/bin/docker-compose</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo chmod +x /usr/local/bin/docker-compose</span><br></pre></td></tr></tbody></table></figure>
 <p>使用<code>docker-compose version</code>查看是否安装成功。</p>
-<h2 id="Docker-Compose使用"><a href="#Docker-Compose使用" class="headerlink" title="Docker Compose使用"></a>Docker Compose使用</h2><p>创建一个<code>docker-compose.yml</code>配置文件：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">version: &#x27;3&#x27;</span><br><span class="line">services:</span><br><span class="line">  tomcat:</span><br><span class="line">    restart: always</span><br><span class="line">    image: tomcat</span><br><span class="line">    container_name: tomcat</span><br><span class="line">    ports:</span><br><span class="line">      - 8080:8080</span><br></pre></td></tr></table></figure>
+<h2 id="Docker-Compose使用"><a href="#Docker-Compose使用" class="headerlink" title="Docker Compose使用"></a>Docker Compose 使用</h2><p>创建一个<code>docker-compose.yml</code>配置文件：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">version: '3'</span><br><span class="line">services:</span><br><span class="line">  tomcat:</span><br><span class="line">    restart: always</span><br><span class="line">    image: tomcat</span><br><span class="line">    container_name: tomcat</span><br><span class="line">    ports:</span><br><span class="line">      - 8080:8080</span><br></pre></td></tr></tbody></table></figure>
 <p>参数说明：</p>
 <ul>
 <li>version：指定脚本语法解释器版本</li>
 <li>services：要启动的服务列表<ul>
 <li>webapp：服务名称，可以随便起名，不重复即可<ul>
 <li>restart：启动方式，这里的<code>always</code>表示总是启动，即使服务器重启了也会立即启动服务</li>
-<li>image：镜像的名称，默认从Docker Hub下载</li>
+<li>image：镜像的名称，默认从 Docker Hub 下载</li>
 <li>container_name：容器名称，可以随便起名，不重复即可</li>
 <li>ports：端口映射列表，左边为宿主机端口，右边为容器端口</li>
 </ul>
@@ -308,25 +362,25 @@
 </li>
 </ul>
 <p>运行：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up</span><br><span class="line"></span><br><span class="line"># 后台运行</span><br><span class="line">docker-compose up -d</span><br><span class="line"></span><br><span class="line"># 删除</span><br><span class="line">docker-compose down</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up</span><br><span class="line"></span><br><span class="line"># 后台运行</span><br><span class="line">docker-compose up -d</span><br><span class="line"></span><br><span class="line"># 删除</span><br><span class="line">docker-compose down</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="Docker-Compose命令"><a href="#Docker-Compose命令" class="headerlink" title="Docker Compose命令"></a>Docker Compose命令</h2><p><strong>前台运行</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up</span><br></pre></td></tr></table></figure>
+<h2 id="Docker-Compose命令"><a href="#Docker-Compose命令" class="headerlink" title="Docker Compose命令"></a>Docker Compose 命令</h2><p><strong>前台运行</strong></p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up</span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>后台运行</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up -d</span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>启动</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose start</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose start</span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>停止</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose stop</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose stop</span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>停止并移除容器</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose down</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose down</span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>查看日志</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose logs -f tomcat</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose logs -f tomcat</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -340,13 +394,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/18/Dubbo/Zookeeper%E5%AE%89%E8%A3%85/" rel="prev" title="Zookeeper安装">
-                  <i class="fa fa-angle-left"></i> Zookeeper安装
+                <a href="/2019/04/18/Docker/docker%E5%85%A5%E9%97%A8/" rel="prev" title="docker 入门">
+                  <i class="fa fa-angle-left"></i> docker 入门
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/" rel="next" title="foreach遍历list删除元素一定会报错？">
-                  foreach遍历list删除元素一定会报错？ <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/" rel="next" title="FastDFS 集群部署">
+                  FastDFS 集群部署 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -374,6 +428,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -408,6 +476,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

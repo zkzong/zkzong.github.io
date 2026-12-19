@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Url Base64算法主要是替换了Base64字符映射表中的第62和63个字符，也就是将“+”和“&#x2F;”符号替换成了“-”和“_”符号。但对于补位符“&#x3D;”，一种建议是使用“”符号，另一种建议是使用“.”符号。其中，由于“”符号与文件系统冲突，不建议使用；而对于“.”符号，如果出…">
+    <meta name="description" content="Url Base64 算法主要是替换了 Base64 字符映射表中的第 62 和 63 个字符，也就是将 “+” 和 “&#x2F;” 符号替换成了 “-” 和 “_” 符号。但对于补位符 “&#x3D;”，一种建议是使用 “” 符号，另一种建议是使用 “.” 符号。其中，由于 “” 符号与文件系统冲突，不建议使用；…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Java加密与解密的艺术">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/index.html">
+<meta property="og:title" content="Java 加密与解密的艺术">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="Url Base64算法主要是替换了Base64字符映射表中的第62和63个字符，也就是将“+”和“&#x2F;”符号替换成了“-”和“_”符号。但对于补位符“&#x3D;”，一种建议是使用“”符号，另一种建议是使用“.”符号。其中，由于“”符号与文件系统冲突，不建议使用；而对于“.”符号，如果出…">
+<meta property="og:description" content="Url Base64 算法主要是替换了 Base64 字符映射表中的第 62 和 63 个字符，也就是将 “+” 和 “&#x2F;” 符号替换成了 “-” 和 “_” 符号。但对于补位符 “&#x3D;”，一种建议是使用 “” 符号，另一种建议是使用 “.” 符号。其中，由于 “” 符号与文件系统冲突，不建议使用；…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.821Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/","path":"2019/04/18/Java/Java加密与解密的艺术/","title":"Java加密与解密的艺术"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/","path":"2019/04/18/Java/Java加密与解密的艺术/","title":"Java 加密与解密的艺术"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Java加密与解密的艺术 | Zong's Blog</title>
+<title>Java 加密与解密的艺术 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -159,7 +164,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -179,6 +184,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -203,7 +211,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -212,16 +220,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Java加密与解密的艺术 | Zong's Blog">
+      <meta itemprop="name" content="Java 加密与解密的艺术 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Java加密与解密的艺术
+          Java 加密与解密的艺术
         </h1>
 
         <div class="post-meta-container">
@@ -259,6 +267,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>346</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -267,9 +290,9 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Url Base64算法主要是替换了Base64字符映射表中的第62和63个字符，也就是将“+”和“&#x2F;”符号替换成了“-”和“_”符号。但对于补位符“&#x3D;”，一种建议是使用“<del>”符号，另一种建议是使用“.”符号。其中，由于“</del>”符号与文件系统冲突，不建议使用；而对于“.”符号，如果出现连续两次，则认为是错误。对于补位符的问题，Bouncy Castle和Commons Codec有差别：Bouncy Castle使用“.”作为补位符，而Commons Codec则完全杜绝使用补位符。</p>
-<p>Bouncy Castle和Commons Codec都提供了Base64算法实现，两组织在算法实现上遵循了不同的标准。Bouncy Castle实现了一般Base64编码，而Commons Codec遵循RFC 2045的相关定义做了算法实现。简而言之，RFC 2045要求Base64编码后的字符串每行76个字符，不论每行是否够76个字符，都要在行末添加一个回车换行符（“\r\n”）。Bouncy Castle并没有对于Base64编码字符串的行要求，而Commons Codec遵循了这些要求并提供了Base64算法实现的方法，而且在方法易用性上提供了更广泛的API，方便使用。因此，对于Base64算法的实现，Commons Codec更胜一筹。</p>
-<p><strong>如果需要在76个字符后换行，使用如下方法：</strong><br><code>Base64.encodeBase64(data.getBytes(ENCODING), true);</code></p>
+    <div class="post-body" itemprop="articleBody"><p>Url Base64 算法主要是替换了 Base64 字符映射表中的第 62 和 63 个字符，也就是将 “+” 和 “/” 符号替换成了 “-” 和 “_” 符号。但对于补位符 “=”，一种建议是使用 “<del>” 符号，另一种建议是使用 “.” 符号。其中，由于 “</del>” 符号与文件系统冲突，不建议使用；而对于 “.” 符号，如果出现连续两次，则认为是错误。对于补位符的问题，Bouncy Castle 和 Commons Codec 有差别：Bouncy Castle 使用 “.” 作为补位符，而 Commons Codec 则完全杜绝使用补位符。</p>
+<p>Bouncy Castle 和 Commons Codec 都提供了 Base64 算法实现，两组织在算法实现上遵循了不同的标准。Bouncy Castle 实现了一般 Base64 编码，而 Commons Codec 遵循 RFC 2045 的相关定义做了算法实现。简而言之，RFC 2045 要求 Base64 编码后的字符串每行 76 个字符，不论每行是否够 76 个字符，都要在行末添加一个回车换行符（“\r\n”）。Bouncy Castle 并没有对于 Base64 编码字符串的行要求，而 Commons Codec 遵循了这些要求并提供了 Base64 算法实现的方法，而且在方法易用性上提供了更广泛的 API，方便使用。因此，对于 Base64 算法的实现，Commons Codec 更胜一筹。</p>
+<p><strong>如果需要在 76 个字符后换行，使用如下方法：</strong><br><code>Base64.encodeBase64(data.getBytes(ENCODING), true);</code></p>
 
     </div>
 
@@ -288,8 +311,8 @@
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/18/Java/JUnit/" rel="next" title="Junit">
-                  Junit <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="next" title="Class.forName() 与 ClassLoader.loadClass() 的区别">
+                  Class.forName() 与 ClassLoader.loadClass() 的区别 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -317,6 +340,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -351,6 +388,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

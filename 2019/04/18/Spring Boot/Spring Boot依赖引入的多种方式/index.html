@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="使用Spring Boot开发，不可避免的会面临Maven依赖包版本的管理。 有如下几种方式可以管理Spring Boot的版本。 使用parent继承123456789101112131415161718&lt;?xml version&#x3D;&quot;1.0&quot; encoding&#x3D;&amp;quo…">
+    <meta name="description" content="使用 Spring Boot 开发，不可避免的会面临 Maven 依赖包版本的管理。 有如下几种方式可以管理 Spring Boot 的版本。 使用 parent 继承123456789101112131415161718&lt;?xml version&#x3D;&quot;1.0&quot; encoding&#x3D;&quot;UTF-8…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Spring Boot依赖引入的多种方式">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/index.html">
+<meta property="og:title" content="Spring Boot 依赖引入的多种方式">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="使用Spring Boot开发，不可避免的会面临Maven依赖包版本的管理。 有如下几种方式可以管理Spring Boot的版本。 使用parent继承123456789101112131415161718&lt;?xml version&#x3D;&quot;1.0&quot; encoding&#x3D;&amp;quo…">
+<meta property="og:description" content="使用 Spring Boot 开发，不可避免的会面临 Maven 依赖包版本的管理。 有如下几种方式可以管理 Spring Boot 的版本。 使用 parent 继承123456789101112131415161718&lt;?xml version&#x3D;&quot;1.0&quot; encoding&#x3D;&quot;UTF-8…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.834Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/","path":"2019/04/18/Spring Boot/Spring Boot依赖引入的多种方式/","title":"Spring Boot依赖引入的多种方式"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/","path":"2019/04/18/Spring Boot/Spring Boot依赖引入的多种方式/","title":"Spring Boot 依赖引入的多种方式"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Spring Boot依赖引入的多种方式 | Zong's Blog</title>
+<title>Spring Boot 依赖引入的多种方式 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8parent%E7%BB%A7%E6%89%BF"><span class="nav-number">1.</span> <span class="nav-text">使用parent继承</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8import%E6%96%B9%E5%BC%8F"><span class="nav-number">2.</span> <span class="nav-text">使用import方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8Spring-boot-Maven%E6%8F%92%E4%BB%B6"><span class="nav-number">3.</span> <span class="nav-text">使用Spring boot Maven插件</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8parent%E7%BB%A7%E6%89%BF"><span class="nav-number">1.</span> <span class="nav-text">使用 parent 继承</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8import%E6%96%B9%E5%BC%8F"><span class="nav-number">2.</span> <span class="nav-text">使用 import 方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8Spring-boot-Maven%E6%8F%92%E4%BB%B6"><span class="nav-number">3.</span> <span class="nav-text">使用 Spring boot Maven 插件</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/mybatis%20generator%E7%94%A8%E6%B3%95/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      mybatis generator 用法
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      PageHelper
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Java/%E4%BD%BF%E7%94%A8pom%E6%96%87%E4%BB%B6%E6%8C%87%E5%AE%9AJDK%E7%BC%96%E8%AF%91%E7%89%88%E6%9C%AC/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      使用 pom 文件指定 JDK 编译版本
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2021/02/02/IDE/eclipse/Eclipse%20MyEclipse%E5%AE%89%E8%A3%85FindBugs/" rel="bookmark">
+        <time class="popular-posts-time">2021-02-02</time>
+        <br>
+      Eclipse MyEclipse 安装 FindBugs
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      Spring Boot 实战
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Spring Boot依赖引入的多种方式 | Zong's Blog">
+      <meta itemprop="name" content="Spring Boot 依赖引入的多种方式 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Spring Boot依赖引入的多种方式
+          Spring Boot 依赖引入的多种方式
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>201</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,17 +336,17 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>使用Spring Boot开发，不可避免的会面临Maven依赖包版本的管理。</p>
-<p>有如下几种方式可以管理Spring Boot的版本。</p>
-<h2 id="使用parent继承"><a href="#使用parent继承" class="headerlink" title="使用parent继承"></a>使用parent继承</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span><br><span class="line">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span><br><span class="line">    xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;</span><br><span class="line">    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;</span><br><span class="line"></span><br><span class="line">    &lt;groupId&gt;com.example&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;myproject&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;</span><br><span class="line"></span><br><span class="line">    &lt;parent&gt;</span><br><span class="line">        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;</span><br><span class="line">        &lt;version&gt;2.0.0.RELEASE&lt;/version&gt;</span><br><span class="line">    &lt;/parent&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- Additional lines to be added here... --&gt;</span><br><span class="line"></span><br><span class="line">&lt;/project&gt;</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>使用 Spring Boot 开发，不可避免的会面临 Maven 依赖包版本的管理。</p>
+<p>有如下几种方式可以管理 Spring Boot 的版本。</p>
+<h2 id="使用parent继承"><a href="#使用parent继承" class="headerlink" title="使用parent继承"></a>使用 parent 继承</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span><br><span class="line">&lt;project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"</span><br><span class="line">    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;</span><br><span class="line">    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;</span><br><span class="line"></span><br><span class="line">    &lt;groupId&gt;com.example&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;myproject&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;</span><br><span class="line"></span><br><span class="line">    &lt;parent&gt;</span><br><span class="line">        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;</span><br><span class="line">        &lt;version&gt;2.0.0.RELEASE&lt;/version&gt;</span><br><span class="line">    &lt;/parent&gt;</span><br><span class="line"></span><br><span class="line">    &lt;!-- Additional lines to be added here... --&gt;</span><br><span class="line"></span><br><span class="line">&lt;/project&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<p>使用parent继承的方式，简单，方便使用。但是有的时候项目又需要继承其他的prarent，这个时候parent继承的方式就满足不了需求了。不过不用担心，还有其他方式。</p>
-<h2 id="使用import方式"><a href="#使用import方式" class="headerlink" title="使用import方式"></a>使用import方式</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependencyManagement&gt;</span><br><span class="line">    &lt;dependencies&gt;</span><br><span class="line">        &lt;dependency&gt;</span><br><span class="line">            &lt;!-- Import dependency management from Spring Boot --&gt;</span><br><span class="line">            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">            &lt;artifactId&gt;spring-boot-dependencies&lt;/artifactId&gt;</span><br><span class="line">            &lt;version&gt;2.0.0.RELEASE&lt;/version&gt;</span><br><span class="line">            &lt;type&gt;pom&lt;/type&gt;</span><br><span class="line">            &lt;scope&gt;import&lt;/scope&gt;</span><br><span class="line">        &lt;/dependency&gt;</span><br><span class="line">    &lt;/dependencies&gt;</span><br><span class="line">&lt;/dependencyManagement&gt;</span><br></pre></td></tr></table></figure>
+<p>使用 parent 继承的方式，简单，方便使用。但是有的时候项目又需要继承其他的 prarent，这个时候 parent 继承的方式就满足不了需求了。不过不用担心，还有其他方式。</p>
+<h2 id="使用import方式"><a href="#使用import方式" class="headerlink" title="使用import方式"></a>使用 import 方式</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependencyManagement&gt;</span><br><span class="line">    &lt;dependencies&gt;</span><br><span class="line">        &lt;dependency&gt;</span><br><span class="line">            &lt;!-- Import dependency management from Spring Boot --&gt;</span><br><span class="line">            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">            &lt;artifactId&gt;spring-boot-dependencies&lt;/artifactId&gt;</span><br><span class="line">            &lt;version&gt;2.0.0.RELEASE&lt;/version&gt;</span><br><span class="line">            &lt;type&gt;pom&lt;/type&gt;</span><br><span class="line">            &lt;scope&gt;import&lt;/scope&gt;</span><br><span class="line">        &lt;/dependency&gt;</span><br><span class="line">    &lt;/dependencies&gt;</span><br><span class="line">&lt;/dependencyManagement&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<p>在parent的pom文件中，声明dependencyManagement，这样在实际的项目pom文件中，直接声明需要的spring boot包就可以，不需要填写version属性。</p>
-<p>还有一种是使用maven plugin。</p>
-<h2 id="使用Spring-boot-Maven插件"><a href="#使用Spring-boot-Maven插件" class="headerlink" title="使用Spring boot Maven插件"></a>使用Spring boot Maven插件</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;build&gt;</span><br><span class="line">    &lt;plugins&gt;</span><br><span class="line">        &lt;plugin&gt;</span><br><span class="line">            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">            &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;</span><br><span class="line">        &lt;/plugin&gt;</span><br><span class="line">    &lt;/plugins&gt;</span><br><span class="line">&lt;/build&gt;</span><br></pre></td></tr></table></figure>
-<p>spring boot依赖管理，根据不同的实际需求，选择不同的管理方式，可以大大提高效率。</p>
+<p>在 parent 的 pom 文件中，声明 dependencyManagement，这样在实际的项目 pom 文件中，直接声明需要的 spring boot 包就可以，不需要填写 version 属性。</p>
+<p>还有一种是使用 maven plugin。</p>
+<h2 id="使用Spring-boot-Maven插件"><a href="#使用Spring-boot-Maven插件" class="headerlink" title="使用Spring boot Maven插件"></a>使用 Spring boot Maven 插件</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;build&gt;</span><br><span class="line">    &lt;plugins&gt;</span><br><span class="line">        &lt;plugin&gt;</span><br><span class="line">            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">            &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;</span><br><span class="line">        &lt;/plugin&gt;</span><br><span class="line">    &lt;/plugins&gt;</span><br><span class="line">&lt;/build&gt;</span><br></pre></td></tr></tbody></table></figure>
+<p>spring boot 依赖管理，根据不同的实际需求，选择不同的管理方式，可以大大提高效率。</p>
 
     </div>
 
@@ -292,13 +360,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" rel="prev" title="如何把Spring Boot项目的war包部署到tomcat">
-                  <i class="fa fa-angle-left"></i> 如何把Spring Boot项目的war包部署到tomcat
+                <a href="/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/" rel="prev" title="实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控">
+                  <i class="fa fa-angle-left"></i> 实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/" rel="next" title="实践Druid作为Spring Boot工程的数据源添加SQL监控">
-                  实践Druid作为Spring Boot工程的数据源添加SQL监控 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-2/" rel="next" title="Spring Boot 使用 Servlet，Filter 和 Listener-2">
+                  Spring Boot 使用 Servlet，Filter 和 Listener-2 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -326,6 +394,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -360,6 +442,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

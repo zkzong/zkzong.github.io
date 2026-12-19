@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="foreach遍历list集合删除某些元素一定会报错吗？先上一段代码： 12345678910111213List list &#x3D; new ArrayList();list.add(&quot;1&quot;);list.add(&quot;2&quot;);list.add(&quot;3&amp;quo…">
+    <meta name="description" content="foreach 遍历 list 集合删除某些元素一定会报错吗？先上一段代码： 12345678910111213List list &#x3D; new ArrayList();list.add(&quot;1&quot;);list.add(&quot;2&quot;);list.add(&quot;3&quot;);list.add(&quot;4&quot;);list.add(…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="foreach遍历list删除元素一定会报错？">
-<meta property="og:url" content="http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/index.html">
+<meta property="og:title" content="foreach 遍历 list 删除元素一定会报错？">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="foreach遍历list集合删除某些元素一定会报错吗？先上一段代码： 12345678910111213List list &#x3D; new ArrayList();list.add(&quot;1&quot;);list.add(&quot;2&quot;);list.add(&quot;3&amp;quo…">
+<meta property="og:description" content="foreach 遍历 list 集合删除某些元素一定会报错吗？先上一段代码： 12345678910111213List list &#x3D; new ArrayList();list.add(&quot;1&quot;);list.add(&quot;2&quot;);list.add(&quot;3&quot;);list.add(&quot;4&quot;);list.add(…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-18T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.847Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/","path":"2019/04/19/集合/foreach遍历list删除元素一定会报错？/","title":"foreach遍历list删除元素一定会报错？"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/","path":"2019/04/19/集合/foreach遍历list删除元素一定会报错？/","title":"foreach 遍历 list 删除元素一定会报错？"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>foreach遍历list删除元素一定会报错？ | Zong's Blog</title>
+<title>foreach 遍历 list 删除元素一定会报错？ | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -159,7 +164,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -179,6 +184,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -203,7 +211,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -212,16 +220,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="foreach遍历list删除元素一定会报错？ | Zong's Blog">
+      <meta itemprop="name" content="foreach 遍历 list 删除元素一定会报错？ | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          foreach遍历list删除元素一定会报错？
+          foreach 遍历 list 删除元素一定会报错？
         </h1>
 
         <div class="post-meta-container">
@@ -259,6 +267,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>834</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -267,33 +290,33 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>foreach遍历list集合删除某些元素一定会报错吗？<br>先上一段代码：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">List list = new ArrayList();</span><br><span class="line">list.add(&quot;1&quot;);</span><br><span class="line">list.add(&quot;2&quot;);</span><br><span class="line">list.add(&quot;3&quot;);</span><br><span class="line">list.add(&quot;4&quot;);</span><br><span class="line">list.add(&quot;5&quot;);</span><br><span class="line">for (String item : list) &#123;</span><br><span class="line">    if (item.equals(&quot;3&quot;)) &#123;</span><br><span class="line">        System.out.println(item);</span><br><span class="line">        list.remove(item);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">System.out.println(list.size());</span><br></pre></td></tr></table></figure>
-<p>控制台报错：java.util.ConcurrentModificationException。<br>这是怎么回事，然后去看了看这个异常，才发现自己果然还是太年轻啊。<br>我们都知道增加for循环即foreach循环其实就是根据list对象创建一个iterator迭代对象，用这个迭代对象来遍历list，相当于list对象中元素的遍历托管给了iterator，如果要对list进行增删操作，都必须经过iterator。</p>
-<p>每次foreach循环时都有以下两个操作：</p>
+    <div class="post-body" itemprop="articleBody"><p>foreach 遍历 list 集合删除某些元素一定会报错吗？<br>先上一段代码：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">List list = new ArrayList();</span><br><span class="line">list.add("1");</span><br><span class="line">list.add("2");</span><br><span class="line">list.add("3");</span><br><span class="line">list.add("4");</span><br><span class="line">list.add("5");</span><br><span class="line">for (String item : list) {</span><br><span class="line">    if (item.equals("3")) {</span><br><span class="line">        System.out.println(item);</span><br><span class="line">        list.remove(item);</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line">System.out.println(list.size());</span><br></pre></td></tr></tbody></table></figure>
+<p>控制台报错：java.util.ConcurrentModificationException。<br>这是怎么回事，然后去看了看这个异常，才发现自己果然还是太年轻啊。<br>我们都知道增加 for 循环即 foreach 循环其实就是根据 list 对象创建一个 iterator 迭代对象，用这个迭代对象来遍历 list，相当于 list 对象中元素的遍历托管给了 iterator，如果要对 list 进行增删操作，都必须经过 iterator。</p>
+<p>每次 foreach 循环时都有以下两个操作：</p>
 <ol>
-<li>iterator.hasNext(); &#x2F;&#x2F;判读是否有下个元素</li>
-<li>item &#x3D; iterator.next(); &#x2F;&#x2F;下个元素是什么，并把它赋给item。</li>
+<li>iterator.hasNext(); //判读是否有下个元素</li>
+<li>item = iterator.next(); //下个元素是什么，并把它赋给 item。</li>
 </ol>
 <p>首先，我们来看看这个异常信息是什么。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">public boolean hasNext() &#123;</span><br><span class="line">	return cursor != size;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">@SuppressWarnings(&quot;unchecked&quot;)</span><br><span class="line">public E next() &#123;</span><br><span class="line">	checkForComodification(); // 此处报错</span><br><span class="line">	int i = cursor;</span><br><span class="line">	if (i &gt;= size)</span><br><span class="line">		throw new NoSuchElementException();</span><br><span class="line">	Object[] elementData = ArrayList.this.elementData;</span><br><span class="line">	if (i &gt;= elementData.length)</span><br><span class="line">		throw new ConcurrentModificationException();</span><br><span class="line">	cursor = i + 1;</span><br><span class="line">	return (E) elementData[lastRet = i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">final void checkForComodification() &#123;</span><br><span class="line">	if (modCount != expectedModCount)</span><br><span class="line">		throw new ConcurrentModificationException();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>可以看到是进入checkForComodification()方法的时候报错了，也就是说modCount !&#x3D; expectedModCount。具体的原因是：以foreach方式遍历元素的时候，会生成iterator，然后使用iterator遍历。在生成iterator的时候，会保存一个expectedModCount参数，这个是生成iterator的时候List中修改元素的次数。如果你在遍历过程中删除元素，List中modCount就会变化，如果这个modCount和exceptedModCount不一致，就会抛出异常，这个是为了安全考虑。</p>
-<p>看看list的remove源码：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">public boolean remove(Object o) &#123;</span><br><span class="line">	if (o == null) &#123;</span><br><span class="line">		for (int index = 0; index &lt; size; index++)</span><br><span class="line">			if (elementData[index] == null) &#123;</span><br><span class="line">				fastRemove(index);</span><br><span class="line">				return true;</span><br><span class="line">			&#125;</span><br><span class="line">	&#125; else &#123;</span><br><span class="line">		for (int index = 0; index &lt; size; index++)</span><br><span class="line">			if (o.equals(elementData[index])) &#123;</span><br><span class="line">				fastRemove(index);</span><br><span class="line">				return true;</span><br><span class="line">			&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	return false;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>看，并没有对expectedModCount进行任何修改，导致expectedModCount和modCount不一致，抛出异常。</p>
-<p>但是，遍历list删除元素使用Iterator则不会报错，如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Iterator it = list.iterator();</span><br><span class="line">while (it.hasNext()) &#123;</span><br><span class="line">	if (it.next().equals(&quot;3&quot;)) &#123;</span><br><span class="line">		it.remove();</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>看看Iterator的remove()方法的源码，是对expectedModCount重新做了赋值处理的，如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">public void remove() &#123;</span><br><span class="line">	if (lastRet &lt; 0)</span><br><span class="line">		throw new IllegalStateException();</span><br><span class="line">	checkForComodification();</span><br><span class="line">	</span><br><span class="line">	try &#123;</span><br><span class="line">		ArrayList.this.remove(lastRet);</span><br><span class="line">		cursor = lastRet;</span><br><span class="line">		lastRet = -1;</span><br><span class="line">		expectedModCount = modCount; // 处理expectedModCount</span><br><span class="line">	&#125; catch (IndexOutOfBoundsException ex) &#123;</span><br><span class="line">		throw new ConcurrentModificationException();</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>这样的话保持expectedModCount &#x3D; modCount相等，就不会报出错了。</p>
-<p><strong>是不是foreach所有的list删除操作都会报出这个错呢？</strong></p>
-<p>其实不一定。如果删除的元素是倒数第二个数的话，其实是不会报错的。为什么呢，来一起看看。<br>之前说了foreach循环会走两个方法hasNext() 和next()。如果不想报错的话，只要不进next()方法就好啦，看看hasNext()的方法。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public boolean hasNext() &#123;</span><br><span class="line">	return cursor != size;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>那么就要求hasNext()的方法返回false了，即cursor &#x3D;&#x3D; size。其中cursor是Itr类（Iterator子类）中的一个字段，用来保存当前iterator的位置信息，从0开始。cursor本身就是游标的意思，在数据库的操作中用的比较多。只要curosr不等于size就认为存在元素。由于Itr是ArrayList的内部类，因此直接调用了ArrayList的size字段，所以这个字段的值是动态变化的，既然是动态变化的可能就会有问题出现了。<br>我们以上面的代码为例，当到倒数第二个数据也就是“4”的时候，cursor是4，然后调用删除操作，此时size由5变成了4，当再调用hasNext判断的时候，cursor&#x3D;&#x3D;size，就会调用后面的操作直接退出循环了。我们可以在上面的代码添加一行代码查看效果：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">for (String item : list) &#123;</span><br><span class="line">	System.out.println(item);</span><br><span class="line">	if (item.equals(&quot;4&quot;)) &#123;</span><br><span class="line">		list.remove(item);</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">public boolean hasNext() {</span><br><span class="line">	return cursor != size;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">@SuppressWarnings("unchecked")</span><br><span class="line">public E next() {</span><br><span class="line">	checkForComodification(); // 此处报错</span><br><span class="line">	int i = cursor;</span><br><span class="line">	if (i &gt;= size)</span><br><span class="line">		throw new NoSuchElementException();</span><br><span class="line">	Object[] elementData = ArrayList.this.elementData;</span><br><span class="line">	if (i &gt;= elementData.length)</span><br><span class="line">		throw new ConcurrentModificationException();</span><br><span class="line">	cursor = i + 1;</span><br><span class="line">	return (E) elementData[lastRet = i];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">final void checkForComodification() {</span><br><span class="line">	if (modCount != expectedModCount)</span><br><span class="line">		throw new ConcurrentModificationException();</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>可以看到是进入 checkForComodification () 方法的时候报错了，也就是说 modCount != expectedModCount。具体的原因是：以 foreach 方式遍历元素的时候，会生成 iterator，然后使用 iterator 遍历。在生成 iterator 的时候，会保存一个 expectedModCount 参数，这个是生成 iterator 的时候 List 中修改元素的次数。如果你在遍历过程中删除元素，List 中 modCount 就会变化，如果这个 modCount 和 exceptedModCount 不一致，就会抛出异常，这个是为了安全考虑。</p>
+<p>看看 list 的 remove 源码：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">public boolean remove(Object o) {</span><br><span class="line">	if (o == null) {</span><br><span class="line">		for (int index = 0; index &lt; size; index++)</span><br><span class="line">			if (elementData[index] == null) {</span><br><span class="line">				fastRemove(index);</span><br><span class="line">				return true;</span><br><span class="line">			}</span><br><span class="line">	} else {</span><br><span class="line">		for (int index = 0; index &lt; size; index++)</span><br><span class="line">			if (o.equals(elementData[index])) {</span><br><span class="line">				fastRemove(index);</span><br><span class="line">				return true;</span><br><span class="line">			}</span><br><span class="line">	}</span><br><span class="line">	return false;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>看，并没有对 expectedModCount 进行任何修改，导致 expectedModCount 和 modCount 不一致，抛出异常。</p>
+<p>但是，遍历 list 删除元素使用 Iterator 则不会报错，如下：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Iterator it = list.iterator();</span><br><span class="line">while (it.hasNext()) {</span><br><span class="line">	if (it.next().equals("3")) {</span><br><span class="line">		it.remove();</span><br><span class="line">	}</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>看看 Iterator 的 remove () 方法的源码，是对 expectedModCount 重新做了赋值处理的，如下：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">public void remove() {</span><br><span class="line">	if (lastRet &lt; 0)</span><br><span class="line">		throw new IllegalStateException();</span><br><span class="line">	checkForComodification();</span><br><span class="line">	</span><br><span class="line">	try {</span><br><span class="line">		ArrayList.this.remove(lastRet);</span><br><span class="line">		cursor = lastRet;</span><br><span class="line">		lastRet = -1;</span><br><span class="line">		expectedModCount = modCount; // 处理expectedModCount</span><br><span class="line">	} catch (IndexOutOfBoundsException ex) {</span><br><span class="line">		throw new ConcurrentModificationException();</span><br><span class="line">	}</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>这样的话保持 expectedModCount = modCount 相等，就不会报出错了。</p>
+<p><strong>是不是 foreach 所有的 list 删除操作都会报出这个错呢？</strong></p>
+<p>其实不一定。如果删除的元素是倒数第二个数的话，其实是不会报错的。为什么呢，来一起看看。<br>之前说了 foreach 循环会走两个方法 hasNext () 和 next ()。如果不想报错的话，只要不进 next () 方法就好啦，看看 hasNext () 的方法。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public boolean hasNext() {</span><br><span class="line">	return cursor != size;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>那么就要求 hasNext () 的方法返回 false 了，即 cursor == size。其中 cursor 是 Itr 类（Iterator 子类）中的一个字段，用来保存当前 iterator 的位置信息，从 0 开始。cursor 本身就是游标的意思，在数据库的操作中用的比较多。只要 curosr 不等于 size 就认为存在元素。由于 Itr 是 ArrayList 的内部类，因此直接调用了 ArrayList 的 size 字段，所以这个字段的值是动态变化的，既然是动态变化的可能就会有问题出现了。<br>我们以上面的代码为例，当到倒数第二个数据也就是 “4” 的时候，cursor 是 4，然后调用删除操作，此时 size 由 5 变成了 4，当再调用 hasNext 判断的时候，cursor==size，就会调用后面的操作直接退出循环了。我们可以在上面的代码添加一行代码查看效果：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">for (String item : list) {</span><br><span class="line">	System.out.println(item);</span><br><span class="line">	if (item.equals("4")) {</span><br><span class="line">		list.remove(item);</span><br><span class="line">	}</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>输出是：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td></tr></table></figure>
-<p>这样的话就可以看到执行到hasNext()方法就退出了，也就不会走后面的异常了。<br>由此可以得出，用foreach删除list元素的时候只有倒数第二个元素删除不会报错，其他都会报错，所以<strong>删除list元素时一定要用Iterator</strong>。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td></tr></tbody></table></figure>
+<p>这样的话就可以看到执行到 hasNext () 方法就退出了，也就不会走后面的异常了。<br>由此可以得出，用 foreach 删除 list 元素的时候只有倒数第二个元素删除不会报错，其他都会报错，所以<strong>删除 list 元素时一定要用 Iterator</strong>。</p>
 <p>参考文献：<br><a target="_blank" rel="noopener" href="https://blog.csdn.net/bimuyulaila/article/details/52088124">https://blog.csdn.net/bimuyulaila/article/details/52088124</a></p>
 
     </div>
@@ -308,13 +331,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/" rel="prev" title="Docker-Compose的安装与使用">
-                  <i class="fa fa-angle-left"></i> Docker-Compose的安装与使用
+                <a href="/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/" rel="prev" title="Map 遍历">
+                  <i class="fa fa-angle-left"></i> Map 遍历
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/19/%E9%9B%86%E5%90%88/Set/" rel="next" title="Set">
-                  Set <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/19/%E9%9B%86%E5%90%88/Set%20List%20Map/" rel="next" title="Set List Map">
+                  Set List Map <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -342,6 +365,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -376,6 +413,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

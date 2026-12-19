@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文介绍如何安装配置单机版的RocketMQ，以及简单地收发消息。读者也可以参考RocketMQ官网的说明文档。 1. RocketMQ的下载、安装和配置RocketMQ的Binary版是一些编译好的jar和辅助的shell脚本，可以直接从官网找到下载链接（http:&#x2F;&#x2F;rocketmq.apac…">
+    <meta name="description" content="本文介绍如何安装配置单机版的 RocketMQ，以及简单地收发消息。读者也可以参考 RocketMQ 官网的说明文档。 1.&nbsp;RocketMQ 的下载、安装和配置RocketMQ 的 Binary 版是一些编译好的 jar 和辅助的 shell 脚本，可以直接从官网找到下载链接（http…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="快速上手RocketMQ">
-<meta property="og:url" content="http://yoursite.com/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/index.html">
+<meta property="og:title" content="快速上手 RocketMQ">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="本文介绍如何安装配置单机版的RocketMQ，以及简单地收发消息。读者也可以参考RocketMQ官网的说明文档。 1. RocketMQ的下载、安装和配置RocketMQ的Binary版是一些编译好的jar和辅助的shell脚本，可以直接从官网找到下载链接（http:&#x2F;&#x2F;rocketmq.apac…">
+<meta property="og:description" content="本文介绍如何安装配置单机版的 RocketMQ，以及简单地收发消息。读者也可以参考 RocketMQ 官网的说明文档。 1.&nbsp;RocketMQ 的下载、安装和配置RocketMQ 的 Binary 版是一些编译好的 jar 和辅助的 shell 脚本，可以直接从官网找到下载链接（http…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-18T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.833Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/","path":"2019/04/19/RocketMQ/快速上手RocketMQ/","title":"快速上手RocketMQ"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/","path":"2019/04/19/RocketMQ/快速上手RocketMQ/","title":"快速上手 RocketMQ"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>快速上手RocketMQ | Zong's Blog</title>
+<title>快速上手 RocketMQ | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-RocketMQ%E7%9A%84%E4%B8%8B%E8%BD%BD%E3%80%81%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE"><span class="nav-number">1.</span> <span class="nav-text">1. RocketMQ的下载、安装和配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%90%AF%E5%8A%A8%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%E6%9C%8D%E5%8A%A1"><span class="nav-number">2.</span> <span class="nav-text">2. 启动消息队列服务</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E7%94%A8%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%8F%91%E9%80%81%E5%92%8C%E6%8E%A5%E6%94%B6%E6%B6%88%E6%81%AF"><span class="nav-number">3.</span> <span class="nav-text">3. 用命令行发送和接收消息</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%85%B3%E9%97%AD%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97"><span class="nav-number">4.</span> <span class="nav-text">4. 关闭消息队列</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-RocketMQ%E7%9A%84%E4%B8%8B%E8%BD%BD%E3%80%81%E5%AE%89%E8%A3%85%E5%92%8C%E9%85%8D%E7%BD%AE"><span class="nav-number">1.</span> <span class="nav-text">1. RocketMQ 的下载、安装和配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%90%AF%E5%8A%A8%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%E6%9C%8D%E5%8A%A1"><span class="nav-number">2.</span> <span class="nav-text">2. 启动消息队列服务</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E7%94%A8%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%8F%91%E9%80%81%E5%92%8C%E6%8E%A5%E6%94%B6%E6%B6%88%E6%81%AF"><span class="nav-number">3.</span> <span class="nav-text">3. 用命令行发送和接收消息</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%85%B3%E9%97%AD%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97"><span class="nav-number">4.</span> <span class="nav-text">4. 关闭消息队列</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -180,6 +185,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -204,7 +212,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/19/RocketMQ/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8BRocketMQ/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +221,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="快速上手RocketMQ | Zong's Blog">
+      <meta itemprop="name" content="快速上手 RocketMQ | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          快速上手RocketMQ
+          快速上手 RocketMQ
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +268,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>655</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,23 +291,23 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>本文介绍如何安装配置单机版的RocketMQ，以及简单地收发消息。读者也可以参考RocketMQ官网的说明文档。</p>
-<h2 id="1-RocketMQ的下载、安装和配置"><a href="#1-RocketMQ的下载、安装和配置" class="headerlink" title="1. RocketMQ的下载、安装和配置"></a>1. RocketMQ的下载、安装和配置</h2><p>RocketMQ的Binary版是一些编译好的jar和辅助的shell脚本，可以直接从官网找到下载链接（<a target="_blank" rel="noopener" href="http://rocketmq.apache.org/dowloading/releases/%EF%BC%89%EF%BC%8C%E4%B9%9F%E5%8F%AF%E4%BB%A5%E4%B8%8B%E8%BD%BD%E6%BA%90%E7%A0%81%E8%87%AA%E5%B7%B1%E7%BC%96%E8%AF%91%E3%80%82">http://rocketmq.apache.org/dowloading/releases/），也可以下载源码自己编译。</a><br>系统要求：64bit的Linux、Unix或Mac。Java版本大于等于JDK1.8。如果需要从GitHub上下载源码和编译的话，需要安装Maven 3.2.x和Git。<br>RocketMQ当前的最新版本是4.2.0，下面以Binary版本为例说明如何快速使用：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; unzip rocketmq-all-4.2.0-bin-release.zip -d ./rocketmq-all-4.2.0-bin</span><br><span class="line">&gt; ls</span><br><span class="line">&gt; cd rocketmq-all-4.2.0-bin/</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>本文介绍如何安装配置单机版的 RocketMQ，以及简单地收发消息。读者也可以参考 RocketMQ 官网的说明文档。</p>
+<h2 id="1-RocketMQ的下载、安装和配置"><a href="#1-RocketMQ的下载、安装和配置" class="headerlink" title="1. RocketMQ的下载、安装和配置"></a>1.&nbsp;RocketMQ 的下载、安装和配置</h2><p>RocketMQ 的 Binary 版是一些编译好的 jar 和辅助的 shell 脚本，可以直接从官网找到下载链接（<a target="_blank" rel="noopener" href="http://rocketmq.apache.org/dowloading/releases/%EF%BC%89%EF%BC%8C%E4%B9%9F%E5%8F%AF%E4%BB%A5%E4%B8%8B%E8%BD%BD%E6%BA%90%E7%A0%81%E8%87%AA%E5%B7%B1%E7%BC%96%E8%AF%91%E3%80%82">http://rocketmq.apache.org/dowloading/releases/），也可以下载源码自己编译。</a><br>系统要求：64bit 的 Linux、Unix 或 Mac。Java 版本大于等于 JDK1.8。如果需要从 GitHub 上下载源码和编译的话，需要安装 Maven&nbsp;3.2.x 和 Git。<br>RocketMQ 当前的最新版本是 4.2.0，下面以 Binary 版本为例说明如何快速使用：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt;&nbsp;unzip rocketmq-all-4.2.0-bin-release.zip -d ./rocketmq-all-4.2.0-bin</span><br><span class="line">&gt; ls</span><br><span class="line">&gt;&nbsp;cd rocketmq-all-4.2.0-bin/</span><br></pre></td></tr></tbody></table></figure>
 <p>里面含有以下内容：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">LICENSE  NOTICE  README.md  benchmark/  bin/   conf/  lib/</span><br></pre></td></tr></table></figure>
-<p>LICENSE、NOTICE和README.md包括一些版权声明和功能说明信息；benchmark里包括运行benchmark程序的shell脚本；bin文件夹里含有各种使用RocketMQ的shell脚本（Linux平台）和cmd脚本（Windows平台），比如常用的启动NameServer的脚本mqnamesrv，启动Broker的脚本mqbroker，集群管理脚本mqadmin等；conf文件夹里有一些示例配置文件，包括三种方式的broker配置文件、logback日志配置文件等，用户在写配置文件的时候，一般基于这些示例配置文件，加上自己特殊的需求即可；lib文件夹里包括RocketMQ各个模块编译成的jar包，以及RocketMQ依赖的一些jar包，比如Netty、commons-lang、FastJSON等。</p>
-<h2 id="2-启动消息队列服务"><a href="#2-启动消息队列服务" class="headerlink" title="2. 启动消息队列服务"></a>2. 启动消息队列服务</h2><p>启动单机的消息队列服务比较简单，不需要写配置文件，只需要依次启动本机的NameServer和Broker即可。<br>启动NameServer：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; nohup sh bin/mqnamesrv &amp;</span><br><span class="line">&gt; tail -f ~/logs/rocketmqlogs/namesrv.log</span><br><span class="line">The Name Server boot success...</span><br></pre></td></tr></table></figure>
-<p>启动Broker：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt; nohup sh bin/mqbroker -n localhost:9876 &amp;</span><br><span class="line">&gt; tail -f ~/logs/rocketmqlogs/broker.log</span><br><span class="line">The broker[%s, 192.168.0.233:10911] boot success...</span><br></pre></td></tr></table></figure>
-<p>这种方式启动Broker，Topic并不会自动创建。如果需要自动创建，使用命令<code>nohup sh bin/mqbroker -n localhost:9876 autoCreateTopicEnable=true &amp;</code>，添加了<code>autoCreateTopicEnable=true</code>。当然也可以使用mqadmin或者rocketmq-console添加Topic。</p>
-<h2 id="3-用命令行发送和接收消息"><a href="#3-用命令行发送和接收消息" class="headerlink" title="3. 用命令行发送和接收消息"></a>3. 用命令行发送和接收消息</h2><p>为了快速展示发送和接收消息，本节展示的是用命令行发送和接收消息，实际上就是运行写好的demo程序，后续我们可以参考这些demo来写自己的发送和接收程序。<br>运行示例程序，发送和接收消息：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&gt; export NAMESRV_ADDR=localhost:9876</span><br><span class="line">&gt; sh bin/tools.sh org.apache.rocketmq.example.quickstart.Producer</span><br><span class="line">SendResult [sendStatus=SEND_OK, msgId= ...</span><br><span class="line">&gt; sh bin/tools.sh org.apache.rocketmq.example.quickstart.Consumer</span><br><span class="line">ConsumeMessageThread_%d Receive New Messages: [MessageExt...</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">LICENSE&nbsp;&nbsp;NOTICE&nbsp;&nbsp;README.md&nbsp;&nbsp;benchmark/&nbsp;&nbsp;bin/&nbsp;&nbsp;&nbsp;conf/&nbsp;&nbsp;lib/</span><br></pre></td></tr></tbody></table></figure>
+<p>LICENSE、NOTICE 和 README.md 包括一些版权声明和功能说明信息；benchmark 里包括运行 benchmark 程序的 shell 脚本；bin 文件夹里含有各种使用 RocketMQ 的 shell 脚本（Linux 平台）和 cmd 脚本（Windows 平台），比如常用的启动 NameServer 的脚本 mqnamesrv，启动 Broker 的脚本 mqbroker，集群管理脚本 mqadmin 等；conf 文件夹里有一些示例配置文件，包括三种方式的 broker 配置文件、logback 日志配置文件等，用户在写配置文件的时候，一般基于这些示例配置文件，加上自己特殊的需求即可；lib 文件夹里包括 RocketMQ 各个模块编译成的 jar 包，以及 RocketMQ 依赖的一些 jar 包，比如 Netty、commons-lang、FastJSON 等。</p>
+<h2 id="2-启动消息队列服务"><a href="#2-启动消息队列服务" class="headerlink" title="2. 启动消息队列服务"></a>2.&nbsp;启动消息队列服务</h2><p>启动单机的消息队列服务比较简单，不需要写配置文件，只需要依次启动本机的 NameServer 和 Broker 即可。<br>启动 NameServer：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt;&nbsp;nohup sh bin/mqnamesrv &amp;</span><br><span class="line">&gt;&nbsp;tail -f ~/logs/rocketmqlogs/namesrv.log</span><br><span class="line">The&nbsp;Name&nbsp;Server&nbsp;boot&nbsp;success...</span><br></pre></td></tr></tbody></table></figure>
+<p>启动 Broker：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&gt;&nbsp;nohup sh bin/mqbroker -n localhost:9876 &amp;</span><br><span class="line">&gt;&nbsp;tail -f ~/logs/rocketmqlogs/broker.log</span><br><span class="line">The&nbsp;broker[%s,&nbsp;192.168.0.233:10911]&nbsp;boot&nbsp;success...</span><br></pre></td></tr></tbody></table></figure>
+<p>这种方式启动 Broker，Topic 并不会自动创建。如果需要自动创建，使用命令<code>nohup sh bin/mqbroker -n localhost:9876 autoCreateTopicEnable=true &amp;</code>，添加了<code>autoCreateTopicEnable=true</code>。当然也可以使用 mqadmin 或者 rocketmq-console 添加 Topic。</p>
+<h2 id="3-用命令行发送和接收消息"><a href="#3-用命令行发送和接收消息" class="headerlink" title="3. 用命令行发送和接收消息"></a>3.&nbsp;用命令行发送和接收消息</h2><p>为了快速展示发送和接收消息，本节展示的是用命令行发送和接收消息，实际上就是运行写好的 demo 程序，后续我们可以参考这些 demo 来写自己的发送和接收程序。<br>运行示例程序，发送和接收消息：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&gt;&nbsp;export NAMESRV_ADDR=localhost:9876</span><br><span class="line">&gt;&nbsp;sh&nbsp;bin/tools.sh&nbsp;org.apache.rocketmq.example.quickstart.Producer</span><br><span class="line">SendResult&nbsp;[sendStatus=SEND_OK,&nbsp;msgId=&nbsp;...</span><br><span class="line">&gt;&nbsp;sh&nbsp;bin/tools.sh&nbsp;org.apache.rocketmq.example.quickstart.Consumer</span><br><span class="line">ConsumeMessageThread_%d&nbsp;Receive&nbsp;New&nbsp;Messages:&nbsp;[MessageExt...</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="4-关闭消息队列"><a href="#4-关闭消息队列" class="headerlink" title="4. 关闭消息队列"></a>4. 关闭消息队列</h2><p>消息队列被启动后，如果不主动关闭，则会一直在后台运行，占用系统资源。我们有专门用来关闭NameServer和Broker的命令。<br>关闭NameServer和Broker：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&gt; sh bin/mqshutdown broker</span><br><span class="line">The mqbroker(36695) is running...</span><br><span class="line">Send shutdown request to mqbroker(36695) OK</span><br><span class="line"></span><br><span class="line">&gt; sh bin/mqshutdown namesrv</span><br><span class="line">The mqnamesrv(36664) is running...</span><br><span class="line">Send shutdown request to mqnamesrv(36664) OK</span><br></pre></td></tr></table></figure>
-<p>恭喜，现在你已经能够使用RocketMQ发送并接收消息了，使用消息队列的基本功能就是这么简单。</p>
+<h2 id="4-关闭消息队列"><a href="#4-关闭消息队列" class="headerlink" title="4. 关闭消息队列"></a>4.&nbsp;关闭消息队列</h2><p>消息队列被启动后，如果不主动关闭，则会一直在后台运行，占用系统资源。我们有专门用来关闭 NameServer 和 Broker 的命令。<br>关闭 NameServer 和 Broker：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&gt;&nbsp;sh bin/mqshutdown broker</span><br><span class="line">The&nbsp;mqbroker(36695)&nbsp;is&nbsp;running...</span><br><span class="line">Send&nbsp;shutdown&nbsp;request&nbsp;to&nbsp;mqbroker(36695)&nbsp;OK</span><br><span class="line"></span><br><span class="line">&gt;&nbsp;sh bin/mqshutdown namesrv</span><br><span class="line">The&nbsp;mqnamesrv(36664)&nbsp;is&nbsp;running...</span><br><span class="line">Send&nbsp;shutdown&nbsp;request&nbsp;to&nbsp;mqnamesrv(36664)&nbsp;OK</span><br></pre></td></tr></tbody></table></figure>
+<p>恭喜，现在你已经能够使用 RocketMQ 发送并接收消息了，使用消息队列的基本功能就是这么简单。</p>
 
     </div>
 
@@ -298,13 +321,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/19/RabbitMQ/RabbitMQ%E5%AE%89%E8%A3%85/" rel="prev" title="RabbitMQ安装">
-                  <i class="fa fa-angle-left"></i> RabbitMQ安装
+                <a href="/2019/04/19/%E5%85%B6%E4%BB%96/%E7%BC%93%E5%AD%98%E7%A9%BF%E9%80%8F%E3%80%81%E7%BC%93%E5%AD%98%E5%B9%B6%E5%8F%91%E3%80%81%E7%BC%93%E5%AD%98%E5%A4%B1%E6%95%88%E4%B9%8B%E6%80%9D%E8%B7%AF%E5%8F%98%E8%BF%81/" rel="prev" title="缓存穿透、缓存并发、缓存失效之思路变迁">
+                  <i class="fa fa-angle-left"></i> 缓存穿透、缓存并发、缓存失效之思路变迁
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/19/RocketMQ/RocketMQ%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E4%B8%8B%E7%9A%84%E9%85%8D%E7%BD%AE%E5%92%8C%E4%BD%BF%E7%94%A8/" rel="next" title="RocketMQ生产环境下的配置和使用">
-                  RocketMQ生产环境下的配置和使用 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/19/MySQL/%E6%95%B0%E6%8D%AE%E5%BA%93SQL%E4%BC%98%E5%8C%96%E6%80%BB%E7%BB%93/" rel="next" title="数据库 SQL 优化总结">
+                  数据库 SQL 优化总结 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -332,6 +355,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -366,6 +403,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

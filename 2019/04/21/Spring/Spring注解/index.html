@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="@ModelAttributespring mvc @ModelAttribute 接收前台参数问题直接接收url?后面的参数，如url?id&#x3D;123&amp;name&#x3D;456，可直接转换为Pojo @RequestBody接收post请求的body内容–json串，可直接转换…">
+    <meta name="description" content="@ModelAttributespring mvc @ModelAttribute 接收前台参数问题直接接收 url? 后面的参数，如 url?id&#x3D;123&amp;name&#x3D;456，可直接转换为 Pojo @RequestBody接收 post 请求的 body 内容–json 串，可直接转换为…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Spring注解">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/index.html">
+<meta property="og:title" content="Spring 注解">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="@ModelAttributespring mvc @ModelAttribute 接收前台参数问题直接接收url?后面的参数，如url?id&#x3D;123&amp;name&#x3D;456，可直接转换为Pojo @RequestBody接收post请求的body内容–json串，可直接转换…">
+<meta property="og:description" content="@ModelAttributespring mvc @ModelAttribute 接收前台参数问题直接接收 url? 后面的参数，如 url?id&#x3D;123&amp;name&#x3D;456，可直接转换为 Pojo @RequestBody接收 post 请求的 body 内容–json 串，可直接转换为…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.840Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/","path":"2019/04/21/Spring/Spring注解/","title":"Spring注解"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/","path":"2019/04/21/Spring/Spring注解/","title":"Spring 注解"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Spring注解 | Zong's Blog</title>
+<title>Spring 注解 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#ModelAttribute"><span class="nav-number">1.</span> <span class="nav-text">@ModelAttribute</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#RequestBody"><span class="nav-number">2.</span> <span class="nav-text">@RequestBody</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Autowired"><span class="nav-number">3.</span> <span class="nav-text">@Autowired</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Qualifier"><span class="nav-number">4.</span> <span class="nav-text">@Qualifier</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Inject%EF%BC%88Java%E8%87%AA%E5%B8%A6%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">@Inject（Java自带）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Component"><span class="nav-number">6.</span> <span class="nav-text">@Component</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Controller"><span class="nav-number">7.</span> <span class="nav-text">@Controller</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Repository"><span class="nav-number">8.</span> <span class="nav-text">@Repository</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Service"><span class="nav-number">9.</span> <span class="nav-text">@Service</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Configuration"><span class="nav-number">10.</span> <span class="nav-text">@Configuration</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bean"><span class="nav-number">11.</span> <span class="nav-text">@Bean</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Value"><span class="nav-number">12.</span> <span class="nav-text">@Value</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#ModelAttribute"><span class="nav-number">1.</span> <span class="nav-text">@ModelAttribute</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#RequestBody"><span class="nav-number">2.</span> <span class="nav-text">@RequestBody</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Autowired"><span class="nav-number">3.</span> <span class="nav-text">@Autowired</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Qualifier"><span class="nav-number">4.</span> <span class="nav-text">@Qualifier</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Inject%EF%BC%88Java%E8%87%AA%E5%B8%A6%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">@Inject（Java 自带）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Component"><span class="nav-number">6.</span> <span class="nav-text">@Component</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Controller"><span class="nav-number">7.</span> <span class="nav-text">@Controller</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Repository"><span class="nav-number">8.</span> <span class="nav-text">@Repository</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Service"><span class="nav-number">9.</span> <span class="nav-text">@Service</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Configuration"><span class="nav-number">10.</span> <span class="nav-text">@Configuration</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bean"><span class="nav-number">11.</span> <span class="nav-text">@Bean</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Value"><span class="nav-number">12.</span> <span class="nav-text">@Value</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,44 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      ModelAttribute 注解的使用
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      PageHelper
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring/Spring%E5%86%B7%E9%97%A8%E7%9F%A5%E8%AF%86%E7%82%B9/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring 冷门知识点
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring/Spring%20MVC%20tutorialspoint/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring MVC tutorialspoint
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +250,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +259,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Spring注解 | Zong's Blog">
+      <meta itemprop="name" content="Spring 注解 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Spring注解
+          Spring 注解
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +306,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>414</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,36 +329,36 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h3 id="ModelAttribute"><a href="#ModelAttribute" class="headerlink" title="@ModelAttribute"></a>@ModelAttribute</h3><p>spring mvc @ModelAttribute 接收前台参数问题<br>直接接收url?后面的参数，如url?id&#x3D;123&amp;name&#x3D;456，可直接转换为Pojo</p>
-<h3 id="RequestBody"><a href="#RequestBody" class="headerlink" title="@RequestBody"></a>@RequestBody</h3><p>接收post请求的body内容–json串，可直接转换为Pojo<br>依赖jackson-databind包</p>
-<h3 id="Autowired"><a href="#Autowired" class="headerlink" title="@Autowired"></a>@Autowired</h3><p>byType自动装配</p>
-<h3 id="Qualifier"><a href="#Qualifier" class="headerlink" title="@Qualifier"></a>@Qualifier</h3><p>当使用@Autowired自动装配Bean时，可能有多个Bean满足装配条件。此时可以使用@Qualifier指定Bean。</p>
-<h3 id="Inject（Java自带）"><a href="#Inject（Java自带）" class="headerlink" title="@Inject（Java自带）"></a>@Inject（Java自带）</h3><p>和@Autowired一样，@Inject可以用来自动装配属性、方法和构造器；与@Autowired不同的是，@Inject没有required属性。<br>@Named对应@Qualifier。</p>
-<h3 id="Component"><a href="#Component" class="headerlink" title="@Component"></a>@Component</h3><p>通用的构造型注解，标识该类为Spring组件。</p>
-<h3 id="Controller"><a href="#Controller" class="headerlink" title="@Controller"></a>@Controller</h3><p>标识将该类定义为Spring MVC Controller。</p>
+    <div class="post-body" itemprop="articleBody"><h3 id="ModelAttribute"><a href="#ModelAttribute" class="headerlink" title="@ModelAttribute"></a>@ModelAttribute</h3><p>spring mvc @ModelAttribute 接收前台参数问题<br>直接接收 url? 后面的参数，如 url?id=123&amp;name=456，可直接转换为 Pojo</p>
+<h3 id="RequestBody"><a href="#RequestBody" class="headerlink" title="@RequestBody"></a>@RequestBody</h3><p>接收 post 请求的 body 内容–json 串，可直接转换为 Pojo<br>依赖 jackson-databind 包</p>
+<h3 id="Autowired"><a href="#Autowired" class="headerlink" title="@Autowired"></a>@Autowired</h3><p>byType 自动装配</p>
+<h3 id="Qualifier"><a href="#Qualifier" class="headerlink" title="@Qualifier"></a>@Qualifier</h3><p>当使用 @Autowired 自动装配 Bean 时，可能有多个 Bean 满足装配条件。此时可以使用 @Qualifier 指定 Bean。</p>
+<h3 id="Inject（Java自带）"><a href="#Inject（Java自带）" class="headerlink" title="@Inject（Java自带）"></a>@Inject（Java 自带）</h3><p>和 @Autowired 一样，@Inject 可以用来自动装配属性、方法和构造器；与 @Autowired 不同的是，@Inject 没有 required 属性。<br>@Named 对应 @Qualifier。</p>
+<h3 id="Component"><a href="#Component" class="headerlink" title="@Component"></a>@Component</h3><p>通用的构造型注解，标识该类为 Spring 组件。</p>
+<h3 id="Controller"><a href="#Controller" class="headerlink" title="@Controller"></a>@Controller</h3><p>标识将该类定义为 Spring MVC Controller。</p>
 <h3 id="Repository"><a href="#Repository" class="headerlink" title="@Repository"></a>@Repository</h3><p>标识将该类定义为服务。</p>
 <h3 id="Service"><a href="#Service" class="headerlink" title="@Service"></a>@Service</h3><p>标识将该类定义为服务。</p>
-<h3 id="Configuration"><a href="#Configuration" class="headerlink" title="@Configuration"></a>@Configuration</h3><p>作为一个标识告知Spring：这个类将包含一个或多个Spring Bean的定义。</p>
-<h3 id="Bean"><a href="#Bean" class="headerlink" title="@Bean"></a>@Bean</h3><p>告知Spring这个方法将返回一个对象，该对象应该被注册为Spring应用上下文中的一个Bean。方法名将作为该Bean的ID。</p>
-<h3 id="Value"><a href="#Value" class="headerlink" title="@Value"></a>@Value</h3><p>加上static则mvc值为空</p>
-<p>Spring MVC注解：</p>
+<h3 id="Configuration"><a href="#Configuration" class="headerlink" title="@Configuration"></a>@Configuration</h3><p>作为一个标识告知 Spring：这个类将包含一个或多个 Spring Bean 的定义。</p>
+<h3 id="Bean"><a href="#Bean" class="headerlink" title="@Bean"></a>@Bean</h3><p>告知 Spring 这个方法将返回一个对象，该对象应该被注册为 Spring 应用上下文中的一个 Bean。方法名将作为该 Bean 的 ID。</p>
+<h3 id="Value"><a href="#Value" class="headerlink" title="@Value"></a>@Value</h3><p>加上 static 则 mvc 值为空</p>
+<p>Spring MVC 注解：</p>
 <ol>
-<li>@PathVariable：url中“&#x2F;”之后的参数。如：<a target="_blank" rel="noopener" href="http://www.zkzong.com/profile/**username">www.zkzong.com/profile/**username</a>**</li>
+<li>@PathVariable：url 中 “/” 之后的参数。如：<a target="_blank" rel="noopener" href="http://www.zkzong.com/profile/**username">www.zkzong.com/profile/**username</a>**</li>
 </ol>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ShowProfileController</span> &#123;</span><br><span class="line">    <span class="meta">@RequestMapping(&quot;/profile/&#123;username&#125;&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">showProfile</span><span class="params">(Model model, <span class="meta">@PathVariable(&quot;username&quot;)</span> String username)</span> &#123;</span><br><span class="line">        model.addAttribute(<span class="string">&quot;username&quot;</span>, username);</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;showProfile&quot;</span>; <span class="comment">// the view name</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ShowProfileController</span> {</span><br><span class="line">    <span class="meta">@RequestMapping("/profile/{username}")</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">showProfile</span><span class="params">(Model model, <span class="meta">@PathVariable("username")</span> String username)</span> {</span><br><span class="line">        model.addAttribute(<span class="string">"username"</span>, username);</span><br><span class="line">        <span class="keyword">return</span> <span class="string">"showProfile"</span>; <span class="comment">// the view name</span></span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <ol start="2">
-<li>@RequestParam：<br>@RequestParam注解不是严格需要的。在查询参数与方法参数的名称不匹配的时候，@RequestParam是有用的。基于约定，如果处理方法的所有参数没有使用注解的话，将绑定到同名的查询参数上。</li>
+<li>@RequestParam：<br>@RequestParam 注解不是严格需要的。在查询参数与方法参数的名称不匹配的时候，@RequestParam 是有用的。基于约定，如果处理方法的所有参数没有使用注解的话，将绑定到同名的查询参数上。</li>
 </ol>
 <ul>
-<li>url中问号之后，以“key&#x3D;value”的形式出现。如：<a target="_blank" rel="noopener" href="http://www.zkzong.com/id?**flag=true">www.zkzong.com/id?**flag=true</a>**</li>
-<li>form表单提交，参数名称和表单中控件相同</li>
+<li>url 中问号之后，以 “key=value” 的形式出现。如：<a target="_blank" rel="noopener" href="http://www.zkzong.com/id?**flag=true">www.zkzong.com/id?**flag=true</a>**</li>
+<li>form 表单提交，参数名称和表单中控件相同</li>
 </ul>
 <p>3. </p>
-<p>Hibernate注解：</p>
+<p>Hibernate 注解：</p>
 <ol>
 <li>@DynamicInsert、@DynamicUpdate：<br>用在数据库表所对应的实体类中。</li>
 </ol>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Entity</span></span><br><span class="line"><span class="meta">@Table(name = &quot;SYS_USER&quot;)</span></span><br><span class="line"><span class="meta">@DynamicInsert(false)</span></span><br><span class="line"><span class="meta">@DynamicUpdate(false)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">User</span> <span class="keyword">implements</span> <span class="title class_">Serializable</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Entity</span></span><br><span class="line"><span class="meta">@Table(name = "SYS_USER")</span></span><br><span class="line"><span class="meta">@DynamicInsert(false)</span></span><br><span class="line"><span class="meta">@DynamicUpdate(false)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">User</span> <span class="keyword">implements</span> <span class="title class_">Serializable</span> {</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -311,13 +372,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/Spring%E5%AE%9E%E6%88%98/" rel="prev" title="Spring实战">
-                  <i class="fa fa-angle-left"></i> Spring实战
+                <a href="/2019/04/21/Spring/Spring%E5%A3%B0%E6%98%8E%E5%BC%8F%E4%BA%8B%E5%8A%A1%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F/" rel="prev" title="Spring 声明式事务的两种实现方式">
+                  <i class="fa fa-angle-left"></i> Spring 声明式事务的两种实现方式
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/%E8%B6%85%E8%AF%A6%E7%BB%86Spring%20@RequestMapping%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/" rel="next" title="超详细Spring @RequestMapping注解使用技巧">
-                  超详细Spring @RequestMapping注解使用技巧 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/Spring/Spring%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/" rel="next" title="Spring 事务管理">
+                  Spring 事务管理 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -345,6 +406,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -379,6 +454,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

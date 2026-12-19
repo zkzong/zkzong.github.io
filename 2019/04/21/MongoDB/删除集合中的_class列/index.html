@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="默认情况下，Spring Data的MappingMongoConverter为MongoDb中的每个对象添加了一个额外的_class列。例如： 1234567public class User &#123;	String username;	String password;	&#x2F;&#x2F;...gette…">
+    <meta name="description" content="默认情况下，Spring Data 的MappingMongoConverter为 MongoDb 中的每个对象添加了一个额外的_class列。例如： 1234567public class User {	String username;	String password;	&#x2F;&#x2F;...getters…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="删除集合中的_class列">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/index.html">
+<meta property="og:title" content="删除集合中的_class 列">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="默认情况下，Spring Data的MappingMongoConverter为MongoDb中的每个对象添加了一个额外的_class列。例如： 1234567public class User &#123;	String username;	String password;	&#x2F;&#x2F;...gette…">
+<meta property="og:description" content="默认情况下，Spring Data 的MappingMongoConverter为 MongoDb 中的每个对象添加了一个额外的_class列。例如： 1234567public class User {	String username;	String password;	&#x2F;&#x2F;...getters…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.827Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/","path":"2019/04/21/MongoDB/删除集合中的_class列/","title":"删除集合中的_class列"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/","path":"2019/04/21/MongoDB/删除集合中的_class列/","title":"删除集合中的_class 列"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>删除集合中的_class列 | Zong's Blog</title>
+<title>删除集合中的_class 列 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -160,7 +165,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      PageHelper
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      Class.forName() 与 ClassLoader.loadClass() 的区别
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      如何把 Spring Boot 项目的 war 包部署到 tomcat
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E4%B8%80)-java%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      JVM 系列 (一)-java 类的加载机制
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Hibernate/Hibernate/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      Hibernate
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="删除集合中的_class列 | Zong's Blog">
+      <meta itemprop="name" content="删除集合中的_class 列 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          删除集合中的_class列
+          删除集合中的_class 列
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>95</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,22 +336,22 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>默认情况下，Spring Data的<code>MappingMongoConverter</code>为MongoDb中的每个对象添加了一个额外的<code>_class</code>列。例如：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">public class User &#123;</span><br><span class="line"></span><br><span class="line">	String username;</span><br><span class="line">	String password;</span><br><span class="line"></span><br><span class="line">	//...getters and setters</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>默认情况下，Spring Data 的<code>MappingMongoConverter</code>为 MongoDb 中的每个对象添加了一个额外的<code>_class</code>列。例如：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">public class User {</span><br><span class="line"></span><br><span class="line">	String username;</span><br><span class="line">	String password;</span><br><span class="line"></span><br><span class="line">	//...getters and setters</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>保存：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">MongoOperations mongoOperation = (MongoOperations)ctx.getBean(&quot;mongoTemplate&quot;);</span><br><span class="line">User user = new User(&quot;mkyong&quot;, &quot;password123&quot;);</span><br><span class="line">mongoOperation.save(user, &quot;users&quot;);</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">MongoOperations mongoOperation = (MongoOperations)ctx.getBean("mongoTemplate");</span><br><span class="line">User user = new User("mkyong", "password123");</span><br><span class="line">mongoOperation.save(user, "users");</span><br></pre></td></tr></tbody></table></figure>
 <p>结果：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find()</span><br><span class="line">&#123;</span><br><span class="line">	&quot;_class&quot; : &quot;com.mkyong.user.User&quot;,</span><br><span class="line">	&quot;_id&quot; : ObjectId(&quot;5050aef830041f24ff2bd16e&quot;),</span><br><span class="line">	&quot;password&quot; : &quot;new password&quot;, &quot;username&quot; : &quot;mkyong&quot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>Spring Data创建了额外的<code>_class</code>列。为了删除额外的<code>_class</code>列，重写<code>MappingMongoConverter</code>，传入<code>new DefaultMongoTypeMapper(null)</code>。</p>
-<p>下面介绍了两种删除<code>_class</code>的方法：注解和xml。</p>
-<h2 id="1-注解"><a href="#1-注解" class="headerlink" title="1. 注解"></a>1. 注解</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">@Configuration</span><br><span class="line">public class SpringMongoConfig &#123;</span><br><span class="line"></span><br><span class="line">  @Bean</span><br><span class="line">  public MongoDbFactory mongoDbFactory() throws Exception &#123;</span><br><span class="line">	return new SimpleMongoDbFactory(new Mongo(), &quot;database&quot;);</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  @Bean</span><br><span class="line">  public MongoTemplate mongoTemplate() throws Exception &#123;</span><br><span class="line"></span><br><span class="line">	//remove _class</span><br><span class="line">	MappingMongoConverter converter =</span><br><span class="line">		new MappingMongoConverter(mongoDbFactory(), new MongoMappingContext());</span><br><span class="line">	converter.setTypeMapper(new DefaultMongoTypeMapper(null));</span><br><span class="line"></span><br><span class="line">	MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory(), converter);</span><br><span class="line"></span><br><span class="line">	return mongoTemplate;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find()</span><br><span class="line">{</span><br><span class="line">	"_class" : "com.mkyong.user.User",</span><br><span class="line">	"_id" : ObjectId("5050aef830041f24ff2bd16e"),</span><br><span class="line">	"password" : "new password", "username" : "mkyong"</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>Spring Data 创建了额外的<code>_class</code>列。为了删除额外的<code>_class</code>列，重写<code>MappingMongoConverter</code>，传入<code>new DefaultMongoTypeMapper(null)</code>。</p>
+<p>下面介绍了两种删除<code>_class</code>的方法：注解和 xml。</p>
+<h2 id="1-注解"><a href="#1-注解" class="headerlink" title="1. 注解"></a>1. 注解</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">@Configuration</span><br><span class="line">public class SpringMongoConfig {</span><br><span class="line"></span><br><span class="line">  @Bean</span><br><span class="line">  public MongoDbFactory mongoDbFactory() throws Exception {</span><br><span class="line">	return new SimpleMongoDbFactory(new Mongo(), "database");</span><br><span class="line">  }</span><br><span class="line"></span><br><span class="line">  @Bean</span><br><span class="line">  public MongoTemplate mongoTemplate() throws Exception {</span><br><span class="line"></span><br><span class="line">	//remove _class</span><br><span class="line">	MappingMongoConverter converter =</span><br><span class="line">		new MappingMongoConverter(mongoDbFactory(), new MongoMappingContext());</span><br><span class="line">	converter.setTypeMapper(new DefaultMongoTypeMapper(null));</span><br><span class="line"></span><br><span class="line">	MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory(), converter);</span><br><span class="line"></span><br><span class="line">	return mongoTemplate;</span><br><span class="line">  }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="2-XML"><a href="#2-XML" class="headerlink" title="2. XML"></a>2. XML</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">&lt;mongo:mongo host=&quot;localhost&quot; port=&quot;27017&quot; /&gt;</span><br><span class="line">&lt;mongo:db-factory dbname=&quot;database&quot; /&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id=&quot;mappingContext&quot;</span><br><span class="line">	class=&quot;org.springframework.data.mongodb.core.mapping.MongoMappingContext&quot; /&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id=&quot;defaultMongoTypeMapper&quot;</span><br><span class="line">	class=&quot;org.springframework.data.mongodb.core.convert.DefaultMongoTypeMapper&quot;&gt;</span><br><span class="line">	&lt;constructor-arg name=&quot;typeKey&quot;&gt;&lt;null/&gt;&lt;/constructor-arg&gt;</span><br><span class="line"> &lt;/bean&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id=&quot;mappingMongoConverter&quot;</span><br><span class="line">	class=&quot;org.springframework.data.mongodb.core.convert.MappingMongoConverter&quot;&gt;</span><br><span class="line">	&lt;constructor-arg name=&quot;mongoDbFactory&quot; ref=&quot;mongoDbFactory&quot; /&gt;</span><br><span class="line">	&lt;constructor-arg name=&quot;mappingContext&quot; ref=&quot;mappingContext&quot; /&gt;</span><br><span class="line">	&lt;property name=&quot;typeMapper&quot; ref=&quot;defaultMongoTypeMapper&quot; /&gt;</span><br><span class="line"> &lt;/bean&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id=&quot;mongoTemplate&quot; class=&quot;org.springframework.data.mongodb.core.MongoTemplate&quot;&gt;</span><br><span class="line">	&lt;constructor-arg name=&quot;mongoDbFactory&quot; ref=&quot;mongoDbFactory&quot; /&gt;</span><br><span class="line">	&lt;constructor-arg name=&quot;mongoConverter&quot; ref=&quot;mappingMongoConverter&quot; /&gt;</span><br><span class="line"> &lt;/bean&gt;</span><br></pre></td></tr></table></figure>
+<h2 id="2-XML"><a href="#2-XML" class="headerlink" title="2. XML"></a>2. XML</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">&lt;mongo:mongo host="localhost" port="27017" /&gt;</span><br><span class="line">&lt;mongo:db-factory dbname="database" /&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id="mappingContext"</span><br><span class="line">	class="org.springframework.data.mongodb.core.mapping.MongoMappingContext" /&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id="defaultMongoTypeMapper"</span><br><span class="line">	class="org.springframework.data.mongodb.core.convert.DefaultMongoTypeMapper"&gt;</span><br><span class="line">	&lt;constructor-arg name="typeKey"&gt;&lt;null/&gt;&lt;/constructor-arg&gt;</span><br><span class="line"> &lt;/bean&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id="mappingMongoConverter"</span><br><span class="line">	class="org.springframework.data.mongodb.core.convert.MappingMongoConverter"&gt;</span><br><span class="line">	&lt;constructor-arg name="mongoDbFactory" ref="mongoDbFactory" /&gt;</span><br><span class="line">	&lt;constructor-arg name="mappingContext" ref="mappingContext" /&gt;</span><br><span class="line">	&lt;property name="typeMapper" ref="defaultMongoTypeMapper" /&gt;</span><br><span class="line"> &lt;/bean&gt;</span><br><span class="line"></span><br><span class="line"> &lt;bean id="mongoTemplate" class="org.springframework.data.mongodb.core.MongoTemplate"&gt;</span><br><span class="line">	&lt;constructor-arg name="mongoDbFactory" ref="mongoDbFactory" /&gt;</span><br><span class="line">	&lt;constructor-arg name="mongoConverter" ref="mappingMongoConverter" /&gt;</span><br><span class="line"> &lt;/bean&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="3-Spring-Boot"><a href="#3-Spring-Boot" class="headerlink" title="3. Spring Boot"></a>3. Spring Boot</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">@Bean</span><br><span class="line">public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context) &#123;</span><br><span class="line"></span><br><span class="line">    MappingMongoConverter converter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);</span><br><span class="line">    converter.setTypeMapper(new DefaultMongoTypeMapper(null));</span><br><span class="line"></span><br><span class="line">    MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, converter);</span><br><span class="line"></span><br><span class="line">    return mongoTemplate;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="3-Spring-Boot"><a href="#3-Spring-Boot" class="headerlink" title="3. Spring Boot"></a>3. Spring Boot</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">@Bean</span><br><span class="line">public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context) {</span><br><span class="line"></span><br><span class="line">    MappingMongoConverter converter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);</span><br><span class="line">    converter.setTypeMapper(new DefaultMongoTypeMapper(null));</span><br><span class="line"></span><br><span class="line">    MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, converter);</span><br><span class="line"></span><br><span class="line">    return mongoTemplate;</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <h2 id="4-测试"><a href="#4-测试" class="headerlink" title="4. 测试"></a>4. 测试</h2><p><code>_class</code>已经被删除了。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find()</span><br><span class="line">&#123;</span><br><span class="line">	&quot;_id&quot; : ObjectId(&quot;random code&quot;),</span><br><span class="line">	&quot;password&quot; : &quot;new password&quot;, &quot;username&quot; : &quot;mkyong&quot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&gt; db.users.find()</span><br><span class="line">{</span><br><span class="line">	"_id" : ObjectId("random code"),</span><br><span class="line">	"password" : "new password", "username" : "mkyong"</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -297,13 +365,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="prev" title="Spring Data MongoDB基本操作">
-                  <i class="fa fa-angle-left"></i> Spring Data MongoDB基本操作
+                <a href="/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="prev" title="在 Ubuntu 上安装 MongoDB">
+                  <i class="fa fa-angle-left"></i> 在 Ubuntu 上安装 MongoDB
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%9F%A5%E8%AF%A2/" rel="next" title="Spring Data MongoDB查询">
-                  Spring Data MongoDB查询 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="next" title="在 Windows 上安装 MongoDB">
+                  在 Windows 上安装 MongoDB <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -331,6 +399,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -365,6 +447,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

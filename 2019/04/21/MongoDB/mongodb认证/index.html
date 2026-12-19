@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="简介对MongoDB进行访问控制就是在访问之前先对用户校验，只有当用户有相关权限是才能根据角色执行相关操作。 MongoDB支持各种认证机制，具体请查看Authentication Mechanisms。 下面使用单独的mongod实例和默认的认证机制说明访问控制。 复制集和集群当访问控制可用时，…">
+    <meta name="description" content="简介对 MongoDB 进行访问控制就是在访问之前先对用户校验，只有当用户有相关权限是才能根据角色执行相关操作。 MongoDB 支持各种认证机制，具体请查看 Authentication Mechanisms。 下面使用单独的 mongod 实例和默认的认证机制说明访问控制。 复制集和集群当访问…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="MongoDB认证">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/index.html">
+<meta property="og:title" content="MongoDB 认证">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="简介对MongoDB进行访问控制就是在访问之前先对用户校验，只有当用户有相关权限是才能根据角色执行相关操作。 MongoDB支持各种认证机制，具体请查看Authentication Mechanisms。 下面使用单独的mongod实例和默认的认证机制说明访问控制。 复制集和集群当访问控制可用时，…">
+<meta property="og:description" content="简介对 MongoDB 进行访问控制就是在访问之前先对用户校验，只有当用户有相关权限是才能根据角色执行相关操作。 MongoDB 支持各种认证机制，具体请查看 Authentication Mechanisms。 下面使用单独的 mongod 实例和默认的认证机制说明访问控制。 复制集和集群当访问…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.827Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/","path":"2019/04/21/MongoDB/mongodb认证/","title":"MongoDB认证"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/","path":"2019/04/21/MongoDB/mongodb认证/","title":"MongoDB 认证"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>MongoDB认证 | Zong's Blog</title>
+<title>MongoDB 认证 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%8D%E5%88%B6%E9%9B%86%E5%92%8C%E9%9B%86%E7%BE%A4"><span class="nav-number">2.</span> <span class="nav-text">复制集和集群</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%A1%E7%90%86%E5%91%98"><span class="nav-number">3.</span> <span class="nav-text">管理员</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4"><span class="nav-number">4.</span> <span class="nav-text">步骤</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BB%A5%E6%B2%A1%E6%9C%89%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E7%9A%84%E6%96%B9%E5%BC%8F%E5%90%AF%E5%8A%A8MongoDB"><span class="nav-number">4.1.</span> <span class="nav-text">1. 以没有访问控制的方式启动MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%BF%9E%E6%8E%A5%E5%88%B0%E5%AE%9E%E4%BE%8B"><span class="nav-number">4.2.</span> <span class="nav-text">2. 连接到实例</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E7%94%A8%E6%88%B7"><span class="nav-number">4.3.</span> <span class="nav-text">3. 创建管理员用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%BD%BF%E7%94%A8%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E9%87%8D%E5%90%AFMongoDB"><span class="nav-number">4.4.</span> <span class="nav-text">4. 使用访问控制重启MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BD%BF%E7%94%A8%E7%AE%A1%E7%90%86%E5%91%98%E8%B4%A6%E5%8F%B7%E8%BF%9E%E6%8E%A5%E5%B9%B6%E8%AE%A4%E8%AF%81"><span class="nav-number">4.5.</span> <span class="nav-text">5. 使用管理员账号连接并认证</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E6%97%B6%E8%AE%A4%E8%AF%81"><span class="nav-number">4.5.1.</span> <span class="nav-text">连接时认证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E5%90%8E%E8%AE%A4%E8%AF%81"><span class="nav-number">4.5.2.</span> <span class="nav-text">连接后认证</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%88%9B%E5%BB%BA%E5%85%B6%E4%BB%96%E7%94%A8%E6%88%B7"><span class="nav-number">4.6.</span> <span class="nav-text">6. 创建其他用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E4%BD%BF%E7%94%A8myTester%E8%BF%9E%E6%8E%A5%E5%B9%B6%E8%AE%A4%E8%AF%81"><span class="nav-number">4.7.</span> <span class="nav-text">7. 使用myTester连接并认证</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E6%97%B6%E8%AE%A4%E8%AF%81-1"><span class="nav-number">4.7.1.</span> <span class="nav-text">连接时认证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E5%90%8E%E8%AE%A4%E8%AF%81-1"><span class="nav-number">4.7.2.</span> <span class="nav-text">连接后认证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8F%92%E5%85%A5%E6%95%B0%E6%8D%AE"><span class="nav-number">4.7.3.</span> <span class="nav-text">插入数据</span></a></li></ol></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%8D%E5%88%B6%E9%9B%86%E5%92%8C%E9%9B%86%E7%BE%A4"><span class="nav-number">2.</span> <span class="nav-text">复制集和集群</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%A1%E7%90%86%E5%91%98"><span class="nav-number">3.</span> <span class="nav-text">管理员</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4"><span class="nav-number">4.</span> <span class="nav-text">步骤</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%BB%A5%E6%B2%A1%E6%9C%89%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E7%9A%84%E6%96%B9%E5%BC%8F%E5%90%AF%E5%8A%A8MongoDB"><span class="nav-number">4.1.</span> <span class="nav-text">1. 以没有访问控制的方式启动 MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%BF%9E%E6%8E%A5%E5%88%B0%E5%AE%9E%E4%BE%8B"><span class="nav-number">4.2.</span> <span class="nav-text">2. 连接到实例</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E7%94%A8%E6%88%B7"><span class="nav-number">4.3.</span> <span class="nav-text">3. 创建管理员用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%BD%BF%E7%94%A8%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6%E9%87%8D%E5%90%AFMongoDB"><span class="nav-number">4.4.</span> <span class="nav-text">4. 使用访问控制重启 MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BD%BF%E7%94%A8%E7%AE%A1%E7%90%86%E5%91%98%E8%B4%A6%E5%8F%B7%E8%BF%9E%E6%8E%A5%E5%B9%B6%E8%AE%A4%E8%AF%81"><span class="nav-number">4.5.</span> <span class="nav-text">5. 使用管理员账号连接并认证</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E6%97%B6%E8%AE%A4%E8%AF%81"><span class="nav-number">4.5.1.</span> <span class="nav-text">连接时认证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E5%90%8E%E8%AE%A4%E8%AF%81"><span class="nav-number">4.5.2.</span> <span class="nav-text">连接后认证</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%88%9B%E5%BB%BA%E5%85%B6%E4%BB%96%E7%94%A8%E6%88%B7"><span class="nav-number">4.6.</span> <span class="nav-text">6. 创建其他用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E4%BD%BF%E7%94%A8myTester%E8%BF%9E%E6%8E%A5%E5%B9%B6%E8%AE%A4%E8%AF%81"><span class="nav-number">4.7.</span> <span class="nav-text">7. 使用 myTester 连接并认证</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E6%97%B6%E8%AE%A4%E8%AF%81-1"><span class="nav-number">4.7.1.</span> <span class="nav-text">连接时认证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%9E%E6%8E%A5%E5%90%8E%E8%AE%A4%E8%AF%81-1"><span class="nav-number">4.7.2.</span> <span class="nav-text">连接后认证</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8F%92%E5%85%A5%E6%95%B0%E6%8D%AE"><span class="nav-number">4.7.3.</span> <span class="nav-text">插入数据</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      在 Windows 上安装 MongoDB
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/MongoDB%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 权威指南
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/MongoDB%E5%89%AF%E6%9C%AC%E9%9B%86%E6%90%AD%E5%BB%BA/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 副本集搭建
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      在 Ubuntu 上安装 MongoDB
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%8F%92%E5%85%A5/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB 插入
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="MongoDB认证 | Zong's Blog">
+      <meta itemprop="name" content="MongoDB 认证 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          MongoDB认证
+          MongoDB 认证
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>658</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,40 +336,40 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h2><p>对MongoDB进行访问控制就是在访问之前先对用户校验，只有当用户有相关权限是才能根据角色执行相关操作。</p>
-<p>MongoDB支持各种认证机制，具体请查看<a target="_blank" rel="noopener" href="https://docs.mongodb.com/manual/core/authentication-mechanisms/">Authentication Mechanisms</a>。</p>
-<p>下面使用单独的mongod实例和默认的认证机制说明访问控制。</p>
-<h2 id="复制集和集群"><a href="#复制集和集群" class="headerlink" title="复制集和集群"></a>复制集和集群</h2><p>当访问控制可用时，复制集和集群需要内部认证。详细介绍请查看<a target="_blank" rel="noopener" href="https://docs.mongodb.com/manual/core/security-internal-authentication/">Internal Authentication</a>。</p>
-<h2 id="管理员"><a href="#管理员" class="headerlink" title="管理员"></a>管理员</h2><p>当访问控制可用时，需要保证在admin数据库中有一个用户有<code>userAdmin</code>或<code>userAdminAnyDatabase</code>角色。这个用户可以管理用户和角色，如创建用户，授权或撤销角色，创建或修改自定义角色。</p>
-<h2 id="步骤"><a href="#步骤" class="headerlink" title="步骤"></a>步骤</h2><h3 id="1-以没有访问控制的方式启动MongoDB"><a href="#1-以没有访问控制的方式启动MongoDB" class="headerlink" title="1. 以没有访问控制的方式启动MongoDB"></a>1. 以没有访问控制的方式启动MongoDB</h3><p>如，下面命令以没有访问控制的方式启动一个单独的mongod实例：</p>
+    <div class="post-body" itemprop="articleBody"><h2 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h2><p>对 MongoDB 进行访问控制就是在访问之前先对用户校验，只有当用户有相关权限是才能根据角色执行相关操作。</p>
+<p>MongoDB 支持各种认证机制，具体请查看 <a target="_blank" rel="noopener" href="https://docs.mongodb.com/manual/core/authentication-mechanisms/">Authentication Mechanisms</a>。</p>
+<p>下面使用单独的 mongod 实例和默认的认证机制说明访问控制。</p>
+<h2 id="复制集和集群"><a href="#复制集和集群" class="headerlink" title="复制集和集群"></a>复制集和集群</h2><p>当访问控制可用时，复制集和集群需要内部认证。详细介绍请查看 <a target="_blank" rel="noopener" href="https://docs.mongodb.com/manual/core/security-internal-authentication/">Internal Authentication</a>。</p>
+<h2 id="管理员"><a href="#管理员" class="headerlink" title="管理员"></a>管理员</h2><p>当访问控制可用时，需要保证在 admin 数据库中有一个用户有<code>userAdmin</code>或<code>userAdminAnyDatabase</code>角色。这个用户可以管理用户和角色，如创建用户，授权或撤销角色，创建或修改自定义角色。</p>
+<h2 id="步骤"><a href="#步骤" class="headerlink" title="步骤"></a>步骤</h2><h3 id="1-以没有访问控制的方式启动MongoDB"><a href="#1-以没有访问控制的方式启动MongoDB" class="headerlink" title="1. 以没有访问控制的方式启动MongoDB"></a>1. 以没有访问控制的方式启动 MongoDB</h3><p>如，下面命令以没有访问控制的方式启动一个单独的 mongod 实例：</p>
 <p><code>mongod --port 27017 --dbpath /data/db1</code></p>
 <h3 id="2-连接到实例"><a href="#2-连接到实例" class="headerlink" title="2. 连接到实例"></a>2. 连接到实例</h3><p><code>mongo --port 27017</code></p>
-<p>可以指定相应的参数连接到mongo，如–host。</p>
-<h3 id="3-创建管理员用户"><a href="#3-创建管理员用户" class="headerlink" title="3. 创建管理员用户"></a>3. 创建管理员用户</h3><p>在admin数据库中添加一个<code>userAdminAnyDatabase</code>角色的用户。例如，下面命令在admin数据库中创建了myUserAdmin用户。</p>
-<p><strong>注意：你创建用户的数据库（如admin）是用户认证数据库。虽然用户认证了该数据库，但还可以拥有其他数据库的角色。</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">use admin</span><br><span class="line">db.createUser(</span><br><span class="line">  &#123;</span><br><span class="line">    user: &quot;myUserAdmin&quot;,</span><br><span class="line">    pwd: &quot;abc123&quot;,</span><br><span class="line">    roles: [ &#123; role: &quot;userAdminAnyDatabase&quot;, db: &quot;admin&quot; &#125; ]</span><br><span class="line">  &#125;</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+<p>可以指定相应的参数连接到 mongo，如–host。</p>
+<h3 id="3-创建管理员用户"><a href="#3-创建管理员用户" class="headerlink" title="3. 创建管理员用户"></a>3. 创建管理员用户</h3><p>在 admin 数据库中添加一个<code>userAdminAnyDatabase</code>角色的用户。例如，下面命令在 admin 数据库中创建了 myUserAdmin 用户。</p>
+<p><strong>注意：你创建用户的数据库（如 admin）是用户认证数据库。虽然用户认证了该数据库，但还可以拥有其他数据库的角色。</strong></p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">use admin</span><br><span class="line">db.createUser(</span><br><span class="line">  {</span><br><span class="line">    user: "myUserAdmin",</span><br><span class="line">    pwd: "abc123",</span><br><span class="line">    roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]</span><br><span class="line">  }</span><br><span class="line">)</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="4-使用访问控制重启MongoDB"><a href="#4-使用访问控制重启MongoDB" class="headerlink" title="4. 使用访问控制重启MongoDB"></a>4. 使用访问控制重启MongoDB</h3><p>使用参数<code>--auth</code>重启mongod。如果使用了配置文件，那就是<code>security.authorization</code>。</p>
+<h3 id="4-使用访问控制重启MongoDB"><a href="#4-使用访问控制重启MongoDB" class="headerlink" title="4. 使用访问控制重启MongoDB"></a>4. 使用访问控制重启 MongoDB</h3><p>使用参数<code>--auth</code>重启 mongod。如果使用了配置文件，那就是<code>security.authorization</code>。</p>
 <p><code>mongod --auth --port 27017 --dbpath /data/db1</code></p>
-<h3 id="5-使用管理员账号连接并认证"><a href="#5-使用管理员账号连接并认证" class="headerlink" title="5. 使用管理员账号连接并认证"></a>5. 使用管理员账号连接并认证</h3><p>通过mongo shell，有两种连接方式：</p>
+<h3 id="5-使用管理员账号连接并认证"><a href="#5-使用管理员账号连接并认证" class="headerlink" title="5. 使用管理员账号连接并认证"></a>5. 使用管理员账号连接并认证</h3><p>通过 mongo shell，有两种连接方式：</p>
 <ul>
 <li>1、 通过用户信息认证连接</li>
 <li>2、 不认证连接，然后使用<code>db.auth()</code>方法认证</li>
 </ul>
-<h4 id="连接时认证"><a href="#连接时认证" class="headerlink" title="连接时认证"></a>连接时认证</h4><p>开启mongo shell，使用<code>-u &lt;username&gt;</code>，<code>-p &lt;password&gt;</code>和<code>--authenticationDatabase &lt;database&gt;</code>参数</p>
-<p><code>mongo --port 27017 -u &quot;myUserAdmin&quot; -p &quot;abc123&quot; --authenticationDatabase &quot;admin&quot;</code></p>
+<h4 id="连接时认证"><a href="#连接时认证" class="headerlink" title="连接时认证"></a>连接时认证</h4><p>开启 mongo shell，使用<code>-u &lt;username&gt;</code>，<code>-p &lt;password&gt;</code>和<code>--authenticationDatabase &lt;database&gt;</code>参数</p>
+<p><code>mongo --port 27017 -u "myUserAdmin" -p "abc123" --authenticationDatabase "admin"</code></p>
 <h4 id="连接后认证"><a href="#连接后认证" class="headerlink" title="连接后认证"></a>连接后认证</h4><p><code>mongo --port 27017</code></p>
-<p>切换到认证数据库（如admin），然后使用<code>db.auth(&lt;username&gt;, &lt;pwd&gt;)</code>方法认证：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">use admin</span><br><span class="line">db.auth(&quot;myUserAdmin&quot;, &quot;abc123&quot; )</span><br></pre></td></tr></table></figure>
+<p>切换到认证数据库（如 admin），然后使用<code>db.auth(&lt;username&gt;, &lt;pwd&gt;)</code>方法认证：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">use admin</span><br><span class="line">db.auth("myUserAdmin", "abc123" )</span><br></pre></td></tr></tbody></table></figure>
 
 <h3 id="6-创建其他用户"><a href="#6-创建其他用户" class="headerlink" title="6. 创建其他用户"></a>6. 创建其他用户</h3><p>一旦被认证为管理员，就可以使用<code>db.createUser()</code>创建其他用户，可以分配内置角色或自定义角色给用户。</p>
-<p>用户<code>myUserAdmin</code>只有管理用户和角色的权限。当用户<code>myUserAdmin</code>试图执行其他操作，如从test数据库的foo集合中读取数据，MongoDB就会报错。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">use test</span><br><span class="line">db.createUser(</span><br><span class="line">  &#123;</span><br><span class="line">    user: &quot;myTester&quot;,</span><br><span class="line">    pwd: &quot;xyz123&quot;,</span><br><span class="line">    roles: [ &#123; role: &quot;readWrite&quot;, db: &quot;test&quot; &#125;,</span><br><span class="line">             &#123; role: &quot;read&quot;, db: &quot;reporting&quot; &#125; ]</span><br><span class="line">  &#125;</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+<p>用户<code>myUserAdmin</code>只有管理用户和角色的权限。当用户<code>myUserAdmin</code>试图执行其他操作，如从 test 数据库的 foo 集合中读取数据，MongoDB 就会报错。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">use test</span><br><span class="line">db.createUser(</span><br><span class="line">  {</span><br><span class="line">    user: "myTester",</span><br><span class="line">    pwd: "xyz123",</span><br><span class="line">    roles: [ { role: "readWrite", db: "test" },</span><br><span class="line">             { role: "read", db: "reporting" } ]</span><br><span class="line">  }</span><br><span class="line">)</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="7-使用myTester连接并认证"><a href="#7-使用myTester连接并认证" class="headerlink" title="7. 使用myTester连接并认证"></a>7. 使用myTester连接并认证</h3><h4 id="连接时认证-1"><a href="#连接时认证-1" class="headerlink" title="连接时认证"></a>连接时认证</h4><p><code>mongo --port 27017 -u &quot;myTester&quot; -p &quot;xyz123&quot; --authenticationDatabase &quot;test&quot;</code></p>
-<h4 id="连接后认证-1"><a href="#连接后认证-1" class="headerlink" title="连接后认证"></a>连接后认证</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mongo --port 27017</span><br><span class="line">use test</span><br><span class="line">db.auth(&quot;myTester&quot;, &quot;xyz123&quot; )</span><br></pre></td></tr></table></figure>
+<h3 id="7-使用myTester连接并认证"><a href="#7-使用myTester连接并认证" class="headerlink" title="7. 使用myTester连接并认证"></a>7. 使用 myTester 连接并认证</h3><h4 id="连接时认证-1"><a href="#连接时认证-1" class="headerlink" title="连接时认证"></a>连接时认证</h4><p><code>mongo --port 27017 -u "myTester" -p "xyz123" --authenticationDatabase "test"</code></p>
+<h4 id="连接后认证-1"><a href="#连接后认证-1" class="headerlink" title="连接后认证"></a>连接后认证</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mongo --port 27017</span><br><span class="line">use test</span><br><span class="line">db.auth("myTester", "xyz123" )</span><br></pre></td></tr></tbody></table></figure>
 
-<h4 id="插入数据"><a href="#插入数据" class="headerlink" title="插入数据"></a>插入数据</h4><p>用户myTester对test数据库有读写权限，对reporting数据库有读权限。如，可以对test数据库执行插入操作：</p>
+<h4 id="插入数据"><a href="#插入数据" class="headerlink" title="插入数据"></a>插入数据</h4><p>用户 myTester 对 test 数据库有读写权限，对 reporting 数据库有读权限。如，可以对 test 数据库执行插入操作：</p>
 <p><code>db.foo.insert( { x: 1, y: 1 } )</code></p>
 
     </div>
@@ -316,13 +384,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/mongodb%E5%AF%BC%E5%85%A5%E5%AF%BC%E5%87%BA/" rel="prev" title="MongoDB导入导出">
-                  <i class="fa fa-angle-left"></i> MongoDB导入导出
+                <a href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="prev" title="在 Windows 上安装 MongoDB">
+                  <i class="fa fa-angle-left"></i> 在 Windows 上安装 MongoDB
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%9B%B4%E6%96%B0/" rel="next" title="Spring Data MongoDB更新">
-                  Spring Data MongoDB更新 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%9B%B4%E6%96%B0/" rel="next" title="Spring Data MongoDB 更新">
+                  Spring Data MongoDB 更新 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -350,6 +418,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -384,6 +466,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

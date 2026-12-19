@@ -17,15 +17,16 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL性能问题、服务器CPU&#x2F;磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对SQL进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间件…">
+    <meta name="description" content="在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL 性能问题、服务器 CPU &#x2F; 磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对 SQL 进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="实践Druid作为Spring Boot工程的数据源添加SQL监控">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/index.html">
+<meta property="og:title" content="实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL性能问题、服务器CPU&#x2F;磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对SQL进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间件…">
+<meta property="og:description" content="在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL 性能问题、服务器 CPU &#x2F; 磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对 SQL 进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间…">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-bfe36b4744fcaf70.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-979b6eb079648f43.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
@@ -33,17 +34,18 @@
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.834Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://upload-images.jianshu.io/upload_images/292448-bfe36b4744fcaf70.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/","path":"2019/04/18/Spring Boot/实践Druid作为Spring Boot工程的数据源添加SQL监控/","title":"实践Druid作为Spring Boot工程的数据源添加SQL监控"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/","path":"2019/04/18/Spring Boot/实践Druid作为Spring Boot工程的数据源添加SQL监控/","title":"实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>实践Druid作为Spring Boot工程的数据源添加SQL监控 | Zong's Blog</title>
+<title>实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控 | Zong's Blog</title>
   
 
 
@@ -54,6 +56,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -62,6 +65,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -75,6 +79,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -157,14 +162,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Druid%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%B1%A0%E4%BB%8B%E7%BB%8D"><span class="nav-number">1.</span> <span class="nav-text">1. Druid数据库连接池介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%B8%8E%E5%85%B6%E4%BB%96%E5%87%A0%E7%A7%8D%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%B1%A0%E8%BF%9B%E8%A1%8C%E5%AF%B9%E6%AF%94"><span class="nav-number">2.</span> <span class="nav-text">2. 与其他几种数据库连接池进行对比</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%8A%A8%E6%89%8B%E5%9C%A8Spring-Boot%E5%B7%A5%E7%A8%8B%E4%B8%AD%E6%B7%BB%E5%8A%A0Druid%E5%AE%9E%E8%B7%B5"><span class="nav-number">3.</span> <span class="nav-text">3. 动手在Spring-Boot工程中添加Druid实践</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E7%A7%8D%E6%96%B9%E5%BC%8F-Confing%E6%B3%A8%E8%A7%A3%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%9A"><span class="nav-number">3.1.</span> <span class="nav-text">第一种方式@Confing注解的配置类：</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E7%A7%8D%E6%96%B9%E5%BC%8F%E5%9F%BA%E4%BA%8E%E6%B3%A8%E8%A7%A3%E7%9A%84%E9%85%8D%E7%BD%AE%EF%BC%9A"><span class="nav-number">3.2.</span> <span class="nav-text">第二种方式基于注解的配置：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%80%BB%E7%BB%93"><span class="nav-number">4.</span> <span class="nav-text">4. 总结</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Druid%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%B1%A0%E4%BB%8B%E7%BB%8D"><span class="nav-number">1.</span> <span class="nav-text">1. Druid 数据库连接池介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%B8%8E%E5%85%B6%E4%BB%96%E5%87%A0%E7%A7%8D%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%B1%A0%E8%BF%9B%E8%A1%8C%E5%AF%B9%E6%AF%94"><span class="nav-number">2.</span> <span class="nav-text">2. 与其他几种数据库连接池进行对比</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%8A%A8%E6%89%8B%E5%9C%A8Spring-Boot%E5%B7%A5%E7%A8%8B%E4%B8%AD%E6%B7%BB%E5%8A%A0Druid%E5%AE%9E%E8%B7%B5"><span class="nav-number">3.</span> <span class="nav-text">3. 动手在 Spring-Boot 工程中添加 Druid 实践</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E7%A7%8D%E6%96%B9%E5%BC%8F-Confing%E6%B3%A8%E8%A7%A3%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%9A"><span class="nav-number">3.1.</span> <span class="nav-text">第一种方式 @Confing 注解的配置类：</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E7%A7%8D%E6%96%B9%E5%BC%8F%E5%9F%BA%E4%BA%8E%E6%B3%A8%E8%A7%A3%E7%9A%84%E9%85%8D%E7%BD%AE%EF%BC%9A"><span class="nav-number">3.2.</span> <span class="nav-text">第二种方式基于注解的配置：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%80%BB%E7%BB%93"><span class="nav-number">4.</span> <span class="nav-text">4. 总结</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -184,6 +189,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -208,7 +216,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -217,16 +225,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="实践Druid作为Spring Boot工程的数据源添加SQL监控 | Zong's Blog">
+      <meta itemprop="name" content="实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          实践Druid作为Spring Boot工程的数据源添加SQL监控
+          实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控
         </h1>
 
         <div class="post-meta-container">
@@ -264,6 +272,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.6k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -272,9 +295,9 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL性能问题、服务器CPU&#x2F;磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对SQL进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间件或者业务研发团队自己根据业务特征定制化开发一套SQL的监控系统，可能既费时费力，又不一定能够达到预定的结果。本文将介绍业界较为流行的Druid数据源连接池插件，并跟其他几款热门的数据源连接池进行对比分析，最后给出在Spring Boot工程中集成该数据源连接池的实践方法。</p>
-<h2 id="1-Druid数据库连接池介绍"><a href="#1-Druid数据库连接池介绍" class="headerlink" title="1. Druid数据库连接池介绍"></a>1. Druid数据库连接池介绍</h2><p>Druid数据源连接池来源于阿里巴巴，是淘宝和支付宝专用数据库连接池。事实上，它不仅仅是一个数据库连接池，还包含一个ProxyDriver、一系列内置的JDBC组件库、一个 SQL Parser。支持所有JDBC兼容的数据库，包括Oracle、MySql、Derby、Postgresql、SQL Server、H2等等。Druid针对Oracle和MySql做了特别优化，比如Oracle的PSCache内存占用优化，MySql的ping检测优化。Druid提供了诸如MySql、Oracle、Postgresql、SQL-92等SQL语句的完美支持，是一个手写的高性能SQL Parser，支持Visitor模式，使得分析SQL的抽象语法树很方便。它执行简单SQL语句耗时在10微秒以内，对于复杂的SQL语句耗时也在30微秒左右。另外，通过Druid提供的SQL Parser可以在JDBC层面上拦截SQL并进行相应处理，比如说分库分表、SQL安全审计等。Druid也能防御SQL注入攻击，WallFilter就是通过Druid的SQL Parser分析语义实现的。</p>
-<h2 id="2-与其他几种数据库连接池进行对比"><a href="#2-与其他几种数据库连接池进行对比" class="headerlink" title="2. 与其他几种数据库连接池进行对比"></a>2. 与其他几种数据库连接池进行对比</h2><p>通过下面的表格先来看下Druid与当前比较流行的其他几款数据源连接池的对比：</p>
+    <div class="post-body" itemprop="articleBody"><p>在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL 性能问题、服务器 CPU / 磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对 SQL 进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间件或者业务研发团队自己根据业务特征定制化开发一套 SQL 的监控系统，可能既费时费力，又不一定能够达到预定的结果。本文将介绍业界较为流行的 Druid 数据源连接池插件，并跟其他几款热门的数据源连接池进行对比分析，最后给出在 Spring Boot 工程中集成该数据源连接池的实践方法。</p>
+<h2 id="1-Druid数据库连接池介绍"><a href="#1-Druid数据库连接池介绍" class="headerlink" title="1. Druid数据库连接池介绍"></a>1. Druid 数据库连接池介绍</h2><p>Druid 数据源连接池来源于阿里巴巴，是淘宝和支付宝专用数据库连接池。事实上，它不仅仅是一个数据库连接池，还包含一个 ProxyDriver、一系列内置的 JDBC 组件库、一个 SQL Parser。支持所有 JDBC 兼容的数据库，包括 Oracle、MySql、Derby、Postgresql、SQL Server、H2 等等。Druid 针对 Oracle 和 MySql 做了特别优化，比如 Oracle 的 PSCache 内存占用优化，MySql 的 ping 检测优化。Druid 提供了诸如 MySql、Oracle、Postgresql、SQL-92 等 SQL 语句的完美支持，是一个手写的高性能 SQL Parser，支持 Visitor 模式，使得分析 SQL 的抽象语法树很方便。它执行简单 SQL 语句耗时在 10 微秒以内，对于复杂的 SQL 语句耗时也在 30 微秒左右。另外，通过 Druid 提供的 SQL Parser 可以在 JDBC 层面上拦截 SQL 并进行相应处理，比如说分库分表、SQL 安全审计等。Druid 也能防御 SQL 注入攻击，WallFilter 就是通过 Druid 的 SQL Parser 分析语义实现的。</p>
+<h2 id="2-与其他几种数据库连接池进行对比"><a href="#2-与其他几种数据库连接池进行对比" class="headerlink" title="2. 与其他几种数据库连接池进行对比"></a>2. 与其他几种数据库连接池进行对比</h2><p>通过下面的表格先来看下 Druid 与当前比较流行的其他几款数据源连接池的对比：</p>
 <table>
 <thead>
 <tr>
@@ -287,7 +310,7 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="center">支持PSCache</td>
+<td align="center">支持 PSCache</td>
 <td align="center">是</td>
 <td align="center">是</td>
 <td align="center">是</td>
@@ -297,7 +320,7 @@
 <tr>
 <td align="center">监控</td>
 <td align="center">jmx</td>
-<td align="center">jmx&#x2F;log&#x2F;http</td>
+<td align="center">jmx/log/http</td>
 <td align="center">jmx,log</td>
 <td align="center">jmx</td>
 <td align="center">jmx</td>
@@ -311,7 +334,7 @@
 <td align="center">弱</td>
 </tr>
 <tr>
-<td align="center">sql拦截及解析</td>
+<td align="center">sql 拦截及解析</td>
 <td align="center">无</td>
 <td align="center">支持</td>
 <td align="center">无</td>
@@ -328,11 +351,11 @@
 </tr>
 <tr>
 <td align="center">特点</td>
-<td align="center">依赖common-pool</td>
+<td align="center">依赖 common-pool</td>
 <td align="center">阿里开源，功能全面</td>
 <td align="center">代码逻辑复杂，且不易维护</td>
 <td align="center"></td>
-<td align="center">功能简单，起源于boneCP</td>
+<td align="center">功能简单，起源于 boneCP</td>
 </tr>
 <tr>
 <td align="center">连接池管理</td>
@@ -343,7 +366,7 @@
 <td align="center">threadlocal+CopyOnWriteArrayList</td>
 </tr>
 <tr>
-<td align="center">从上面对比的表格中，可以看到druid功能最为全面，具备sql拦截等功能，其中统计数据较为全面，具有良好的扩展性。虽然在性能方面比HikariCP略差，但是综合其他方面来考虑在做技术选型的时候，可以选择Druid作为数据源连接池组件来用。</td>
+<td align="center">从上面对比的表格中，可以看到 druid 功能最为全面，具备 sql 拦截等功能，其中统计数据较为全面，具有良好的扩展性。虽然在性能方面比 HikariCP 略差，但是综合其他方面来考虑在做技术选型的时候，可以选择 Druid 作为数据源连接池组件来用。</td>
 <td align="center"></td>
 <td align="center"></td>
 <td align="center"></td>
@@ -351,26 +374,26 @@
 <td align="center"></td>
 </tr>
 </tbody></table>
-<h2 id="3-动手在Spring-Boot工程中添加Druid实践"><a href="#3-动手在Spring-Boot工程中添加Druid实践" class="headerlink" title="3. 动手在Spring-Boot工程中添加Druid实践"></a>3. 动手在Spring-Boot工程中添加Druid实践</h2><p>本文前面两节都是主要讲了理论，相对比较枯燥。下面这一节将从实践的角度，来一步一步向大家展示如何在Spring Boot工程中添加Druid连接池进行业务级的SQL监控。</p>
+<h2 id="3-动手在Spring-Boot工程中添加Druid实践"><a href="#3-动手在Spring-Boot工程中添加Druid实践" class="headerlink" title="3. 动手在Spring-Boot工程中添加Druid实践"></a>3. 动手在 Spring-Boot 工程中添加 Druid 实践</h2><p>本文前面两节都是主要讲了理论，相对比较枯燥。下面这一节将从实践的角度，来一步一步向大家展示如何在 Spring Boot 工程中添加 Druid 连接池进行业务级的 SQL 监控。</p>
 <p><strong>版本环境</strong><br>Spring Boot 1.4.1.RELEASE、Druid 1.0.12、JDK 1.8</p>
-<p><strong>在工程中添加Druid的pom依赖</strong><br>因为阿里开源了Druid的数据源连接池源码，我们可以通过maven仓库可以获得jar包依赖。访问<code>http://mvnrepository.com/artifact/com.alibaba/druid</code>选择自己项目需要的版本（在本次集成中选择的是1.0.12），点击进入后复制maven内容到pom.xml内即可，如下所示：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;com.alibaba&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;druid&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.0.12&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
-<p>在自己工程中添加完以上Druid数据源连接池的依赖后，记得在Intellij中点击下”Enable Auto import”选项即可自动下载maven依赖的jar到本地.m2目录并构建到项目中。添加Druid至Spring Boot工程中就这么Easy，这么快捷。</p>
-<p><strong>在Spring Boot工程中添加Druid配置</strong><br>在上面我们已经将Druid添加至项目中，接下来需要修改Spring Boot的application.yml配置文件，来添加Druid数据源连接池的支持，如下所示：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">server.port=8888</span><br><span class="line"># 数据库访问配置</span><br><span class="line">spring.datasource.type=com.alibaba.druid.pool.DruidDataSource</span><br><span class="line">spring.datasource.driver-class-name=com.mysql.jdbc.Driver</span><br><span class="line">spring.datasource.url=jdbc:mysql://localhost:3306/test?useUnicode=true&amp;characterEncoding=gbk&amp;zeroDateTimeBehavior=convertToNull&amp;useSSL=false</span><br><span class="line">spring.datasource.username=root</span><br><span class="line">spring.datasource.password=root</span><br><span class="line"># 下面为连接池的补充设置，应用到上面所有数据源中</span><br><span class="line">spring.datasource.initialSize=5</span><br><span class="line">spring.datasource.minIdle=5</span><br><span class="line">spring.datasource.maxActive=20</span><br><span class="line"># 配置获取连接等待超时的时间</span><br><span class="line">spring.datasource.maxWait=60000</span><br><span class="line"># 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒</span><br><span class="line">spring.datasource.timeBetweenEvictionRunsMillis=60000</span><br><span class="line"># 配置一个连接在池中最小生存的时间，单位是毫秒</span><br><span class="line">spring.datasource.minEvictableIdleTimeMillis=300000</span><br><span class="line">spring.datasource.validationQuery=SELECT 1 FROM DUAL</span><br><span class="line">spring.datasource.testWhileIdle=true</span><br><span class="line">spring.datasource.testOnBorrow=false</span><br><span class="line">spring.datasource.testOnReturn=false</span><br><span class="line"># 配置监控统计拦截的filters，去掉后监控界面sql无法统计，&#x27;wall&#x27;用于防火墙</span><br><span class="line">spring.datasource.filters=stat,wall,log4j</span><br><span class="line">spring.datasource.logSlowSql=true</span><br></pre></td></tr></table></figure>
-<p>需要说明的是，上面配置中的<code>filters：stat</code>表示已经可以使用监控过滤器，这时结合定义一个过滤器，我们就可以用其来监控SQL的执行情况。</p>
-<p><strong>开启Druid的SQL监控功能</strong><br>在工程中开启监控功能后，可以在工程应用运行过程中，通过Druid数据源连接池自带SQL监控提供的多维度数据，分析出业务SQL执行的情况，从而可以调整和优化代码以及SQL，方便业务开发同事调优数据库的访问性能。</p>
-<p>要达到开启SQL监控的效果，还需在Spring Boot工程中还实现Druid数据源连接池的Serlvet以及Filter，其Bean的初始化代码如下（下面给出两种配置方式）：</p>
-<h3 id="第一种方式-Confing注解的配置类："><a href="#第一种方式-Confing注解的配置类：" class="headerlink" title="第一种方式@Confing注解的配置类："></a>第一种方式@Confing注解的配置类：</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * druid 配置.</span><br><span class="line"> * &lt;p&gt;</span><br><span class="line"> * 这样的方式不需要添加注解：@ServletComponentScan</span><br><span class="line"> *</span><br><span class="line"> * @author Administrator</span><br><span class="line"> */</span><br><span class="line">@Configuration</span><br><span class="line">public class DruidConfiguration &#123;</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * 注册一个StatViewServlet</span><br><span class="line">     *</span><br><span class="line">     * @return</span><br><span class="line">     */</span><br><span class="line">    @Bean</span><br><span class="line">    public ServletRegistrationBean DruidStatViewServle2() &#123;</span><br><span class="line">        //org.springframework.boot.context.embedded.ServletRegistrationBean提供类的进行注册.</span><br><span class="line">        ServletRegistrationBean servletRegistrationBean = new ServletRegistrationBean(new StatViewServlet(), &quot;/druid/*&quot;);</span><br><span class="line">        servletRegistrationBean.addUrlMappings(&quot;/druid/*&quot;);</span><br><span class="line"></span><br><span class="line">        //添加初始化参数：initParams</span><br><span class="line"></span><br><span class="line">        //白名单：</span><br><span class="line">        servletRegistrationBean.addInitParameter(&quot;allow&quot;, &quot;127.0.0.1&quot;);</span><br><span class="line">        //IP黑名单 (存在共同时，deny优先于allow) : 如果满足deny的话提示:Sorry, you are not permitted to view this page.</span><br><span class="line">        servletRegistrationBean.addInitParameter(&quot;deny&quot;, &quot;192.168.1.73&quot;);</span><br><span class="line">        //登录查看信息的账号密码.</span><br><span class="line">        servletRegistrationBean.addInitParameter(&quot;loginUsername&quot;, &quot;admin&quot;);</span><br><span class="line">        servletRegistrationBean.addInitParameter(&quot;loginPassword&quot;, &quot;admin&quot;);</span><br><span class="line">        //是否能够重置数据.</span><br><span class="line">        servletRegistrationBean.addInitParameter(&quot;resetEnable&quot;, &quot;false&quot;);</span><br><span class="line">        return servletRegistrationBean;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * 注册一个：filterRegistrationBean</span><br><span class="line">     *</span><br><span class="line">     * @return</span><br><span class="line">     */</span><br><span class="line">    @Bean</span><br><span class="line">    public FilterRegistrationBean druidStatFilter2() &#123;</span><br><span class="line"></span><br><span class="line">        FilterRegistrationBean filterRegistrationBean = new FilterRegistrationBean(new WebStatFilter());</span><br><span class="line"></span><br><span class="line">        //添加过滤规则.</span><br><span class="line">        filterRegistrationBean.addUrlPatterns(&quot;/*&quot;);</span><br><span class="line"></span><br><span class="line">        //添加不需要忽略的格式信息.</span><br><span class="line">        filterRegistrationBean.addInitParameter(&quot;exclusions&quot;, &quot;*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid2/*&quot;);</span><br><span class="line">        return filterRegistrationBean;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>在工程中添加 Druid 的 pom 依赖</strong><br>因为阿里开源了 Druid 的数据源连接池源码，我们可以通过 maven 仓库可以获得 jar 包依赖。访问<code>http://mvnrepository.com/artifact/com.alibaba/druid</code>选择自己项目需要的版本（在本次集成中选择的是 1.0.12），点击进入后复制 maven 内容到 pom.xml 内即可，如下所示：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;com.alibaba&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;druid&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.0.12&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
+<p>在自己工程中添加完以上 Druid 数据源连接池的依赖后，记得在 Intellij 中点击下 ”Enable Auto import” 选项即可自动下载 maven 依赖的 jar 到本地.m2 目录并构建到项目中。添加 Druid 至 Spring Boot 工程中就这么 Easy，这么快捷。</p>
+<p><strong>在 Spring Boot 工程中添加 Druid 配置</strong><br>在上面我们已经将 Druid 添加至项目中，接下来需要修改 Spring Boot 的 application.yml 配置文件，来添加 Druid 数据源连接池的支持，如下所示：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">server.port=8888</span><br><span class="line"># 数据库访问配置</span><br><span class="line">spring.datasource.type=com.alibaba.druid.pool.DruidDataSource</span><br><span class="line">spring.datasource.driver-class-name=com.mysql.jdbc.Driver</span><br><span class="line">spring.datasource.url=jdbc:mysql://localhost:3306/test?useUnicode=true&amp;characterEncoding=gbk&amp;zeroDateTimeBehavior=convertToNull&amp;useSSL=false</span><br><span class="line">spring.datasource.username=root</span><br><span class="line">spring.datasource.password=root</span><br><span class="line"># 下面为连接池的补充设置，应用到上面所有数据源中</span><br><span class="line">spring.datasource.initialSize=5</span><br><span class="line">spring.datasource.minIdle=5</span><br><span class="line">spring.datasource.maxActive=20</span><br><span class="line"># 配置获取连接等待超时的时间</span><br><span class="line">spring.datasource.maxWait=60000</span><br><span class="line"># 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒</span><br><span class="line">spring.datasource.timeBetweenEvictionRunsMillis=60000</span><br><span class="line"># 配置一个连接在池中最小生存的时间，单位是毫秒</span><br><span class="line">spring.datasource.minEvictableIdleTimeMillis=300000</span><br><span class="line">spring.datasource.validationQuery=SELECT 1 FROM DUAL</span><br><span class="line">spring.datasource.testWhileIdle=true</span><br><span class="line">spring.datasource.testOnBorrow=false</span><br><span class="line">spring.datasource.testOnReturn=false</span><br><span class="line"># 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙</span><br><span class="line">spring.datasource.filters=stat,wall,log4j</span><br><span class="line">spring.datasource.logSlowSql=true</span><br></pre></td></tr></tbody></table></figure>
+<p>需要说明的是，上面配置中的<code>filters：stat</code>表示已经可以使用监控过滤器，这时结合定义一个过滤器，我们就可以用其来监控 SQL 的执行情况。</p>
+<p><strong>开启 Druid 的 SQL 监控功能</strong><br>在工程中开启监控功能后，可以在工程应用运行过程中，通过 Druid 数据源连接池自带 SQL 监控提供的多维度数据，分析出业务 SQL 执行的情况，从而可以调整和优化代码以及 SQL，方便业务开发同事调优数据库的访问性能。</p>
+<p>要达到开启 SQL 监控的效果，还需在 Spring Boot 工程中还实现 Druid 数据源连接池的 Serlvet 以及 Filter，其 Bean 的初始化代码如下（下面给出两种配置方式）：</p>
+<h3 id="第一种方式-Confing注解的配置类："><a href="#第一种方式-Confing注解的配置类：" class="headerlink" title="第一种方式@Confing注解的配置类："></a>第一种方式 @Confing 注解的配置类：</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * druid 配置.</span><br><span class="line"> * &lt;p&gt;</span><br><span class="line"> * 这样的方式不需要添加注解：@ServletComponentScan</span><br><span class="line"> *</span><br><span class="line"> * @author Administrator</span><br><span class="line"> */</span><br><span class="line">@Configuration</span><br><span class="line">public class DruidConfiguration {</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * 注册一个StatViewServlet</span><br><span class="line">     *</span><br><span class="line">     * @return</span><br><span class="line">     */</span><br><span class="line">    @Bean</span><br><span class="line">    public ServletRegistrationBean DruidStatViewServle2() {</span><br><span class="line">        //org.springframework.boot.context.embedded.ServletRegistrationBean提供类的进行注册.</span><br><span class="line">        ServletRegistrationBean servletRegistrationBean = new ServletRegistrationBean(new StatViewServlet(), "/druid/*");</span><br><span class="line">        servletRegistrationBean.addUrlMappings("/druid/*");</span><br><span class="line"></span><br><span class="line">        //添加初始化参数：initParams</span><br><span class="line"></span><br><span class="line">        //白名单：</span><br><span class="line">        servletRegistrationBean.addInitParameter("allow", "127.0.0.1");</span><br><span class="line">        //IP黑名单 (存在共同时，deny优先于allow) : 如果满足deny的话提示:Sorry, you are not permitted to view this page.</span><br><span class="line">        servletRegistrationBean.addInitParameter("deny", "192.168.1.73");</span><br><span class="line">        //登录查看信息的账号密码.</span><br><span class="line">        servletRegistrationBean.addInitParameter("loginUsername", "admin");</span><br><span class="line">        servletRegistrationBean.addInitParameter("loginPassword", "admin");</span><br><span class="line">        //是否能够重置数据.</span><br><span class="line">        servletRegistrationBean.addInitParameter("resetEnable", "false");</span><br><span class="line">        return servletRegistrationBean;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * 注册一个：filterRegistrationBean</span><br><span class="line">     *</span><br><span class="line">     * @return</span><br><span class="line">     */</span><br><span class="line">    @Bean</span><br><span class="line">    public FilterRegistrationBean druidStatFilter2() {</span><br><span class="line"></span><br><span class="line">        FilterRegistrationBean filterRegistrationBean = new FilterRegistrationBean(new WebStatFilter());</span><br><span class="line"></span><br><span class="line">        //添加过滤规则.</span><br><span class="line">        filterRegistrationBean.addUrlPatterns("/*");</span><br><span class="line"></span><br><span class="line">        //添加不需要忽略的格式信息.</span><br><span class="line">        filterRegistrationBean.addInitParameter("exclusions", "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid2/*");</span><br><span class="line">        return filterRegistrationBean;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第二种方式基于注解的配置："><a href="#第二种方式基于注解的配置：" class="headerlink" title="第二种方式基于注解的配置："></a>第二种方式基于注解的配置：</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * druid数据源状态监控.</span><br><span class="line"> *</span><br><span class="line"> * @author Administrator</span><br><span class="line"> */</span><br><span class="line">@WebServlet(urlPatterns = &quot;/druid/*&quot;,</span><br><span class="line">        initParams = &#123;</span><br><span class="line">                @WebInitParam(name = &quot;allow&quot;, value = &quot;192.168.1.72,127.0.0.1&quot;),// IP白名单(没有配置或者为空，则允许所有访问)</span><br><span class="line">                @WebInitParam(name = &quot;deny&quot;, value = &quot;192.168.1.73&quot;),// IP黑名单 (存在共同时，deny优先于allow)</span><br><span class="line">                @WebInitParam(name = &quot;loginUsername&quot;, value = &quot;admin&quot;),// 用户名</span><br><span class="line">                @WebInitParam(name = &quot;loginPassword&quot;, value = &quot;admin&quot;),// 密码</span><br><span class="line">                @WebInitParam(name = &quot;resetEnable&quot;, value = &quot;false&quot;)// 禁用HTML页面上的“Reset All”功能</span><br><span class="line">        &#125;</span><br><span class="line">)</span><br><span class="line">public class DruidStatViewServlet extends StatViewServlet &#123;</span><br><span class="line">    private static final long serialVersionUID = 1L;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * druid过滤器.</span><br><span class="line"> *</span><br><span class="line"> * @author Administrator</span><br><span class="line"> */</span><br><span class="line">@WebFilter(filterName = &quot;druidWebStatFilter&quot;, urlPatterns = &quot;/*&quot;,</span><br><span class="line">        initParams = &#123;</span><br><span class="line">                @WebInitParam(name = &quot;exclusions&quot;, value = &quot;*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*&quot;)//忽略资源</span><br><span class="line">        &#125;</span><br><span class="line">)</span><br><span class="line">public class DruidStatFilter extends WebStatFilter &#123;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>使用上面第二种方式的话，还需要在Spring Boot工程的启动类上添加注解：@ServletComponentScan，这样使Spring能够扫描到我们自己编写的servlet和filter。</p>
-<p><strong>使用Druid进行SQL监控的效果</strong><br>我们已经配置完成了Druid的监控，在本地运行Spring Boot的Jar包，运行成功后即可访问Druid监控界面，默认访问地址为：<code>http://localhost:8080/druid/</code>，最终的效果图如下所示：</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-bfe36b4744fcaf70.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Login.png"></p>
-<p>可以看到了我们成功的访问了Druid的监控页面，那么现在输入我们在Bean初始化时候设置的用户名、密码（admin&#x2F;admin）登录监控平台，进入监控平台首页，如下所示：</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-979b6eb079648f43.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png"><br><img src="https://upload-images.jianshu.io/upload_images/292448-bf0d2568d7e812b3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png"><br>有了Web UI我们就可以方便的从这个UI上看到该工程部署起来后数据源初始化配置以及业务级SQL的执行情况。</p>
-<h2 id="4-总结"><a href="#4-总结" class="headerlink" title="4. 总结"></a>4. 总结</h2><p>本文围绕Druid数据源连接池为主题，先简要地介绍了该连接池的功能，然后通过与业界几款较为流行的数据源连接池进行横向对比，分析出Druid连接池的特色和优势。最后通过实践，进一步向大家阐述如何在一个Spring Boot工程中添加Druid连接池进行业务SQL级别的监控。</p>
+<h3 id="第二种方式基于注解的配置："><a href="#第二种方式基于注解的配置：" class="headerlink" title="第二种方式基于注解的配置："></a>第二种方式基于注解的配置：</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * druid数据源状态监控.</span><br><span class="line"> *</span><br><span class="line"> * @author Administrator</span><br><span class="line"> */</span><br><span class="line">@WebServlet(urlPatterns = "/druid/*",</span><br><span class="line">        initParams = {</span><br><span class="line">                @WebInitParam(name = "allow", value = "192.168.1.72,127.0.0.1"),// IP白名单(没有配置或者为空，则允许所有访问)</span><br><span class="line">                @WebInitParam(name = "deny", value = "192.168.1.73"),// IP黑名单 (存在共同时，deny优先于allow)</span><br><span class="line">                @WebInitParam(name = "loginUsername", value = "admin"),// 用户名</span><br><span class="line">                @WebInitParam(name = "loginPassword", value = "admin"),// 密码</span><br><span class="line">                @WebInitParam(name = "resetEnable", value = "false")// 禁用HTML页面上的“Reset All”功能</span><br><span class="line">        }</span><br><span class="line">)</span><br><span class="line">public class DruidStatViewServlet extends StatViewServlet {</span><br><span class="line">    private static final long serialVersionUID = 1L;</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">/**</span><br><span class="line"> * druid过滤器.</span><br><span class="line"> *</span><br><span class="line"> * @author Administrator</span><br><span class="line"> */</span><br><span class="line">@WebFilter(filterName = "druidWebStatFilter", urlPatterns = "/*",</span><br><span class="line">        initParams = {</span><br><span class="line">                @WebInitParam(name = "exclusions", value = "*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*")//忽略资源</span><br><span class="line">        }</span><br><span class="line">)</span><br><span class="line">public class DruidStatFilter extends WebStatFilter {</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>使用上面第二种方式的话，还需要在 Spring Boot 工程的启动类上添加注解：@ServletComponentScan，这样使 Spring 能够扫描到我们自己编写的 servlet 和 filter。</p>
+<p><strong>使用 Druid 进行 SQL 监控的效果</strong><br>我们已经配置完成了 Druid 的监控，在本地运行 Spring Boot 的 Jar 包，运行成功后即可访问 Druid 监控界面，默认访问地址为：<code>http://localhost:8080/druid/</code>，最终的效果图如下所示：</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-bfe36b4744fcaf70.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Login.png" loading="lazy"></p>
+<p>可以看到了我们成功的访问了 Druid 的监控页面，那么现在输入我们在 Bean 初始化时候设置的用户名、密码（admin/admin）登录监控平台，进入监控平台首页，如下所示：</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-979b6eb079648f43.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy"><br><img src="https://upload-images.jianshu.io/upload_images/292448-bf0d2568d7e812b3.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy"><br>有了 Web UI 我们就可以方便的从这个 UI 上看到该工程部署起来后数据源初始化配置以及业务级 SQL 的执行情况。</p>
+<h2 id="4-总结"><a href="#4-总结" class="headerlink" title="4. 总结"></a>4. 总结</h2><p>本文围绕 Druid 数据源连接池为主题，先简要地介绍了该连接池的功能，然后通过与业界几款较为流行的数据源连接池进行横向对比，分析出 Druid 连接池的特色和优势。最后通过实践，进一步向大家阐述如何在一个 Spring Boot 工程中添加 Druid 连接池进行业务 SQL 级别的监控。</p>
 
     </div>
 
@@ -384,13 +407,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/" rel="prev" title="Spring Boot依赖引入的多种方式">
-                  <i class="fa fa-angle-left"></i> Spring Boot依赖引入的多种方式
+                <a href="/2019/04/18/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/JDK%E4%B8%AD%E6%B6%89%E5%8F%8A%E7%9A%84%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/" rel="prev" title="JDK 中涉及的设计模式">
+                  <i class="fa fa-angle-left"></i> JDK 中涉及的设计模式
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-2/" rel="next" title="Spring Boot使用Servlet，Filter和Listener-2">
-                  Spring Boot使用Servlet，Filter和Listener-2 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/" rel="next" title="Spring Boot 依赖引入的多种方式">
+                  Spring Boot 依赖引入的多种方式 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -418,6 +441,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -452,6 +489,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

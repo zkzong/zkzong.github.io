@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="遍历Map常用的方式有四种。 方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。1234Map&lt;Integer, Integer&gt; map &#x3D; new HashMap&lt;Integer, Integer&gt;();for (Map.Entry&lt;…">
+    <meta name="description" content="遍历 Map 常用的方式有四种。 方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。1234Map&lt;Integer, Integer&gt; map &#x3D; new HashMap&lt;Integer, Integer&gt;();for (Map.Entry&amp;l…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Map遍历">
-<meta property="og:url" content="http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/index.html">
+<meta property="og:title" content="Map 遍历">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="遍历Map常用的方式有四种。 方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。1234Map&lt;Integer, Integer&gt; map &#x3D; new HashMap&lt;Integer, Integer&gt;();for (Map.Entry&lt;…">
+<meta property="og:description" content="遍历 Map 常用的方式有四种。 方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。1234Map&lt;Integer, Integer&gt; map &#x3D; new HashMap&lt;Integer, Integer&gt;();for (Map.Entry&amp;l…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-18T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.847Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/","path":"2019/04/19/集合/Map遍历/","title":"Map遍历"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/","path":"2019/04/19/集合/Map遍历/","title":"Map 遍历"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Map遍历 | Zong's Blog</title>
+<title>Map 遍历 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80%EF%BC%9A%E8%BF%99%E6%98%AF%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E5%B9%B6%E4%B8%94%E5%9C%A8%E5%A4%A7%E5%A4%9A%E6%95%B0%E6%83%85%E5%86%B5%E4%B8%8B%E4%B9%9F%E6%98%AF%E6%9C%80%E5%8F%AF%E5%8F%96%E7%9A%84%E9%81%8D%E5%8E%86%E6%96%B9%E5%BC%8F%E3%80%82%E5%9C%A8%E9%94%AE%E5%80%BC%E9%83%BD%E9%9C%80%E8%A6%81%E6%97%B6%E4%BD%BF%E7%94%A8%E3%80%82"><span class="nav-number">1.</span> <span class="nav-text">方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C%EF%BC%9A%E5%9C%A8for-each%E5%BE%AA%E7%8E%AF%E4%B8%AD%E9%81%8D%E5%8E%86keys%E6%88%96values%E3%80%82"><span class="nav-number">2.</span> <span class="nav-text">方式二：在for-each循环中遍历keys或values。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%89%EF%BC%9A%E4%BD%BF%E7%94%A8Iterator%E9%81%8D%E5%8E%86"><span class="nav-number">3.</span> <span class="nav-text">方式三：使用Iterator遍历</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%B3%9B%E5%9E%8B"><span class="nav-number">3.1.</span> <span class="nav-text">使用泛型</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%8D%E4%BD%BF%E7%94%A8%E6%B3%9B%E5%9E%8B"><span class="nav-number">3.2.</span> <span class="nav-text">不使用泛型</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E5%9B%9B%EF%BC%9A%E9%80%9A%E8%BF%87%E9%94%AE%E6%89%BE%E5%80%BC%E9%81%8D%E5%8E%86%EF%BC%88%E6%95%88%E7%8E%87%E4%BD%8E%EF%BC%89"><span class="nav-number">4.</span> <span class="nav-text">方法四：通过键找值遍历（效率低）</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80%EF%BC%9A%E8%BF%99%E6%98%AF%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E5%B9%B6%E4%B8%94%E5%9C%A8%E5%A4%A7%E5%A4%9A%E6%95%B0%E6%83%85%E5%86%B5%E4%B8%8B%E4%B9%9F%E6%98%AF%E6%9C%80%E5%8F%AF%E5%8F%96%E7%9A%84%E9%81%8D%E5%8E%86%E6%96%B9%E5%BC%8F%E3%80%82%E5%9C%A8%E9%94%AE%E5%80%BC%E9%83%BD%E9%9C%80%E8%A6%81%E6%97%B6%E4%BD%BF%E7%94%A8%E3%80%82"><span class="nav-number">1.</span> <span class="nav-text">方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C%EF%BC%9A%E5%9C%A8for-each%E5%BE%AA%E7%8E%AF%E4%B8%AD%E9%81%8D%E5%8E%86keys%E6%88%96values%E3%80%82"><span class="nav-number">2.</span> <span class="nav-text">方式二：在 for-each 循环中遍历 keys 或 values。</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%89%EF%BC%9A%E4%BD%BF%E7%94%A8Iterator%E9%81%8D%E5%8E%86"><span class="nav-number">3.</span> <span class="nav-text">方式三：使用 Iterator 遍历</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%B3%9B%E5%9E%8B"><span class="nav-number">3.1.</span> <span class="nav-text">使用泛型</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%B8%8D%E4%BD%BF%E7%94%A8%E6%B3%9B%E5%9E%8B"><span class="nav-number">3.2.</span> <span class="nav-text">不使用泛型</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E5%9B%9B%EF%BC%9A%E9%80%9A%E8%BF%87%E9%94%AE%E6%89%BE%E5%80%BC%E9%81%8D%E5%8E%86%EF%BC%88%E6%95%88%E7%8E%87%E4%BD%8E%EF%BC%89"><span class="nav-number">4.</span> <span class="nav-text">方法四：通过键找值遍历（效率低）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,23 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB 删除
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +229,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/19/%E9%9B%86%E5%90%88/Map%E9%81%8D%E5%8E%86/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +238,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Map遍历 | Zong's Blog">
+      <meta itemprop="name" content="Map 遍历 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Map遍历
+          Map 遍历
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +285,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>436</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,22 +308,22 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>遍历Map常用的方式有四种。</p>
-<h3 id="方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。"><a href="#方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。" class="headerlink" title="方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。"></a>方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">for (Map.Entry&lt;Integer, Integer&gt; entry : map.entrySet()) &#123;</span><br><span class="line">    System.out.println(&quot;Key = &quot; + entry.getKey() + &quot;, Value = &quot; + entry.getValue());</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>遍历 Map 常用的方式有四种。</p>
+<h3 id="方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。"><a href="#方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。" class="headerlink" title="方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。"></a>方式一：这是最常见的并且在大多数情况下也是最可取的遍历方式。在键值都需要时使用。</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">for (Map.Entry&lt;Integer, Integer&gt; entry : map.entrySet()) {</span><br><span class="line">    System.out.println("Key = " + entry.getKey() + ", Value = " + entry.getValue());</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="方式二：在for-each循环中遍历keys或values。"><a href="#方式二：在for-each循环中遍历keys或values。" class="headerlink" title="方式二：在for-each循环中遍历keys或values。"></a>方式二：在for-each循环中遍历keys或values。</h3><p>如果只需要map中的键或者值，你可以通过keySet或values来实现遍历，而不是用entrySet。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">// 遍历map中的键 </span><br><span class="line">for (Integer key : map.keySet()) &#123;</span><br><span class="line">    System.out.println(&quot;Key = &quot; + key);</span><br><span class="line">&#125;</span><br><span class="line">// 遍历map中的值 </span><br><span class="line">for (Integer value : map.values()) &#123;</span><br><span class="line">    System.out.println(&quot;Value = &quot; + value);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="方式二：在for-each循环中遍历keys或values。"><a href="#方式二：在for-each循环中遍历keys或values。" class="headerlink" title="方式二：在for-each循环中遍历keys或values。"></a>方式二：在 for-each 循环中遍历 keys 或 values。</h3><p>如果只需要 map 中的键或者值，你可以通过 keySet 或 values 来实现遍历，而不是用 entrySet。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">// 遍历map中的键 </span><br><span class="line">for (Integer key : map.keySet()) {</span><br><span class="line">    System.out.println("Key = " + key);</span><br><span class="line">}</span><br><span class="line">// 遍历map中的值 </span><br><span class="line">for (Integer value : map.values()) {</span><br><span class="line">    System.out.println("Value = " + value);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<p>该方法比entrySet遍历在性能上稍好（快了10%），而且代码更加干净。</p>
-<h3 id="方式三：使用Iterator遍历"><a href="#方式三：使用Iterator遍历" class="headerlink" title="方式三：使用Iterator遍历"></a>方式三：使用Iterator遍历</h3><h4 id="使用泛型"><a href="#使用泛型" class="headerlink" title="使用泛型"></a>使用泛型</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">Iterator&lt;Map.Entry&lt;Integer, Integer&gt;&gt; entries = map.entrySet().iterator();</span><br><span class="line">while (entries.hasNext()) &#123;</span><br><span class="line">    Map.Entry&lt;Integer, Integer&gt; entry = entries.next();</span><br><span class="line">    System.out.println(&quot;Key = &quot; + entry.getKey() + &quot;, Value = &quot; + entry.getValue());</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>该方法比 entrySet 遍历在性能上稍好（快了 10%），而且代码更加干净。</p>
+<h3 id="方式三：使用Iterator遍历"><a href="#方式三：使用Iterator遍历" class="headerlink" title="方式三：使用Iterator遍历"></a>方式三：使用 Iterator 遍历</h3><h4 id="使用泛型"><a href="#使用泛型" class="headerlink" title="使用泛型"></a>使用泛型</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">Iterator&lt;Map.Entry&lt;Integer, Integer&gt;&gt; entries = map.entrySet().iterator();</span><br><span class="line">while (entries.hasNext()) {</span><br><span class="line">    Map.Entry&lt;Integer, Integer&gt; entry = entries.next();</span><br><span class="line">    System.out.println("Key = " + entry.getKey() + ", Value = " + entry.getValue());</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<h4 id="不使用泛型"><a href="#不使用泛型" class="headerlink" title="不使用泛型"></a>不使用泛型</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Map map = new HashMap();</span><br><span class="line">Iterator entries = map.entrySet().iterator();</span><br><span class="line">while (entries.hasNext()) &#123;</span><br><span class="line">    Map.Entry entry = (Map.Entry) entries.next();</span><br><span class="line">    Integer key = (Integer) entry.getKey();</span><br><span class="line">    Integer value = (Integer) entry.getValue();</span><br><span class="line">    System.out.println(&quot;Key = &quot; + key + &quot;, Value = &quot; + value);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>你也可以在keySet和values上应用同样的方法。</p>
-<p>该种方式看起来冗余却有其优点所在。首先，在老版本java中这是惟一遍历map的方式。另一个好处是，你可以在遍历时调用iterator.remove()来删除entries，另两个方法则不能。根据javadoc的说明，如果在for-each遍历中尝试使用此方法，结果是不可预测的。</p>
-<p>从性能方面看，该方法类同于for-each遍历（即方法二）的性能。</p>
-<h3 id="方法四：通过键找值遍历（效率低）"><a href="#方法四：通过键找值遍历（效率低）" class="headerlink" title="方法四：通过键找值遍历（效率低）"></a>方法四：通过键找值遍历（效率低）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">for (Integer key : map.keySet()) &#123;</span><br><span class="line">    Integer value = map.get(key);</span><br><span class="line">    System.out.println(&quot;Key = &quot; + key + &quot;, Value = &quot; + value);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>作为方法一的替代，这个代码看上去更加干净；但实际上它相当慢且无效率。因为从键取值是耗时的操作（与方法一相比，在不同的Map实现中该方法慢了20%~200%）。如果你安装了FindBugs，它会做出检查并警告你关于哪些是低效率的遍历。所以尽量避免使用。</p>
-<p><strong>总结：</strong><br>如果仅需要键(keys)或值(values)使用方法二。如果你使用的语言版本低于java 5，或是打算在遍历时删除entries，必须使用方法三。否则使用方法一(键值都要)。</p>
+<h4 id="不使用泛型"><a href="#不使用泛型" class="headerlink" title="不使用泛型"></a>不使用泛型</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Map map = new HashMap();</span><br><span class="line">Iterator entries = map.entrySet().iterator();</span><br><span class="line">while (entries.hasNext()) {</span><br><span class="line">    Map.Entry entry = (Map.Entry) entries.next();</span><br><span class="line">    Integer key = (Integer) entry.getKey();</span><br><span class="line">    Integer value = (Integer) entry.getValue();</span><br><span class="line">    System.out.println("Key = " + key + ", Value = " + value);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>你也可以在 keySet 和 values 上应用同样的方法。</p>
+<p>该种方式看起来冗余却有其优点所在。首先，在老版本 java 中这是惟一遍历 map 的方式。另一个好处是，你可以在遍历时调用 iterator.remove() 来删除 entries，另两个方法则不能。根据 javadoc 的说明，如果在 for-each 遍历中尝试使用此方法，结果是不可预测的。</p>
+<p>从性能方面看，该方法类同于 for-each 遍历（即方法二）的性能。</p>
+<h3 id="方法四：通过键找值遍历（效率低）"><a href="#方法四：通过键找值遍历（效率低）" class="headerlink" title="方法四：通过键找值遍历（效率低）"></a>方法四：通过键找值遍历（效率低）</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Map&lt;Integer, Integer&gt; map = new HashMap&lt;Integer, Integer&gt;();</span><br><span class="line">for (Integer key : map.keySet()) {</span><br><span class="line">    Integer value = map.get(key);</span><br><span class="line">    System.out.println("Key = " + key + ", Value = " + value);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>作为方法一的替代，这个代码看上去更加干净；但实际上它相当慢且无效率。因为从键取值是耗时的操作（与方法一相比，在不同的 Map 实现中该方法慢了 20%~200%）。如果你安装了 FindBugs，它会做出检查并警告你关于哪些是低效率的遍历。所以尽量避免使用。</p>
+<p><strong>总结：</strong><br>如果仅需要键 (keys) 或值 (values) 使用方法二。如果你使用的语言版本低于 java 5，或是打算在遍历时删除 entries，必须使用方法三。否则使用方法一 (键值都要)。</p>
 
     </div>
 
@@ -297,13 +337,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/19/%E9%9B%86%E5%90%88/HashMap%E5%92%8CHashtable%E6%BA%90%E7%A0%81%E5%AD%A6%E4%B9%A0%E5%92%8C%E9%9D%A2%E8%AF%95%E6%80%BB%E7%BB%93/" rel="prev" title="HashMap和Hashtable源码学习和面试总结">
-                  <i class="fa fa-angle-left"></i> HashMap和Hashtable源码学习和面试总结
+                <a href="/2019/04/18/Dubbo/Zookeeper%E5%AE%89%E8%A3%85/" rel="prev" title="Zookeeper 安装">
+                  <i class="fa fa-angle-left"></i> Zookeeper 安装
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/19/%E9%9B%86%E5%90%88/List%E7%9A%84asList%E3%80%81toArray%E3%80%81subList%E6%96%B9%E6%B3%95/" rel="next" title="List的asList、toArray、subList方法">
-                  List的asList、toArray、subList方法 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/19/%E9%9B%86%E5%90%88/foreach%E9%81%8D%E5%8E%86list%E5%88%A0%E9%99%A4%E5%85%83%E7%B4%A0%E4%B8%80%E5%AE%9A%E4%BC%9A%E6%8A%A5%E9%94%99%EF%BC%9F/" rel="next" title="foreach 遍历 list 删除元素一定会报错？">
+                  foreach 遍历 list 删除元素一定会报错？ <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -331,6 +371,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -365,6 +419,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

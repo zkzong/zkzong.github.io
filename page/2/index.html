@@ -17,19 +17,23 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta property="og:type" content="website">
+    <meta name="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Zong&#39;s Blog">
-<meta property="og:url" content="http://yoursite.com/page/2/index.html">
+<meta property="og:url" content="https://zkzong.github.io/page/2/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
+<meta property="og:description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/page/2/">
+<link rel="canonical" href="https://zkzong.github.io/page/2/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":true,"isPost":false,"lang":"zh-CN","comments":"","permalink":"","path":"page/2/index.html","title":""}</script>
@@ -46,6 +50,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -54,6 +59,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -67,6 +73,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -155,7 +162,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -175,6 +182,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -198,7 +208,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2021/02/02/IDE/eclipse/Eclipse%20MyEclipse%E5%AE%89%E8%A3%85FindBugs/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -207,7 +217,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -216,7 +226,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2021/02/02/IDE/eclipse/Eclipse%20MyEclipse%E5%AE%89%E8%A3%85FindBugs/" class="post-title-link" itemprop="url">Eclipse MyEclipse安装FindBugs</a>
+          <a href="/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/" class="post-title-link" itemprop="url">MyEclipse web 项目导入 IntelliJ 并部署运行</a>
         </h2>
 
         <div class="post-meta-container">
@@ -247,6 +257,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>86</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -256,16 +281,11 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>FindBugs是一个静态分析工具，用来查找Java代码中存在的bugs。
-1. 安装FindBugsFindBugs有两种安装方式：
-
-在线安装（Eclipse建议使用此安装方式）
-离线安装：下载FingdBugs插件，放入plugins文件夹（MyEclipse建议使用此安装方式）
-
-2. E…</p>
+          <p>1. 导入 MyEclipse 项目File ｜ Project from Existing Sources... | 选择项目 | Import project from external model | Eclipse或File | Open
+2. 配置 artifactFile | Proj…</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2021/02/02/IDE/eclipse/Eclipse%20MyEclipse%E5%AE%89%E8%A3%85FindBugs/#more" rel="contents">
+              <a class="btn" href="/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -296,7 +316,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2021/02/02/IDE/eclipse/eclipse%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%87%B3GitHub/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2021/02/02/IDE/eclipse/eclipse%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%87%B3GitHub/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -305,7 +325,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -314,7 +334,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2021/02/02/IDE/eclipse/eclipse%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%87%B3GitHub/" class="post-title-link" itemprop="url">eclipse提交代码至GitHub</a>
+          <a href="/2021/02/02/IDE/eclipse/eclipse%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%87%B3GitHub/" class="post-title-link" itemprop="url">eclipse 提交代码至 GitHub</a>
         </h2>
 
         <div class="post-meta-container">
@@ -345,6 +365,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>653</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -354,9 +389,9 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>作为一名程序员，自己在学习时经常需要写代码，但是由于换电脑或其他原因这些代码可能丢失，不方便以后的查看和复习。如果有一个版本服务器，不仅能把上传代码，在需要是可以随时下载，而且能实现版本控制，查看每个版本做了哪些修改。这时GitHub是个不错的选择。
+          <p>作为一名程序员，自己在学习时经常需要写代码，但是由于换电脑或其他原因这些代码可能丢失，不方便以后的查看和复习。如果有一个版本服务器，不仅能把上传代码，在需要是可以随时下载，而且能实现版本控制，查看每个版本做了哪些修改。这时 GitHub 是个不错的选择。
 
-要使用GitHub首先需要注册一个GitHu…</p>
+要使用 GitHub 首先需要注册一个 …</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2021/02/02/IDE/eclipse/eclipse%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%87%B3GitHub/#more" rel="contents">
@@ -390,7 +425,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2021/02/02/IDE/eclipse/eclipse%E6%8F%92%E4%BB%B6/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2021/02/02/IDE/eclipse/eclipse%E6%8F%92%E4%BB%B6/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -399,7 +434,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -408,7 +443,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2021/02/02/IDE/eclipse/eclipse%E6%8F%92%E4%BB%B6/" class="post-title-link" itemprop="url">eclipse插件</a>
+          <a href="/2021/02/02/IDE/eclipse/eclipse%E6%8F%92%E4%BB%B6/" class="post-title-link" itemprop="url">eclipse 插件</a>
         </h2>
 
         <div class="post-meta-container">
@@ -439,6 +474,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>11</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -482,7 +532,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2020/12/31/IDE/IDEA/IntelliJ%20IDEA%E9%9B%86%E6%88%90svn/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2020/12/31/IDE/IDEA/IntelliJ%20IDEA%E9%9B%86%E6%88%90svn/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -491,7 +541,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -500,7 +550,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2020/12/31/IDE/IDEA/IntelliJ%20IDEA%E9%9B%86%E6%88%90svn/" class="post-title-link" itemprop="url">IntelliJ IDEA集成svn</a>
+          <a href="/2020/12/31/IDE/IDEA/IntelliJ%20IDEA%E9%9B%86%E6%88%90svn/" class="post-title-link" itemprop="url">IntelliJ IDEA 集成 svn</a>
         </h2>
 
         <div class="post-meta-container">
@@ -531,6 +581,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>152</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -540,11 +605,10 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>Eclipse集成svn相信大家已经非常熟悉了，但是IntelliJ IDEA如何集成svn呢？下面简单介绍一下（其他的版本控制工具的集成类似）：
+          <p>Eclipse 集成 svn 相信大家已经非常熟悉了，但是 IntelliJ IDEA 如何集成 svn 呢？下面简单介绍一下（其他的版本控制工具的集成类似）：
 
-首先配置下载并配置svn软件，推荐使用SlikSvn。
-在IntelliJ IDEA集成svn，选择Subversion。
-配置完成之后就可以从sv…</p>
+首先配置下载并配置 svn 软件，推荐使用 SlikSvn。
+在 IntelliJ IDEA 集成 svn，选择 Subversion…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2020/12/31/IDE/IDEA/IntelliJ%20IDEA%E9%9B%86%E6%88%90svn/#more" rel="contents">
@@ -578,7 +642,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2020/12/31/IDE/IDEA/%E5%9C%A8IntelliJ%E4%B8%8A%E6%93%8D%E4%BD%9CGitHub/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2020/12/31/IDE/IDEA/%E5%9C%A8IntelliJ%E4%B8%8A%E6%93%8D%E4%BD%9CGitHub/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -587,7 +651,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -596,7 +660,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2020/12/31/IDE/IDEA/%E5%9C%A8IntelliJ%E4%B8%8A%E6%93%8D%E4%BD%9CGitHub/" class="post-title-link" itemprop="url">在IntelliJ上操作GitHub</a>
+          <a href="/2020/12/31/IDE/IDEA/%E5%9C%A8IntelliJ%E4%B8%8A%E6%93%8D%E4%BD%9CGitHub/" class="post-title-link" itemprop="url">在 IntelliJ 上操作 GitHub</a>
         </h2>
 
         <div class="post-meta-container">
@@ -627,6 +691,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>204</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -636,13 +715,12 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>IntelliJ IDEA集成了对GitHub的支持，使上传代码到GitHub和从GitHub下载代码更加方便快捷。
-1. 分享代码到GitHub
-首先需要在IntelliJ配置Git，如果没有正确配置会出现如下错误：
+          <p>IntelliJ IDEA 集成了对 GitHub 的支持，使上传代码到 GitHub 和从 GitHub 下载代码更加方便快捷。
+1. 分享代码到 GitHub
+首先需要在 IntelliJ 配置 Git，如果没有正确配置会出现如下错误：
 
 
-通过File-&gt;Settings打开设置面板进行设置，如图：
-2. …</p>
+通过 File-&gt;Settings 打开设置面…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2020/12/31/IDE/IDEA/%E5%9C%A8IntelliJ%E4%B8%8A%E6%93%8D%E4%BD%9CGitHub/#more" rel="contents">
@@ -676,7 +754,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2020/12/02/Redis/Redis%E5%9F%BA%E7%A1%80%E7%AF%87/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2020/12/02/Redis/Redis%E5%9F%BA%E7%A1%80%E7%AF%87/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -685,7 +763,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -694,7 +772,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2020/12/02/Redis/Redis%E5%9F%BA%E7%A1%80%E7%AF%87/" class="post-title-link" itemprop="url">Redis基础篇</a>
+          <a href="/2020/12/02/Redis/Redis%E5%9F%BA%E7%A1%80%E7%AF%87/" class="post-title-link" itemprop="url">Redis 基础篇</a>
         </h2>
 
         <div class="post-meta-container">
@@ -725,6 +803,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -734,7 +827,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>**关系型数据库的特点： **1、它以表格的形式，基于行存储数据，是一个二维的模式。2、它存储的是结构化的数据，数据存储有固定的模式（schema），数据需要适应表结构。3、表与表之间存在关联（Relationship）。4、大部分关系型数据库都支持 SQL（结构化查询语言）的操作，支持复杂的关联…</p>
+          <p>** 关系型数据库的特点： **1、它以表格的形式，基于行存储数据，是一个二维的模式。2、它存储的是结构化的数据，数据存储有固定的模式（schema），数据需要适应表结构。3、表与表之间存在关联（Relationship）。4、大部分关系型数据库都支持 SQL（结构化查询语言）的操作，支持复杂的关…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2020/12/02/Redis/Redis%E5%9F%BA%E7%A1%80%E7%AF%87/#more" rel="contents">
@@ -768,7 +861,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -777,7 +870,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -786,7 +879,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/" class="post-title-link" itemprop="url">Lombok常用注解</a>
+          <a href="/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/" class="post-title-link" itemprop="url">Lombok 常用注解</a>
         </h2>
 
         <div class="post-meta-container">
@@ -817,6 +910,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.1k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>7 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -826,7 +934,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>和其他语言相比， Java经常因为不必要的冗长被批评。 Lombok提供了一系列注解用以在后台生成模板代码，将其从你的类中删除，从而有助于保持你的代码整洁。较少的模板意味着更简洁的代码，更易于阅读和维护。在本文中，我将涉及我经常使用的 Lombok功能，并向你展示如何使用他们生产更清晰、更简洁的代…</p>
+          <p>和其他语言相比， Java 经常因为不必要的冗长被批评。 Lombok 提供了一系列注解用以在后台生成模板代码，将其从你的类中删除，从而有助于保持你的代码整洁。较少的模板意味着更简洁的代码，更易于阅读和维护。在本文中，我将涉及我经常使用的 Lombok 功能，并向你展示如何使用他们生产更清晰、更简…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/#more" rel="contents">
@@ -860,7 +968,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -869,7 +977,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -878,7 +986,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/" class="post-title-link" itemprop="url">全解史上最快的JOSN解析库 - alibaba Fastjson</a>
+          <a href="/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/" class="post-title-link" itemprop="url">全解史上最快的 JOSN 解析库 - alibaba Fastjson</a>
         </h2>
 
         <div class="post-meta-container">
@@ -909,6 +1017,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.5k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>8 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -919,7 +1042,7 @@
     
     <div class="post-body" itemprop="articleBody">
           <p>JSON，全称：JavaScript Object Notation，作为一个常见的轻量级的数据交换格式，应该在一个程序员的开发生涯中是常接触的。简洁和清晰的层次结构使得 JSON 成为理想的数据交换语言。 易于阅读和编写，同时也易于机器解析和生成，并有效地提升网络传输效率。
-Java是面向对象的…</p>
+Java 是面向对象…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/#more" rel="contents">
@@ -953,7 +1076,7 @@ Java是面向对象的…</p>
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/05/23/MyBatis/MyBatis%E4%B8%ADresultType%E5%92%8CresultMap%E7%9A%84%E5%8C%BA%E5%88%AB/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -962,7 +1085,7 @@ Java是面向对象的…</p>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -971,7 +1094,7 @@ Java是面向对象的…</p>
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/05/23/MyBatis/MyBatis%E4%B8%ADresultType%E5%92%8CresultMap%E7%9A%84%E5%8C%BA%E5%88%AB/" class="post-title-link" itemprop="url">MyBatis中resultType和resultMap的区别</a>
+          <a href="/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/" class="post-title-link" itemprop="url">MyBatis 中 #和 $ 的区别</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1002,6 +1125,21 @@ Java是面向对象的…</p>
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>305</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -1011,12 +1149,12 @@ Java是面向对象的…</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>使用MyBatis查询数据库记录时，返回类型常用的有两种：resultType和resultMap。那么两者之间有什么区别呢？
-如果只是返回一个值，比如说String或者int，那直接用resultType就行了，resultType&#x3D;&quot;java.lang.String&quot;。
-1…</p>
+          <p>区别
+#{ }是预编译处理，MyBatis 在处理#{ }时，会将 sql 中的#{ }替换为?，然后调用 PreparedStatement 的 set 方法来赋值，传入字符串后，会在值两边加上单引号，如传入1,2,3就会变成&#39;1,2,3&#39;。
+${ }是字符串替换，MyBatis 在处理${ }…</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2019/05/23/MyBatis/MyBatis%E4%B8%ADresultType%E5%92%8CresultMap%E7%9A%84%E5%8C%BA%E5%88%AB/#more" rel="contents">
+              <a class="btn" href="/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -1047,7 +1185,7 @@ Java是面向对象的…</p>
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/05/23/MyBatis/MyBatis%E4%B8%ADresultType%E5%92%8CresultMap%E7%9A%84%E5%8C%BA%E5%88%AB/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -1056,7 +1194,7 @@ Java是面向对象的…</p>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -1065,7 +1203,7 @@ Java是面向对象的…</p>
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/" class="post-title-link" itemprop="url">MyBatis中#和$的区别</a>
+          <a href="/2019/05/23/MyBatis/MyBatis%E4%B8%ADresultType%E5%92%8CresultMap%E7%9A%84%E5%8C%BA%E5%88%AB/" class="post-title-link" itemprop="url">MyBatis 中 resultType 和 resultMap 的区别</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1096,6 +1234,21 @@ Java是面向对象的…</p>
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>217</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -1105,12 +1258,12 @@ Java是面向对象的…</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>区别
-#{ }是预编译处理，MyBatis在处理#{ }时，会将sql中的#{ }替换为?，然后调用PreparedStatement的set方法来赋值，传入字符串后，会在值两边加上单引号，如传入1,2,3就会变成&#39;1,2,3&#39;。
-${ }是字符串替换，MyBatis在处理${ }…</p>
+          <p>使用 MyBatis 查询数据库记录时，返回类型常用的有两种：resultType 和 resultMap。那么两者之间有什么区别呢？
+如果只是返回一个值，比如说 String 或者 int，那直接用 resultType 就行了，resultType&#x3D;&quot;java.lang.String&quot;。
+12…</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/#more" rel="contents">
+              <a class="btn" href="/2019/05/23/MyBatis/MyBatis%E4%B8%ADresultType%E5%92%8CresultMap%E7%9A%84%E5%8C%BA%E5%88%AB/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -1151,6 +1304,20 @@ ${ }是字符串替换，MyBatis在处理${ }…</p>
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -1185,6 +1352,7 @@ ${ }是字符串替换，MyBatis在处理${ }…</p>
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

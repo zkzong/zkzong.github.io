@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="1. 简介可以使用.deb包安装MongoDB社区版，也可以使用Ubuntu自己的MongoDB包。当然官方的MongoDB包会比较新。 mongodb-org-server包提供了初始化脚本，使用&#x2F;etc&#x2F;mongod.conf配置文件启动mongod。 包提供的默认&#x2F;etc&#x2F;mongod.co…">
+    <meta name="description" content="1. 简介可以使用.deb包安装 MongoDB 社区版，也可以使用 Ubuntu 自己的 MongoDB 包。当然官方的 MongoDB 包会比较新。 mongodb-org-server包提供了初始化脚本，使用&#x2F;etc&#x2F;mongod.conf配置文件启动mongod。 包提供的默认&#x2F;etc&#x2F;m…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="在Ubuntu上安装MongoDB">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/index.html">
+<meta property="og:title" content="在 Ubuntu 上安装 MongoDB">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="1. 简介可以使用.deb包安装MongoDB社区版，也可以使用Ubuntu自己的MongoDB包。当然官方的MongoDB包会比较新。 mongodb-org-server包提供了初始化脚本，使用&#x2F;etc&#x2F;mongod.conf配置文件启动mongod。 包提供的默认&#x2F;etc&#x2F;mongod.co…">
+<meta property="og:description" content="1. 简介可以使用.deb包安装 MongoDB 社区版，也可以使用 Ubuntu 自己的 MongoDB 包。当然官方的 MongoDB 包会比较新。 mongodb-org-server包提供了初始化脚本，使用&#x2F;etc&#x2F;mongod.conf配置文件启动mongod。 包提供的默认&#x2F;etc&#x2F;m…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.828Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/","path":"2019/04/21/MongoDB/在Ubuntu上安装MongoDB/","title":"在Ubuntu上安装MongoDB"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/","path":"2019/04/21/MongoDB/在Ubuntu上安装MongoDB/","title":"在 Ubuntu 上安装 MongoDB"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>在Ubuntu上安装MongoDB | Zong's Blog</title>
+<title>在 Ubuntu 上安装 MongoDB | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">1. 简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%AE%89%E8%A3%85MongoDB"><span class="nav-number">2.</span> <span class="nav-text">2. 安装MongoDB</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%AF%BC%E5%85%A5%E5%8C%85%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E4%BD%BF%E7%94%A8%E7%9A%84%E5%85%AC%E9%92%A5"><span class="nav-number">2.1.</span> <span class="nav-text">第一步 导入包管理系统使用的公钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E5%88%9B%E5%BB%BAlist%E6%96%87%E4%BB%B6"><span class="nav-number">2.2.</span> <span class="nav-text">第二步 创建list文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-reload%E6%9C%AC%E5%9C%B0%E5%8C%85%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="nav-number">2.3.</span> <span class="nav-text">第三步 reload本地包数据库</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5-%E5%AE%89%E8%A3%85MongoDB%E5%8C%85"><span class="nav-number">2.4.</span> <span class="nav-text">第四步 安装MongoDB包</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E8%BF%90%E8%A1%8CMongoDB"><span class="nav-number">3.</span> <span class="nav-text">3. 运行MongoDB</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E8%BF%90%E8%A1%8CMongoDB"><span class="nav-number">3.1.</span> <span class="nav-text">第一步 运行MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E9%AA%8C%E8%AF%81MongoDB%E5%BC%80%E5%90%AF%E6%88%90%E5%8A%9F"><span class="nav-number">3.2.</span> <span class="nav-text">第二步 验证MongoDB开启成功</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E5%81%9C%E6%AD%A2MongoDB"><span class="nav-number">3.3.</span> <span class="nav-text">第三步 停止MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5-%E9%87%8D%E5%90%AFMongoDB"><span class="nav-number">3.4.</span> <span class="nav-text">第四步 重启MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5-%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8MongoDB"><span class="nav-number">3.5.</span> <span class="nav-text">第五步 开始使用MongoDB</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%8D%B8%E8%BD%BDMongoDB"><span class="nav-number">4.</span> <span class="nav-text">4. 卸载MongoDB</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%81%9C%E6%AD%A2MongoDB%E6%9C%8D%E5%8A%A1"><span class="nav-number">4.1.</span> <span class="nav-text">第一步 停止MongoDB服务</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E7%A7%BB%E9%99%A4%E5%8C%85"><span class="nav-number">4.2.</span> <span class="nav-text">第二步 移除包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E5%88%A0%E9%99%A4%E6%95%B0%E6%8D%AE"><span class="nav-number">4.3.</span> <span class="nav-text">第三步 删除数据</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E7%AE%80%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">1. 简介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%AE%89%E8%A3%85MongoDB"><span class="nav-number">2.</span> <span class="nav-text">2. 安装 MongoDB</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%AF%BC%E5%85%A5%E5%8C%85%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E4%BD%BF%E7%94%A8%E7%9A%84%E5%85%AC%E9%92%A5"><span class="nav-number">2.1.</span> <span class="nav-text">第一步 导入包管理系统使用的公钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E5%88%9B%E5%BB%BAlist%E6%96%87%E4%BB%B6"><span class="nav-number">2.2.</span> <span class="nav-text">第二步 创建 list 文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-reload%E6%9C%AC%E5%9C%B0%E5%8C%85%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="nav-number">2.3.</span> <span class="nav-text">第三步 reload 本地包数据库</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5-%E5%AE%89%E8%A3%85MongoDB%E5%8C%85"><span class="nav-number">2.4.</span> <span class="nav-text">第四步 安装 MongoDB 包</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E8%BF%90%E8%A1%8CMongoDB"><span class="nav-number">3.</span> <span class="nav-text">3. 运行 MongoDB</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E8%BF%90%E8%A1%8CMongoDB"><span class="nav-number">3.1.</span> <span class="nav-text">第一步 运行 MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E9%AA%8C%E8%AF%81MongoDB%E5%BC%80%E5%90%AF%E6%88%90%E5%8A%9F"><span class="nav-number">3.2.</span> <span class="nav-text">第二步 验证 MongoDB 开启成功</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E5%81%9C%E6%AD%A2MongoDB"><span class="nav-number">3.3.</span> <span class="nav-text">第三步 停止 MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5-%E9%87%8D%E5%90%AFMongoDB"><span class="nav-number">3.4.</span> <span class="nav-text">第四步 重启 MongoDB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5-%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8MongoDB"><span class="nav-number">3.5.</span> <span class="nav-text">第五步 开始使用 MongoDB</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%8D%B8%E8%BD%BDMongoDB"><span class="nav-number">4.</span> <span class="nav-text">4. 卸载 MongoDB</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%81%9C%E6%AD%A2MongoDB%E6%9C%8D%E5%8A%A1"><span class="nav-number">4.1.</span> <span class="nav-text">第一步 停止 MongoDB 服务</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E7%A7%BB%E9%99%A4%E5%8C%85"><span class="nav-number">4.2.</span> <span class="nav-text">第二步 移除包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-%E5%88%A0%E9%99%A4%E6%95%B0%E6%8D%AE"><span class="nav-number">4.3.</span> <span class="nav-text">第三步 删除数据</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/MongoDB%E5%89%AF%E6%9C%AC%E9%9B%86%E6%90%AD%E5%BB%BA/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 副本集搭建
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      在 Windows 上安装 MongoDB
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/MongoDB%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 权威指南
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/mongodb%E8%AE%A4%E8%AF%81/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 认证
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 基本操作
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="在Ubuntu上安装MongoDB | Zong's Blog">
+      <meta itemprop="name" content="在 Ubuntu 上安装 MongoDB | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          在Ubuntu上安装MongoDB
+          在 Ubuntu 上安装 MongoDB
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>351</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,34 +336,34 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="1-简介"><a href="#1-简介" class="headerlink" title="1. 简介"></a>1. 简介</h2><p>可以使用<code>.deb</code>包安装MongoDB社区版，也可以使用Ubuntu自己的MongoDB包。当然官方的MongoDB包会比较新。</p>
+    <div class="post-body" itemprop="articleBody"><h2 id="1-简介"><a href="#1-简介" class="headerlink" title="1. 简介"></a>1. 简介</h2><p>可以使用<code>.deb</code>包安装 MongoDB 社区版，也可以使用 Ubuntu 自己的 MongoDB 包。当然官方的 MongoDB 包会比较新。</p>
 <p><code>mongodb-org-server</code>包提供了初始化脚本，使用<code>/etc/mongod.conf</code>配置文件启动<code>mongod</code>。</p>
 <p>包提供的默认<code>/etc/mongod.conf</code>配置文件把<code>bind_ip</code>设置为<code>127.0.0.1</code>。</p>
-<h2 id="2-安装MongoDB"><a href="#2-安装MongoDB" class="headerlink" title="2. 安装MongoDB"></a>2. 安装MongoDB</h2><h3 id="第一步-导入包管理系统使用的公钥"><a href="#第一步-导入包管理系统使用的公钥" class="headerlink" title="第一步 导入包管理系统使用的公钥"></a>第一步 导入包管理系统使用的公钥</h3><p>Ubuntu包管理工具（如dpkg或apt）使用GPG key保证了包的一致性和可靠性。使用如下命令导入GPG key：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6</span><br></pre></td></tr></table></figure>
+<h2 id="2-安装MongoDB"><a href="#2-安装MongoDB" class="headerlink" title="2. 安装MongoDB"></a>2. 安装 MongoDB</h2><h3 id="第一步-导入包管理系统使用的公钥"><a href="#第一步-导入包管理系统使用的公钥" class="headerlink" title="第一步 导入包管理系统使用的公钥"></a>第一步 导入包管理系统使用的公钥</h3><p>Ubuntu 包管理工具（如 dpkg 或 apt）使用 GPG key 保证了包的一致性和可靠性。使用如下命令导入 GPG key：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第二步-创建list文件"><a href="#第二步-创建list文件" class="headerlink" title="第二步 创建list文件"></a>第二步 创建list文件</h3><p>创建<code>/etc/apt/sources.list.d/mongodb-org-3.4.list</code>list文件</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">echo &quot;deb [ arch=amd64,arm64 ] http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.4 multiverse&quot; | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list</span><br></pre></td></tr></table></figure>
+<h3 id="第二步-创建list文件"><a href="#第二步-创建list文件" class="headerlink" title="第二步 创建list文件"></a>第二步 创建 list 文件</h3><p>创建<code>/etc/apt/sources.list.d/mongodb-org-3.4.list</code> list 文件</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">echo "deb [ arch=amd64,arm64 ] http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.4.list</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第三步-reload本地包数据库"><a href="#第三步-reload本地包数据库" class="headerlink" title="第三步 reload本地包数据库"></a>第三步 reload本地包数据库</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get update</span><br></pre></td></tr></table></figure>
+<h3 id="第三步-reload本地包数据库"><a href="#第三步-reload本地包数据库" class="headerlink" title="第三步 reload本地包数据库"></a>第三步 reload 本地包数据库</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get update</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第四步-安装MongoDB包"><a href="#第四步-安装MongoDB包" class="headerlink" title="第四步 安装MongoDB包"></a>第四步 安装MongoDB包</h3><p>安装最新稳定版MongoDB</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get install -y mongodb-org</span><br></pre></td></tr></table></figure>
+<h3 id="第四步-安装MongoDB包"><a href="#第四步-安装MongoDB包" class="headerlink" title="第四步 安装MongoDB包"></a>第四步 安装 MongoDB 包</h3><p>安装最新稳定版 MongoDB</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get install -y mongodb-org</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="3-运行MongoDB"><a href="#3-运行MongoDB" class="headerlink" title="3. 运行MongoDB"></a>3. 运行MongoDB</h2><p>MongoDB默认把数据存储在<code>/var/lib/mongodb</code>，把日志文件存储在<code>/var/log/mongodb</code>。也可以在<code>/etc/mongod.conf</code>文件中指定日志和数据文件。</p>
-<h3 id="第一步-运行MongoDB"><a href="#第一步-运行MongoDB" class="headerlink" title="第一步 运行MongoDB"></a>第一步 运行MongoDB</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod start</span><br></pre></td></tr></table></figure>
+<h2 id="3-运行MongoDB"><a href="#3-运行MongoDB" class="headerlink" title="3. 运行MongoDB"></a>3. 运行 MongoDB</h2><p>MongoDB 默认把数据存储在<code>/var/lib/mongodb</code>，把日志文件存储在<code>/var/log/mongodb</code>。也可以在<code>/etc/mongod.conf</code>文件中指定日志和数据文件。</p>
+<h3 id="第一步-运行MongoDB"><a href="#第一步-运行MongoDB" class="headerlink" title="第一步 运行MongoDB"></a>第一步 运行 MongoDB</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod start</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第二步-验证MongoDB开启成功"><a href="#第二步-验证MongoDB开启成功" class="headerlink" title="第二步 验证MongoDB开启成功"></a>第二步 验证MongoDB开启成功</h3><p>检查<code>/var/log/mongodb/mongod.log</code>日志验证mongod是否启动成功<br><code>[initandlisten] waiting for connections on port &lt;port&gt;</code><br><code>&lt;port&gt;</code>是在<code>/etc/mongod.conf</code>中配置的端口号，默认为27017。</p>
-<h3 id="第三步-停止MongoDB"><a href="#第三步-停止MongoDB" class="headerlink" title="第三步 停止MongoDB"></a>第三步 停止MongoDB</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod stop</span><br></pre></td></tr></table></figure>
+<h3 id="第二步-验证MongoDB开启成功"><a href="#第二步-验证MongoDB开启成功" class="headerlink" title="第二步 验证MongoDB开启成功"></a>第二步 验证 MongoDB 开启成功</h3><p>检查<code>/var/log/mongodb/mongod.log</code>日志验证 mongod 是否启动成功<br><code>[initandlisten] waiting for connections on port &lt;port&gt;</code><br><code>&lt;port&gt;</code>是在<code>/etc/mongod.conf</code>中配置的端口号，默认为 27017。</p>
+<h3 id="第三步-停止MongoDB"><a href="#第三步-停止MongoDB" class="headerlink" title="第三步 停止MongoDB"></a>第三步 停止 MongoDB</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod stop</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第四步-重启MongoDB"><a href="#第四步-重启MongoDB" class="headerlink" title="第四步 重启MongoDB"></a>第四步 重启MongoDB</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod restart</span><br></pre></td></tr></table></figure>
+<h3 id="第四步-重启MongoDB"><a href="#第四步-重启MongoDB" class="headerlink" title="第四步 重启MongoDB"></a>第四步 重启 MongoDB</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod restart</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第五步-开始使用MongoDB"><a href="#第五步-开始使用MongoDB" class="headerlink" title="第五步 开始使用MongoDB"></a>第五步 开始使用MongoDB</h3><h2 id="4-卸载MongoDB"><a href="#4-卸载MongoDB" class="headerlink" title="4. 卸载MongoDB"></a>4. 卸载MongoDB</h2><p>为了完全删除MongoDB，必须删除MongoDB应用，配置文件以及数据和日志文件。</p>
-<h3 id="第一步-停止MongoDB服务"><a href="#第一步-停止MongoDB服务" class="headerlink" title="第一步 停止MongoDB服务"></a>第一步 停止MongoDB服务</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod stop</span><br></pre></td></tr></table></figure>
+<h3 id="第五步-开始使用MongoDB"><a href="#第五步-开始使用MongoDB" class="headerlink" title="第五步 开始使用MongoDB"></a>第五步 开始使用 MongoDB</h3><h2 id="4-卸载MongoDB"><a href="#4-卸载MongoDB" class="headerlink" title="4. 卸载MongoDB"></a>4. 卸载 MongoDB</h2><p>为了完全删除 MongoDB，必须删除 MongoDB 应用，配置文件以及数据和日志文件。</p>
+<h3 id="第一步-停止MongoDB服务"><a href="#第一步-停止MongoDB服务" class="headerlink" title="第一步 停止MongoDB服务"></a>第一步 停止 MongoDB 服务</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo service mongod stop</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第二步-移除包"><a href="#第二步-移除包" class="headerlink" title="第二步 移除包"></a>第二步 移除包</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get perge mongodb-org*</span><br></pre></td></tr></table></figure>
+<h3 id="第二步-移除包"><a href="#第二步-移除包" class="headerlink" title="第二步 移除包"></a>第二步 移除包</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get perge mongodb-org*</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="第三步-删除数据"><a href="#第三步-删除数据" class="headerlink" title="第三步 删除数据"></a>第三步 删除数据</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo rm -r /var/log/mongodb</span><br><span class="line">sudo rm -r /var/lib/mongodb</span><br></pre></td></tr></table></figure>
+<h3 id="第三步-删除数据"><a href="#第三步-删除数据" class="headerlink" title="第三步 删除数据"></a>第三步 删除数据</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo rm -r /var/log/mongodb</span><br><span class="line">sudo rm -r /var/lib/mongodb</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -309,13 +377,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="prev" title="在Windows上安装MongoDB">
-                  <i class="fa fa-angle-left"></i> 在Windows上安装MongoDB
+                <a href="/2019/04/21/Spring/CrudRepository%20JpaRepository%20PagingAndSortingRepository%E4%B9%8B%E9%97%B4%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="prev" title="CrudRepository JpaRepository PagingAndSortingRepository 之间的区别">
+                  <i class="fa fa-angle-left"></i> CrudRepository JpaRepository PagingAndSortingRepository 之间的区别
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/" rel="next" title="Spring Data MongoDB：使用GridFS保存二进制文件">
-                  Spring Data MongoDB：使用GridFS保存二进制文件 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/" rel="next" title="删除集合中的_class 列">
+                  删除集合中的_class 列 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -343,6 +411,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -377,6 +459,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

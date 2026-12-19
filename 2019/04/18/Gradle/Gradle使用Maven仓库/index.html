@@ -17,15 +17,16 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="找到maven仓库的位置并复制路径E:\repository。  配置环境变量GRADLE_USER_HOME，将上面的E:\repository配置进去。  重启idea验证是否生效。可以看到Gradle模块的Service directory path变成了我们设置的GRADLE_USER_H…">
+    <meta name="description" content="找到 maven 仓库的位置并复制路径E:\repository。  配置环境变量GRADLE_USER_HOME，将上面的E:\repository配置进去。  重启 idea 验证是否生效。可以看到 Gradle 模块的Service directory path变成了我们设置的GRADLE_…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Gradle使用Maven仓库">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/index.html">
+<meta property="og:title" content="Gradle 使用 Maven 仓库">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="找到maven仓库的位置并复制路径E:\repository。  配置环境变量GRADLE_USER_HOME，将上面的E:\repository配置进去。  重启idea验证是否生效。可以看到Gradle模块的Service directory path变成了我们设置的GRADLE_USER_H…">
+<meta property="og:description" content="找到 maven 仓库的位置并复制路径E:\repository。  配置环境变量GRADLE_USER_HOME，将上面的E:\repository配置进去。  重启 idea 验证是否生效。可以看到 Gradle 模块的Service directory path变成了我们设置的GRADLE_…">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-0499af45d4755a24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-527c40a6998faee2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
@@ -34,17 +35,18 @@
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.814Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://upload-images.jianshu.io/upload_images/292448-0499af45d4755a24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/","path":"2019/04/18/Gradle/Gradle使用Maven仓库/","title":"Gradle使用Maven仓库"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/","path":"2019/04/18/Gradle/Gradle使用Maven仓库/","title":"Gradle 使用 Maven 仓库"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Gradle使用Maven仓库 | Zong's Blog</title>
+<title>Gradle 使用 Maven 仓库 | Zong's Blog</title>
   
 
 
@@ -55,6 +57,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -63,6 +66,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -76,6 +80,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -164,7 +169,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -185,6 +190,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -192,6 +200,37 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2021/02/02/IDE/eclipse/eclipse%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E8%87%B3GitHub/" rel="bookmark">
+        <time class="popular-posts-time">2021-02-02</time>
+        <br>
+      eclipse 提交代码至 GitHub
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2020/12/31/IDE/IDEA/%E5%9C%A8IntelliJ%E4%B8%8A%E6%93%8D%E4%BD%9CGitHub/" rel="bookmark">
+        <time class="popular-posts-time">2020-12-31</time>
+        <br>
+      在 IntelliJ 上操作 GitHub
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      Spring Boot 实战
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -208,7 +247,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Gradle/Gradle%E4%BD%BF%E7%94%A8Maven%E4%BB%93%E5%BA%93/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -217,16 +256,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Gradle使用Maven仓库 | Zong's Blog">
+      <meta itemprop="name" content="Gradle 使用 Maven 仓库 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Gradle使用Maven仓库
+          Gradle 使用 Maven 仓库
         </h1>
 
         <div class="post-meta-container">
@@ -264,6 +303,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>132</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -273,17 +327,17 @@
     
     
     <div class="post-body" itemprop="articleBody"><ol>
-<li><p>找到maven仓库的位置并复制路径<code>E:\repository</code>。<br><img src="https://upload-images.jianshu.io/upload_images/292448-0499af45d4755a24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="maven仓库地址"></p>
+<li><p>找到 maven 仓库的位置并复制路径<code>E:\repository</code>。<br><img src="https://upload-images.jianshu.io/upload_images/292448-0499af45d4755a24.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="maven仓库地址" loading="lazy"></p>
 </li>
-<li><p>配置环境变量<code>GRADLE_USER_HOME</code>，将上面的<code>E:\repository</code>配置进去。<br><img src="https://upload-images.jianshu.io/upload_images/292448-527c40a6998faee2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="GRADLE_USER_HOME"></p>
+<li><p>配置环境变量<code>GRADLE_USER_HOME</code>，将上面的<code>E:\repository</code>配置进去。<br><img src="https://upload-images.jianshu.io/upload_images/292448-527c40a6998faee2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="GRADLE_USER_HOME" loading="lazy"></p>
 </li>
-<li><p>重启idea验证是否生效。可以看到Gradle模块的<code>Service directory path</code>变成了我们设置的<code>GRADLE_USER_HOME</code>环境变量的位置，说明gradle用maven的仓库生效了。<br><img src="https://upload-images.jianshu.io/upload_images/292448-5a0cbca8f75c5155.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Gradle路径"></p>
+<li><p>重启 idea 验证是否生效。可以看到 Gradle 模块的<code>Service directory path</code>变成了我们设置的<code>GRADLE_USER_HOME</code>环境变量的位置，说明 gradle 用 maven 的仓库生效了。<br><img src="https://upload-images.jianshu.io/upload_images/292448-5a0cbca8f75c5155.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Gradle路径" loading="lazy"></p>
 </li>
-<li><p>配置gradle工程文件加载jar包仓库的优先级，让其先从本地仓库找，如果找不到，再从中央仓库下载。</p>
+<li><p>配置 gradle 工程文件加载 jar 包仓库的优先级，让其先从本地仓库找，如果找不到，再从中央仓库下载。</p>
 </li>
 </ol>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">repositories &#123;</span><br><span class="line">    /**</span><br><span class="line">     * 先让gradle从本地仓库找,找不到再从下面的mavenCentral()中央仓库去找jar包</span><br><span class="line">     */</span><br><span class="line">    mavenLocal()</span><br><span class="line">    mavenCentral()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-4077d3f60f28b985.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="mavenLocal"></p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">repositories {</span><br><span class="line">    /**</span><br><span class="line">     * 先让gradle从本地仓库找,找不到再从下面的mavenCentral()中央仓库去找jar包</span><br><span class="line">     */</span><br><span class="line">    mavenLocal()</span><br><span class="line">    mavenCentral()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-4077d3f60f28b985.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="mavenLocal" loading="lazy"></p>
 
     </div>
 
@@ -302,8 +356,8 @@
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/18/Elasticsearch/ElasticSearch%E5%85%A5%E9%97%A8/" rel="next" title="ElasticSearch入门">
-                  ElasticSearch入门 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/Docker/Docker%E5%85%A5%E9%97%A8%E5%AE%9E%E6%88%98/" rel="next" title="Docker 入门实战">
+                  Docker 入门实战 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -331,6 +385,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -365,6 +433,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

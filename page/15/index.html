@@ -17,19 +17,23 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta property="og:type" content="website">
+    <meta name="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Zong&#39;s Blog">
-<meta property="og:url" content="http://yoursite.com/page/15/index.html">
+<meta property="og:url" content="https://zkzong.github.io/page/15/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
+<meta property="og:description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/page/15/">
+<link rel="canonical" href="https://zkzong.github.io/page/15/">
 
 
 <script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":true,"isPost":false,"lang":"zh-CN","comments":"","permalink":"","path":"page/15/index.html","title":""}</script>
@@ -46,6 +50,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -54,6 +59,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -67,6 +73,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -155,7 +162,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -175,6 +182,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -198,7 +208,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/Java%20equals()%E5%92%8ChashCode()/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -207,7 +217,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -216,7 +226,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/" class="post-title-link" itemprop="url">Class.forName()与ClassLoader.loadClass()的区别</a>
+          <a href="/2019/04/18/Java/Java%20equals()%E5%92%8ChashCode()/" class="post-title-link" itemprop="url">Java equals () 和 hashCode ()</a>
         </h2>
 
         <div class="post-meta-container">
@@ -247,102 +257,21 @@
     </span>
 
   
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>1. Java类装载过程
-装载：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成Java.lang.class对象； 
-链接：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的； 
-
-校验：检查导入类或接口的二进制数据的正确性；（文件格式验证，元数…</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/Java%20equals()%E5%92%8ChashCode()/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Zong">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | Zong's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/Java%20equals()%E5%92%8ChashCode()/" class="post-title-link" itemprop="url">Java equals()和hashCode()</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
       <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
+        <i class="far fa-file-lines"></i>
       </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2019-04-18 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-18T00:00:00+08:00">2019-04-18</time>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>6</span>
     </span>
-    <span class="post-meta-item">
+    <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
+        <i class="far fa-clock"></i>
       </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
     </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Java/" itemprop="url" rel="index"><span itemprop="name">Java</span></a>
-        </span>
-    </span>
-
-  
 </div>
 
         </div>
@@ -386,7 +315,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/BeanUtils.copyProperties()%E4%BD%BF%E7%94%A8/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/BeanUtils.copyProperties()%E4%BD%BF%E7%94%A8/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -395,7 +324,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -404,7 +333,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/BeanUtils.copyProperties()%E4%BD%BF%E7%94%A8/" class="post-title-link" itemprop="url">BeanUtils.copyProperties()使用</a>
+          <a href="/2019/04/18/Java/BeanUtils.copyProperties()%E4%BD%BF%E7%94%A8/" class="post-title-link" itemprop="url">BeanUtils.copyProperties() 使用</a>
         </h2>
 
         <div class="post-meta-container">
@@ -435,6 +364,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>158</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -444,8 +388,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>大部分Java程序员应该都用过BeanUtils.copyProperties()，起作用就是把两个对象中相同字段进行赋值。
-123Person p1 &#x3D; new Person(&quot;zong&quot;, 30);Person p2 &#x3D; new Person();BeanUtils.cop…</p>
+          <p>大部分 Java 程序员应该都用过 BeanUtils.copyProperties()，起作用就是把两个对象中相同字段进行赋值。
+123Person p1 &#x3D; new Person(&quot;zong&quot;, 30);Person p2 &#x3D; new Person();BeanUtils.copyProper…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/04/18/Java/BeanUtils.copyProperties()%E4%BD%BF%E7%94%A8/#more" rel="contents">
@@ -479,7 +423,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/JUnit/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -488,7 +432,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -497,7 +441,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/JUnit/" class="post-title-link" itemprop="url">Junit</a>
+          <a href="/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/" class="post-title-link" itemprop="url">Class.forName() 与 ClassLoader.loadClass() 的区别</a>
         </h2>
 
         <div class="post-meta-container">
@@ -528,6 +472,21 @@
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>445</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -537,18 +496,14 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>测试方法必须使用@Test修饰
-测试方法必须使用public void修饰
-新建test源代码目录来存放测试代码
-测试类的包名应该和被测试类的报名保持一致
-测试单元中的每个方法必须可以独立测试，测试方法之间不能有任何依赖
-测试类一般使用Test作为后缀
-测试方法一般使用test作为前缀
+          <p>1. Java 类装载过程
+装载：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成 Java.lang.class 对象； 
+链接：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的； 
 
-JUni…</p>
+校验：检查导入类或接口的二进制数据的正确性；（文件格式验证…</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2019/04/18/Java/JUnit/#more" rel="contents">
+              <a class="btn" href="/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -579,7 +534,7 @@ JUni…</p>
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -588,7 +543,7 @@ JUni…</p>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -597,7 +552,7 @@ JUni…</p>
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/" class="post-title-link" itemprop="url">Java加密与解密的艺术</a>
+          <a href="/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/" class="post-title-link" itemprop="url">Java 加密与解密的艺术</a>
         </h2>
 
         <div class="post-meta-container">
@@ -628,6 +583,21 @@ JUni…</p>
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>346</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -637,7 +607,7 @@ JUni…</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>Url Base64算法主要是替换了Base64字符映射表中的第62和63个字符，也就是将“+”和“&#x2F;”符号替换成了“-”和“_”符号。但对于补位符“&#x3D;”，一种建议是使用“”符号，另一种建议是使用“.”符号。其中，由于“”符号与文件系统冲突，不建议使用；而对于“.”符号，如果出…</p>
+          <p>Url Base64 算法主要是替换了 Base64 字符映射表中的第 62 和 63 个字符，也就是将 “+” 和 “&#x2F;” 符号替换成了 “-” 和 “_” 符号。但对于补位符 “&#x3D;”，一种建议是使用 “” 符号，另一种建议是使用 “.” 符号。其中，由于 “” 符号与文件系统冲突，不建议使用；…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/#more" rel="contents">
@@ -671,7 +641,7 @@ JUni…</p>
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/String/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/String/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -680,7 +650,7 @@ JUni…</p>
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -720,6 +690,21 @@ JUni…</p>
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>30</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -764,7 +749,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/equals%E5%92%8C==%E7%9A%84%E5%8C%BA%E5%88%AB%E5%B0%8F%E7%BB%93/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/static/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -773,7 +758,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -782,7 +767,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/equals%E5%92%8C==%E7%9A%84%E5%8C%BA%E5%88%AB%E5%B0%8F%E7%BB%93/" class="post-title-link" itemprop="url">equals和==的区别小结</a>
+          <a href="/2019/04/18/Java/static/" class="post-title-link" itemprop="url">static</a>
         </h2>
 
         <div class="post-meta-container">
@@ -813,6 +798,21 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -822,10 +822,118 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>&#x3D;&#x3D;&#x3D;&#x3D;比较的是变量(栈)内存中存放的对象的(堆)内存地址，用来判断两个对象的地址是否相同，即是否是指相同一个对象。比较的是真正意义上的指针操作。
+          <p>1234567891011121314151617181920212223242526public class StaticSuper {&nbsp; &nbsp; static {&nbsp; &nbsp; &nbsp; &nbsp; System.out.println(&quot;super stat…</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2019/04/18/Java/static/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/equals%E5%92%8C==%E7%9A%84%E5%8C%BA%E5%88%AB%E5%B0%8F%E7%BB%93/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Zong">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Zong's Blog">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | Zong's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2019/04/18/Java/equals%E5%92%8C==%E7%9A%84%E5%8C%BA%E5%88%AB%E5%B0%8F%E7%BB%93/" class="post-title-link" itemprop="url">equals 和 == 的区别小结</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2019-04-18 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-18T00:00:00+08:00">2019-04-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Java/" itemprop="url" rel="index"><span itemprop="name">Java</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>918</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>3 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>&#x3D;&#x3D;&#x3D;&#x3D; 比较的是变量 (栈) 内存中存放的对象的 (堆) 内存地址，用来判断两个对象的地址是否相同，即是否是指相同一个对象。比较的是真正意义上的指针操作。
 
 比较的是操作符两端的操作数是否是同一个对象。
-两边的操作数必须是同一类型的（可以是父子类之间）才能编译通过。…</p>
+两边的操作数必须是同一类型的（可以是父子类之间）才能编译通过。
+比较的是地址，如果是具体的阿…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/04/18/Java/equals%E5%92%8C==%E7%9A%84%E5%8C%BA%E5%88%AB%E5%B0%8F%E7%BB%93/#more" rel="contents">
@@ -859,7 +967,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/%E4%BD%BF%E7%94%A8pom%E6%96%87%E4%BB%B6%E6%8C%87%E5%AE%9AJDK%E7%BC%96%E8%AF%91%E7%89%88%E6%9C%AC/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/JUnit/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -868,7 +976,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -877,7 +985,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/%E4%BD%BF%E7%94%A8pom%E6%96%87%E4%BB%B6%E6%8C%87%E5%AE%9AJDK%E7%BC%96%E8%AF%91%E7%89%88%E6%9C%AC/" class="post-title-link" itemprop="url">使用pom文件指定JDK编译版本</a>
+          <a href="/2019/04/18/Java/JUnit/" class="post-title-link" itemprop="url">Junit</a>
         </h2>
 
         <div class="post-meta-container">
@@ -908,6 +1016,21 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>227</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -917,13 +1040,16 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>maven项目会用maven-compiler-plugin默认的JDK版本来进行编译，如果不指明版本就容易出现版本不匹配的问题，可能导致编译不通过的问题。
-解决办法：在pom文件中配置maven-compiler-plugin插件。
-有两种方式：方式一：properties标签添加：
-12&amp;lt…</p>
+          <p>测试方法必须使用 @Test 修饰
+测试方法必须使用 public void 修饰
+新建 test 源代码目录来存放测试代码
+测试类的包名应该和被测试类的报名保持一致
+测试单元中的每个方法必须可以独立测试，测试方法之间不能有任何依赖
+测试类一般使用 Test 作为后缀
+测试方法一般使用 test …</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2019/04/18/Java/%E4%BD%BF%E7%94%A8pom%E6%96%87%E4%BB%B6%E6%8C%87%E5%AE%9AJDK%E7%BC%96%E8%AF%91%E7%89%88%E6%9C%AC/#more" rel="contents">
+              <a class="btn" href="/2019/04/18/Java/JUnit/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -954,7 +1080,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/%E6%B3%9B%E5%9E%8B/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -963,7 +1089,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -972,7 +1098,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2019/04/18/Java/%E6%B3%9B%E5%9E%8B/" class="post-title-link" itemprop="url">泛型</a>
+          <a href="/2019/04/18/Java/%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/" class="post-title-link" itemprop="url">基础数据类型</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1003,6 +1129,21 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>234</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -1012,10 +1153,11 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>当使用泛型类时，必须在创建对象的时候指定类型参数的值，而使用泛型方法的时候，通常不必指明参数类型。</p>
+          <p>注意，Integer、Short、Byte、Character、Long 这几个类的 valueOf 方法的实现是类似的（[-128, 127] 之间使用 &#x3D;&#x3D; 为 true）。Double、Float 的 valueOf 方法的实现是类似的。
+1234567891011121314151617p…</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2019/04/18/Java/%E6%B3%9B%E5%9E%8B/#more" rel="contents">
+              <a class="btn" href="/2019/04/18/Java/%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -1046,7 +1188,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/%E5%8F%8D%E5%B0%84/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/%E5%8F%8D%E5%B0%84/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -1055,7 +1197,7 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -1095,6 +1237,21 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     </span>
 
   
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>342</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -1104,9 +1261,9 @@ http:&#x2F;&#x2F;www.cnblogs.com&#x2F;ydpvictor&#x2F;archive&#x2F;2012&#x2F;09&#
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>Class类提供了四个public方法，用于获取某个类的构造方法
-Constructor getConstructor(Class[] params) 根据构造函数的参数，返回一个具体的具有public属性的构造函数
-Constructor getConstructors() 返回所有具有publ…</p>
+          <p>Class 类提供了四个 public 方法，用于获取某个类的构造方法
+Constructor getConstructor (Class [] params) 根据构造函数的参数，返回一个具体的具有 public 属性的构造函数
+Constructor getConstructors () 返回…</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2019/04/18/Java/%E5%8F%8D%E5%B0%84/#more" rel="contents">
@@ -1150,6 +1307,20 @@ Constructor getConstructors() 返回所有具有publ…</p>
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -1184,6 +1355,7 @@ Constructor getConstructors() 返回所有具有publ…</p>
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

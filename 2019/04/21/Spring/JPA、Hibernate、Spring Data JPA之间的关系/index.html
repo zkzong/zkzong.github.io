@@ -17,32 +17,34 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="什么是JPA？ 全称Java Persistence API，可以通过注解或者XML描述【对象-关系表】之间的映射关系，并将实体对象持久化到数据库中。 为我们提供了： 1）**ORM映射元数据：**JPA支持XML和注解两种元数据的形式，元数据描述对象和表之间的映射关系，框架据此将实体对象持久化到…">
+    <meta name="description" content="什么是 JPA？ 全称 Java Persistence API，可以通过注解或者 XML 描述【对象 - 关系表】之间的映射关系，并将实体对象持久化到数据库中。 为我们提供了： 1）**ORM 映射元数据：**JPA 支持 XML 和注解两种元数据的形式，元数据描述对象和表之间的映射关系，框架据…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="JPA、Hibernate、Spring Data JPA之间的关系">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/index.html">
+<meta property="og:title" content="JPA、Hibernate、Spring Data JPA 之间的关系">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="什么是JPA？ 全称Java Persistence API，可以通过注解或者XML描述【对象-关系表】之间的映射关系，并将实体对象持久化到数据库中。 为我们提供了： 1）**ORM映射元数据：**JPA支持XML和注解两种元数据的形式，元数据描述对象和表之间的映射关系，框架据此将实体对象持久化到…">
+<meta property="og:description" content="什么是 JPA？ 全称 Java Persistence API，可以通过注解或者 XML 描述【对象 - 关系表】之间的映射关系，并将实体对象持久化到数据库中。 为我们提供了： 1）**ORM 映射元数据：**JPA 支持 XML 和注解两种元数据的形式，元数据描述对象和表之间的映射关系，框架据…">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-feea516e5970b6d6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-abf082949a72c72a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.838Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://upload-images.jianshu.io/upload_images/292448-feea516e5970b6d6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/","path":"2019/04/21/Spring/JPA、Hibernate、Spring Data JPA之间的关系/","title":"JPA、Hibernate、Spring Data JPA之间的关系"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/","path":"2019/04/21/Spring/JPA、Hibernate、Spring Data JPA之间的关系/","title":"JPA、Hibernate、Spring Data JPA 之间的关系"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>JPA、Hibernate、Spring Data JPA之间的关系 | Zong's Blog</title>
+<title>JPA、Hibernate、Spring Data JPA 之间的关系 | Zong's Blog</title>
   
 
 
@@ -53,6 +55,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -61,6 +64,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -74,6 +78,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -162,7 +167,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -183,6 +188,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -190,6 +198,37 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/MySQL/%E6%95%B0%E6%8D%AE%E5%BA%93SQL%E4%BC%98%E5%8C%96%E6%80%BB%E7%BB%93/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      数据库 SQL 优化总结
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      PageHelper
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      删除集合中的_class 列
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -206,7 +245,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -215,16 +254,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="JPA、Hibernate、Spring Data JPA之间的关系 | Zong's Blog">
+      <meta itemprop="name" content="JPA、Hibernate、Spring Data JPA 之间的关系 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          JPA、Hibernate、Spring Data JPA之间的关系
+          JPA、Hibernate、Spring Data JPA 之间的关系
         </h1>
 
         <div class="post-meta-container">
@@ -262,6 +301,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>672</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -270,47 +324,47 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong>什么是JPA？</strong></p>
-<p>全称Java Persistence API，可以通过注解或者XML描述【对象-关系表】之间的映射关系，并将实体对象持久化到数据库中。</p>
+    <div class="post-body" itemprop="articleBody"><p><strong>什么是 JPA？</strong></p>
+<p>全称 Java Persistence API，可以通过注解或者 XML 描述【对象 - 关系表】之间的映射关系，并将实体对象持久化到数据库中。</p>
 <p>为我们提供了：</p>
-<p>1）**ORM映射元数据：**JPA支持XML和注解两种元数据的形式，元数据描述对象和表之间的映射关系，框架据此将实体对象持久化到数据库表中；</p>
-<p>如：<strong>@Entity</strong>、<strong>@Table</strong>、<strong>@Column</strong>、<strong>@Transient</strong>等注解。</p>
-<p> 2）**JPA 的API：**用来操作实体对象，执行CRUD操作，框架在后台替我们完成所有的事情，开发者从繁琐的JDBC和SQL代码中解脱出来。</p>
+<p>1）**ORM 映射元数据：**JPA 支持 XML 和注解两种元数据的形式，元数据描述对象和表之间的映射关系，框架据此将实体对象持久化到数据库表中；</p>
+<p>如：<strong>@Entity</strong>、<strong>@Table</strong>、<strong>@Column</strong>、<strong>@Transient</strong> 等注解。</p>
+<p>&nbsp;2）**JPA 的 API：** 用来操作实体对象，执行 CRUD 操作，框架在后台替我们完成所有的事情，开发者从繁琐的 JDBC 和 SQL 代码中解脱出来。</p>
 <p>如：<strong>entityManager.merge(T t);</strong></p>
-<p> 3）**JPQL查询语言：**通过面向对象而非面向数据库的查询语言查询数据，避免程序的SQL语句紧密耦合。</p>
-<p>如：<strong>from Student s where s.name &#x3D; ?</strong></p>
+<p>&nbsp;3）**JPQL 查询语言：** 通过面向对象而非面向数据库的查询语言查询数据，避免程序的 SQL 语句紧密耦合。</p>
+<p>如：<strong>from Student s where s.name = ?</strong></p>
 <p>但是： </p>
-<p>JPA仅仅是一种规范，也就是说JPA仅仅定义了一些接口，而接口是需要实现才能工作的。所以底层需要某种实现，而Hibernate就是实现了JPA接口的ORM框架。</p>
+<p>JPA 仅仅是一种规范，也就是说 JPA 仅仅定义了一些接口，而接口是需要实现才能工作的。所以底层需要某种实现，而 Hibernate 就是实现了 JPA 接口的 ORM 框架。</p>
 <p>也就是说：</p>
-<p>JPA是一套ORM规范，Hibernate实现了JPA规范！如图：</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-feea516e5970b6d6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="JPA规范与ORM框架之间的关系"></p>
-<p><strong>什么是spring data jpa？</strong></p>
-<p>spirng data jpa是spring提供的一套简化JPA开发的框架，按照约定好的【方法命名规则】写dao层接口，就可以在不写接口实现的情况下，实现对数据库的访问和操作。同时提供了很多除了CRUD之外的功能，如分页、排序、复杂查询等等。</p>
+<p>JPA 是一套 ORM 规范，Hibernate 实现了 JPA 规范！如图：</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-feea516e5970b6d6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="JPA规范与ORM框架之间的关系" loading="lazy"></p>
+<p><strong>什么是 spring data jpa？</strong></p>
+<p>spirng data jpa 是 spring 提供的一套简化 JPA 开发的框架，按照约定好的【方法命名规则】写 dao 层接口，就可以在不写接口实现的情况下，实现对数据库的访问和操作。同时提供了很多除了 CRUD 之外的功能，如分页、排序、复杂查询等等。</p>
 <p>Spring Data JPA 可以理解为 JPA 规范的再次封装抽象，底层还是使用了 Hibernate 的 JPA 技术实现。如图：</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-abf082949a72c72a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="spring data jpa、jpa以及ORM框架之间的关系"></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-abf082949a72c72a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="spring data jpa、jpa以及ORM框架之间的关系" loading="lazy"></p>
 <p>接口约定命名规则：</p>
 <table>
 <thead>
 <tr>
 <th>关键字</th>
 <th>方法命名</th>
-<th>where条件</th>
+<th>where 条件</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>And</td>
 <td>findByLastnameAndFirstname</td>
-<td>… where x.lastname &#x3D; ?1 and x.firstname &#x3D; ?2</td>
+<td>… where x.lastname = ?1 and x.firstname = ?2</td>
 </tr>
 <tr>
 <td>Or</td>
 <td>findByLastnameOrFirstname</td>
-<td>… where x.lastname &#x3D; ?1 or x.firstname &#x3D; ?2</td>
+<td>… where x.lastname = ?1 or x.firstname = ?2</td>
 </tr>
 <tr>
 <td>Is,Equals</td>
 <td>findByFirstname,findByFirstnameIs,findByFirstnameEquals</td>
-<td>… where x.firstname &#x3D; ?1</td>
+<td>… where x.firstname = ?1</td>
 </tr>
 <tr>
 <td>Between</td>
@@ -325,7 +379,7 @@
 <tr>
 <td>LessThanEqual</td>
 <td>findByAgeLessThanEqual</td>
-<td>… where x.age &lt;&#x3D; ?1</td>
+<td>… where x.age &lt;= ?1</td>
 </tr>
 <tr>
 <td>GreaterThan</td>
@@ -335,7 +389,7 @@
 <tr>
 <td>GreaterThanEqual</td>
 <td>findByAgeGreaterThanEqual</td>
-<td>… where x.age &gt;&#x3D; ?1</td>
+<td>… where x.age &gt;= ?1</td>
 </tr>
 <tr>
 <td>After</td>
@@ -385,7 +439,7 @@
 <tr>
 <td>OrderBy</td>
 <td>findByAgeOrderByLastnameDesc</td>
-<td>… where x.age &#x3D; ?1 order by x.lastname desc</td>
+<td>… where x.age = ?1 order by x.lastname desc</td>
 </tr>
 <tr>
 <td>Not</td>
@@ -394,41 +448,41 @@
 </tr>
 <tr>
 <td>In</td>
-<td>findByAgeIn(Collection<Age> ages)</td>
+<td>findByAgeIn(Collection<age> ages)</age></td>
 <td>… where x.age in ?1</td>
 </tr>
 <tr>
 <td>NotIn</td>
-<td>findByAgeNotIn(Collection<Age> ages)</td>
+<td>findByAgeNotIn(Collection<age> ages)</age></td>
 <td>… where x.age not in ?1</td>
 </tr>
 <tr>
 <td>True</td>
 <td>findByActiveTrue()</td>
-<td>… where x.active &#x3D; true</td>
+<td>… where x.active = true</td>
 </tr>
 <tr>
 <td>False</td>
 <td>findByActiveFalse()</td>
-<td>… where x.active &#x3D; false</td>
+<td>… where x.active = false</td>
 </tr>
 <tr>
 <td>IgnoreCase</td>
 <td>findByFirstnameIgnoreCase</td>
-<td>… where UPPER(x.firstame) &#x3D; UPPER(?1)</td>
+<td>… where UPPER(x.firstame) = UPPER(?1)</td>
 </tr>
 </tbody></table>
 <p>实例：</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 遵循命名规范，执行多条件查询</span></span><br><span class="line"><span class="type">Standard</span> <span class="title function_">findByNameAndMaxLength</span><span class="params">(String name, Integer maxLength)</span>;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 遵循命名规范，执行多条件查询</span></span><br><span class="line"><span class="type">Standard</span> <span class="title function_">findByNameAndMaxLength</span><span class="params">(String name, Integer maxLength)</span>;</span><br></pre></td></tr></tbody></table></figure>
 
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 模糊查询</span></span><br><span class="line"><span class="type">Standard</span> <span class="title function_">findByNameLike</span><span class="params">(String name)</span>;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 模糊查询</span></span><br><span class="line"><span class="type">Standard</span> <span class="title function_">findByNameLike</span><span class="params">(String name)</span>;</span><br></pre></td></tr></tbody></table></figure>
 
-<p>spring boot集成spring data jpa只需两步：</p>
-<p>第一步：导入maven坐标</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-starter-data-jpa<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<p>spring boot 集成 spring data jpa 只需两步：</p>
+<p>第一步：导入 maven 坐标</p>
+<figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">	<span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-starter-data-jpa<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></tbody></table></figure>
 
-<p>第二步：yml配置文件中配置jpa信息</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">spring:</span><br><span class="line">    datasource:</span><br><span class="line">      driver-class-name: com.mysql.jdbc.Driver</span><br><span class="line">      url: jdbc:mysql://localhost:3306/test?useSSL=false&amp;characterEncoding=utf8</span><br><span class="line">      username: root</span><br><span class="line">      password: root</span><br><span class="line"></span><br><span class="line">    jpa:</span><br><span class="line">      database: mysql</span><br><span class="line">      show-sql: true</span><br><span class="line">      hibernate:</span><br><span class="line">        ddl-auto: update</span><br></pre></td></tr></table></figure>
+<p>第二步：yml 配置文件中配置 jpa 信息</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">spring:</span><br><span class="line">    datasource:</span><br><span class="line">      driver-class-name: com.mysql.jdbc.Driver</span><br><span class="line">      url: jdbc:mysql://localhost:3306/test?useSSL=false&amp;characterEncoding=utf8</span><br><span class="line">      username: root</span><br><span class="line">      password: root</span><br><span class="line"></span><br><span class="line">    jpa:</span><br><span class="line">      database: mysql</span><br><span class="line">      show-sql: true</span><br><span class="line">      hibernate:</span><br><span class="line">        ddl-auto: update</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -442,13 +496,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/Spring%20AOP/" rel="prev" title="Spring AOP">
-                  <i class="fa fa-angle-left"></i> Spring AOP
+                <a href="/2019/04/21/Spring/Spring%20Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/" rel="prev" title="Spring Bean 生命周期">
+                  <i class="fa fa-angle-left"></i> Spring Bean 生命周期
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/" rel="next" title="ModelAttribute注解的使用">
-                  ModelAttribute注解的使用 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/" rel="next" title="ModelAttribute 注解的使用">
+                  ModelAttribute 注解的使用 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -476,6 +530,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -510,6 +578,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

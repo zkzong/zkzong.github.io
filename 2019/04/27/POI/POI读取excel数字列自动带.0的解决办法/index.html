@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="最近做项目需要用POI读取excel的数据并处理，excel中有一列的整数，读取后值自动带.0。 解决办法有两种：  设置CellType 使用DataFormatter格式化  使用for循环遍历123456789for (int rowNum &#x3D; 1; rowNum &lt;&#x3D; lastRow…">
+    <meta name="description" content="最近做项目需要用 POI 读取 excel 的数据并处理，excel 中有一列的整数，读取后值自动带.0。 解决办法有两种：  设置 CellType 使用 DataFormatter 格式化  使用 for 循环遍历123456789for (int rowNum &#x3D; 1; rowNum &amp;lt…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="POI读取excel数字列自动带.0的解决办法">
-<meta property="og:url" content="http://yoursite.com/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/index.html">
+<meta property="og:title" content="POI 读取 excel 数字列自动带.0 的解决办法">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="最近做项目需要用POI读取excel的数据并处理，excel中有一列的整数，读取后值自动带.0。 解决办法有两种：  设置CellType 使用DataFormatter格式化  使用for循环遍历123456789for (int rowNum &#x3D; 1; rowNum &lt;&#x3D; lastRow…">
+<meta property="og:description" content="最近做项目需要用 POI 读取 excel 的数据并处理，excel 中有一列的整数，读取后值自动带.0。 解决办法有两种：  设置 CellType 使用 DataFormatter 格式化  使用 for 循环遍历123456789for (int rowNum &#x3D; 1; rowNum &amp;lt…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-26T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.831Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/","path":"2019/04/27/POI/POI读取excel数字列自动带.0的解决办法/","title":"POI读取excel数字列自动带.0的解决办法"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/","path":"2019/04/27/POI/POI读取excel数字列自动带.0的解决办法/","title":"POI 读取 excel 数字列自动带.0 的解决办法"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>POI读取excel数字列自动带.0的解决办法 | Zong's Blog</title>
+<title>POI 读取 excel 数字列自动带.0 的解决办法 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8for%E5%BE%AA%E7%8E%AF%E9%81%8D%E5%8E%86"><span class="nav-number">1.</span> <span class="nav-text">使用for循环遍历</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8foreach%E5%BE%AA%E7%8E%AF%E9%81%8D%E5%8E%86"><span class="nav-number">2.</span> <span class="nav-text">使用foreach循环遍历</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8for%E5%BE%AA%E7%8E%AF%E9%81%8D%E5%8E%86"><span class="nav-number">1.</span> <span class="nav-text">使用 for 循环遍历</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8foreach%E5%BE%AA%E7%8E%AF%E9%81%8D%E5%8E%86"><span class="nav-number">2.</span> <span class="nav-text">使用 foreach 循环遍历</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -180,6 +185,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -204,7 +212,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/27/POI/POI%E8%AF%BB%E5%8F%96excel%E6%95%B0%E5%AD%97%E5%88%97%E8%87%AA%E5%8A%A8%E5%B8%A6.0%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +221,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="POI读取excel数字列自动带.0的解决办法 | Zong's Blog">
+      <meta itemprop="name" content="POI 读取 excel 数字列自动带.0 的解决办法 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          POI读取excel数字列自动带.0的解决办法
+          POI 读取 excel 数字列自动带.0 的解决办法
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +268,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>66</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,15 +291,15 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>最近做项目需要用POI读取excel的数据并处理，excel中有一列的整数，读取后值自动带<code>.0</code>。</p>
+    <div class="post-body" itemprop="articleBody"><p>最近做项目需要用 POI 读取 excel 的数据并处理，excel 中有一列的整数，读取后值自动带<code>.0</code>。</p>
 <p>解决办法有两种：</p>
 <ol>
-<li>设置CellType</li>
-<li>使用DataFormatter格式化</li>
+<li>设置 CellType</li>
+<li>使用 DataFormatter 格式化</li>
 </ol>
-<h2 id="使用for循环遍历"><a href="#使用for循环遍历" class="headerlink" title="使用for循环遍历"></a>使用for循环遍历</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">rowNum</span> <span class="operator">=</span> <span class="number">1</span>; rowNum &lt;= lastRowNum; rowNum++) &#123;</span><br><span class="line">    <span class="type">XSSFCell</span> <span class="variable">number</span> <span class="operator">=</span> xssfRow.getCell(<span class="number">6</span>);</span><br><span class="line">    <span class="comment">// 第1种方式</span></span><br><span class="line">    number.setCellType(CellType.STRING);</span><br><span class="line">    <span class="comment">// 第二种方式</span></span><br><span class="line">    <span class="type">DataFormatter</span> <span class="variable">dataFormatter</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">DataFormatter</span>();</span><br><span class="line">    <span class="type">String</span> <span class="variable">value</span> <span class="operator">=</span> dataFormatter.formatCellValue(number);</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="使用for循环遍历"><a href="#使用for循环遍历" class="headerlink" title="使用for循环遍历"></a>使用 for 循环遍历</h2><figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> <span class="variable">rowNum</span> <span class="operator">=</span> <span class="number">1</span>; rowNum &lt;= lastRowNum; rowNum++) {</span><br><span class="line">    <span class="type">XSSFCell</span> <span class="variable">number</span> <span class="operator">=</span> xssfRow.getCell(<span class="number">6</span>);</span><br><span class="line">    <span class="comment">// 第1种方式</span></span><br><span class="line">    number.setCellType(CellType.STRING);</span><br><span class="line">    <span class="comment">// 第二种方式</span></span><br><span class="line">    <span class="type">DataFormatter</span> <span class="variable">dataFormatter</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">DataFormatter</span>();</span><br><span class="line">    <span class="type">String</span> <span class="variable">value</span> <span class="operator">=</span> dataFormatter.formatCellValue(number);</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="使用foreach循环遍历"><a href="#使用foreach循环遍历" class="headerlink" title="使用foreach循环遍历"></a>使用foreach循环遍历</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (Cell cell : row) &#123;</span><br><span class="line">    <span class="comment">// 第1种方式</span></span><br><span class="line">    cell.setCellType(CellType.STRING);</span><br><span class="line">    <span class="comment">// 第二种方式</span></span><br><span class="line">    <span class="type">DataFormatter</span> <span class="variable">dataFormatter</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">DataFormatter</span>();</span><br><span class="line">    <span class="type">String</span> <span class="variable">value</span> <span class="operator">=</span> dataFormatter.formatCellValue(cell);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="使用foreach循环遍历"><a href="#使用foreach循环遍历" class="headerlink" title="使用foreach循环遍历"></a>使用 foreach 循环遍历</h2><figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (Cell cell : row) {</span><br><span class="line">    <span class="comment">// 第1种方式</span></span><br><span class="line">    cell.setCellType(CellType.STRING);</span><br><span class="line">    <span class="comment">// 第二种方式</span></span><br><span class="line">    <span class="type">DataFormatter</span> <span class="variable">dataFormatter</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">DataFormatter</span>();</span><br><span class="line">    <span class="type">String</span> <span class="variable">value</span> <span class="operator">=</span> dataFormatter.formatCellValue(cell);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
     </div>
 
     
@@ -289,13 +312,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Java%20MongoDB%E4%BF%9D%E5%AD%98%E5%9B%BE%E7%89%87/" rel="prev" title="Java MongoDB保存图片">
-                  <i class="fa fa-angle-left"></i> Java MongoDB保存图片
+                <a href="/2019/04/21/MongoDB/Java%20MongoDB%E4%BF%9D%E5%AD%98%E5%9B%BE%E7%89%87/" rel="prev" title="Java MongoDB 保存图片">
+                  <i class="fa fa-angle-left"></i> Java MongoDB 保存图片
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/05/14/MyBatis/%E4%BB%8E%E6%BA%90%E7%A0%81%E8%A7%92%E5%BA%A6%E7%90%86%E8%A7%A3MyBatis%E5%AD%97%E6%AE%B5%E6%98%A0%E5%B0%84/" rel="next" title="从源码角度理解MyBatis字段映射">
-                  从源码角度理解MyBatis字段映射 <i class="fa fa-angle-right"></i>
+                <a href="/2019/05/14/MyBatis/%E4%BB%8E%E6%BA%90%E7%A0%81%E8%A7%92%E5%BA%A6%E7%90%86%E8%A7%A3MyBatis%E5%AD%97%E6%AE%B5%E6%98%A0%E5%B0%84/" rel="next" title="从源码角度理解 MyBatis 字段映射">
+                  从源码角度理解 MyBatis 字段映射 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -323,6 +346,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -357,6 +394,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

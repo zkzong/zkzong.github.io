@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文介绍如何使用collection.update()更新文档。 测试数据假设已经插入下面数据： 123456789101112131415&#123;	&quot;hosting&quot; : &quot;hostA&quot;,	&quot;type&quot; : &quot;vps&amp;qu…">
+    <meta name="description" content="本文介绍如何使用collection.update()更新文档。 测试数据假设已经插入下面数据： 123456789101112131415{	&quot;hosting&quot; : &quot;hostA&quot;,	&quot;type&quot; : &quot;vps&quot;,	&quot;clients&quot; : 1000},{	&quot;hosting&quot; :">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Java MongoDB更新">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/index.html">
+<meta property="og:title" content="Java MongoDB 更新">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="本文介绍如何使用collection.update()更新文档。 测试数据假设已经插入下面数据： 123456789101112131415&#123;	&quot;hosting&quot; : &quot;hostA&quot;,	&quot;type&quot; : &quot;vps&amp;qu…">
+<meta property="og:description" content="本文介绍如何使用collection.update()更新文档。 测试数据假设已经插入下面数据： 123456789101112131415{	&quot;hosting&quot; : &quot;hostA&quot;,	&quot;type&quot; : &quot;vps&quot;,	&quot;clients&quot; : 1000},{	&quot;hosting&quot; :">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.825Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/","path":"2019/04/21/MongoDB/Java MongoDB更新/","title":"Java MongoDB更新"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/","path":"2019/04/21/MongoDB/Java MongoDB更新/","title":"Java MongoDB 更新"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Java MongoDB更新 | Zong's Blog</title>
+<title>Java MongoDB 更新 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -160,7 +165,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB：使用 GridFS 保存二进制文件
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E4%BF%9D%E5%AD%98%E5%9B%BE%E7%89%87/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Java MongoDB 保存图片
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E5%88%A0%E9%99%A4/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Java MongoDB 删除
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%8F%92%E5%85%A5/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB 插入
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 基本操作
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Java MongoDB更新 | Zong's Blog">
+      <meta itemprop="name" content="Java MongoDB 更新 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Java MongoDB更新
+          Java MongoDB 更新
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>170</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -270,28 +338,28 @@
     
     <div class="post-body" itemprop="articleBody"><p>本文介绍如何使用<code>collection.update()</code>更新文档。</p>
 <h2 id="测试数据"><a href="#测试数据" class="headerlink" title="测试数据"></a>测试数据</h2><p>假设已经插入下面数据：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">	&quot;hosting&quot; : &quot;hostA&quot;,</span><br><span class="line">	&quot;type&quot; : &quot;vps&quot;,</span><br><span class="line">	&quot;clients&quot; : 1000</span><br><span class="line">&#125;,</span><br><span class="line">&#123;</span><br><span class="line">	&quot;hosting&quot; : &quot;hostB&quot;,</span><br><span class="line">	&quot;type&quot; : &quot;dedicated server&quot;,</span><br><span class="line">	&quot;clients&quot; : 100</span><br><span class="line">&#125;,</span><br><span class="line">&#123;</span><br><span class="line">	&quot;hosting&quot; : &quot;hostC&quot;,</span><br><span class="line">	&quot;type&quot; : &quot;vps&quot;,</span><br><span class="line">	&quot;clients&quot; : 900</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostA&quot; , &quot;type&quot; : &quot;vps&quot; , &quot;clients&quot; : 1000&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostB&quot; , &quot;type&quot; : &quot;dedicated server&quot; , &quot;clients&quot; : 100&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostC&quot; , &quot;type&quot; : &quot;vps&quot; , &quot;clients&quot; : 900&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">{</span><br><span class="line">	"hosting" : "hostA",</span><br><span class="line">	"type" : "vps",</span><br><span class="line">	"clients" : 1000</span><br><span class="line">},</span><br><span class="line">{</span><br><span class="line">	"hosting" : "hostB",</span><br><span class="line">	"type" : "dedicated server",</span><br><span class="line">	"clients" : 100</span><br><span class="line">},</span><br><span class="line">{</span><br><span class="line">	"hosting" : "hostC",</span><br><span class="line">	"type" : "vps",</span><br><span class="line">	"clients" : 900</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostA" , "type" : "vps" , "clients" : 1000}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostB" , "type" : "dedicated server" , "clients" : 100}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostC" , "type" : "vps" , "clients" : 900}</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="1-使用-set更新文档"><a href="#1-使用-set更新文档" class="headerlink" title="1. 使用$set更新文档"></a>1. 使用<code>$set</code>更新文档</h2><p>查询<code>hosting = &#39;hostB&#39;</code>的文档并把<code>clients</code>的值从<code>100</code>更新为<code>10</code>。</p>
+<h2 id="1-使用-set更新文档"><a href="#1-使用-set更新文档" class="headerlink" title="1. 使用$set更新文档"></a>1. 使用<code>$set</code>更新文档</h2><p>查询<code>hosting = 'hostB'</code>的文档并把<code>clients</code>的值从<code>100</code>更新为<code>10</code>。</p>
 <p>使用<code>$set</code>只更新特定的字段。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Document updateDocument = new Document();</span><br><span class="line">updateDocument.append(&quot;$set&quot;, new Document().append(&quot;clients&quot;, 110));</span><br><span class="line"></span><br><span class="line">Document searchQuery2 = new Document().append(&quot;hosting&quot;, &quot;hostB&quot;);</span><br><span class="line"></span><br><span class="line">collection.updateOne(searchQuery2, updateDocument);</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Document updateDocument = new Document();</span><br><span class="line">updateDocument.append("$set", new Document().append("clients", 110));</span><br><span class="line"></span><br><span class="line">Document searchQuery2 = new Document().append("hosting", "hostB");</span><br><span class="line"></span><br><span class="line">collection.updateOne(searchQuery2, updateDocument);</span><br></pre></td></tr></tbody></table></figure>
 <p>输出：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostA&quot; , &quot;type&quot; : &quot;vps&quot; , &quot;clients&quot; : 1000&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostB&quot; , &quot;type&quot; : &quot;dedicated server&quot; , &quot;clients&quot; : 110&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostC&quot; , &quot;type&quot; : &quot;vps&quot; , &quot;clients&quot; : 900&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostA" , "type" : "vps" , "clients" : 1000}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostB" , "type" : "dedicated server" , "clients" : 110}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostC" , "type" : "vps" , "clients" : 900}</span><br></pre></td></tr></tbody></table></figure>
 
 <h2 id="2-使用-inc更新文档"><a href="#2-使用-inc更新文档" class="headerlink" title="2. 使用$inc更新文档"></a>2. 使用<code>$inc</code>更新文档</h2><p>该例子介绍使用<code>$inc</code>修改符增加特定值。</p>
-<p>查询<code>hosting = &#39;hostB&#39;</code>的文档，并把’clients’的值从100增加到199。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Document newDocument2 = new Document().append(&quot;$inc&quot;,</span><br><span class="line">        new Document().append(&quot;clients&quot;, 99));</span><br><span class="line"></span><br><span class="line">collection.updateOne(new Document().append(&quot;hosting&quot;, &quot;hostB&quot;), newDocument2);</span><br></pre></td></tr></table></figure>
+<p>查询<code>hosting = 'hostB'</code>的文档，并把’clients’的值从 100 增加到 199。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Document newDocument2 = new Document().append("$inc",</span><br><span class="line">        new Document().append("clients", 99));</span><br><span class="line"></span><br><span class="line">collection.updateOne(new Document().append("hosting", "hostB"), newDocument2);</span><br></pre></td></tr></tbody></table></figure>
 <p>输出：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostA&quot; , &quot;type&quot; : &quot;vps&quot; , &quot;clients&quot; : 1000&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostB&quot; , &quot;type&quot; : &quot;dedicated server&quot; , &quot;clients&quot; : 199&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostC&quot; , &quot;type&quot; : &quot;vps&quot; , &quot;clients&quot; : 900&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostA" , "type" : "vps" , "clients" : 1000}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostB" , "type" : "dedicated server" , "clients" : 199}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostC" , "type" : "vps" , "clients" : 900}</span><br></pre></td></tr></tbody></table></figure>
 
 <h2 id="3-使用updateMany更新多个文档"><a href="#3-使用updateMany更新多个文档" class="headerlink" title="3. 使用updateMany更新多个文档"></a>3. 使用<code>updateMany</code>更新多个文档</h2><p>该例子介绍使用<code>updateMany</code>更新符合条件的多个文档。</p>
-<p>查询<code>type = &#39;vps&#39;</code>的文档，并把所有符合条件的文档的clients更新为888。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Document updateQuery = new Document();</span><br><span class="line">updateQuery.append(&quot;$set&quot;, new Document().append(&quot;clients&quot;, &quot;888&quot;));</span><br><span class="line"></span><br><span class="line">Document searchQuery3 = new Document();</span><br><span class="line">searchQuery3.append(&quot;type&quot;, &quot;vps&quot;);</span><br><span class="line"></span><br><span class="line">collection.updateMany(searchQuery3, updateQuery);</span><br></pre></td></tr></table></figure>
+<p>查询<code>type = 'vps'</code>的文档，并把所有符合条件的文档的 clients 更新为 888。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Document updateQuery = new Document();</span><br><span class="line">updateQuery.append("$set", new Document().append("clients", "888"));</span><br><span class="line"></span><br><span class="line">Document searchQuery3 = new Document();</span><br><span class="line">searchQuery3.append("type", "vps");</span><br><span class="line"></span><br><span class="line">collection.updateMany(searchQuery3, updateQuery);</span><br></pre></td></tr></tbody></table></figure>
 <p>输出：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostA&quot; , &quot;clients&quot; : &quot;888&quot; , &quot;type&quot; : &quot;vps&quot;&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostB&quot; , &quot;type&quot; : &quot;dedicated server&quot; , &quot;clients&quot; : 100&#125;</span><br><span class="line">&#123; &quot;_id&quot; : &#123; &quot;$oid&quot; : &quot;id&quot;&#125; , &quot;hosting&quot; : &quot;hostC&quot; , &quot;clients&quot; : &quot;888&quot; , &quot;type&quot; : &quot;vps&quot;&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostA" , "clients" : "888" , "type" : "vps"}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostB" , "type" : "dedicated server" , "clients" : 100}</span><br><span class="line">{ "_id" : { "$oid" : "id"} , "hosting" : "hostC" , "clients" : "888" , "type" : "vps"}</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="4-完整实例"><a href="#4-完整实例" class="headerlink" title="4. 完整实例"></a>4. 完整实例</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br></pre></td><td class="code"><pre><span class="line">import com.mongodb.MongoClient;</span><br><span class="line">import com.mongodb.MongoException;</span><br><span class="line">import com.mongodb.client.FindIterable;</span><br><span class="line">import com.mongodb.client.MongoCollection;</span><br><span class="line">import com.mongodb.client.MongoCursor;</span><br><span class="line">import com.mongodb.client.MongoDatabase;</span><br><span class="line">import org.bson.Document;</span><br><span class="line"></span><br><span class="line">public class UpdateDocument &#123;</span><br><span class="line">    public static void printAllDocuments(MongoCollection&lt;Document&gt; collection) &#123;</span><br><span class="line">        FindIterable&lt;Document&gt; documents = collection.find();</span><br><span class="line">        MongoCursor&lt;Document&gt; mongoCursor = documents.iterator();</span><br><span class="line">        while (mongoCursor.hasNext()) &#123;</span><br><span class="line">            System.out.println(mongoCursor.next());</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void removeAllDocuments(MongoCollection&lt;Document&gt; collection) &#123;</span><br><span class="line">        collection.deleteMany(new Document());</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void insertDummyDocuments(MongoCollection&lt;Document&gt; collection) &#123;</span><br><span class="line">        Document document = new Document();</span><br><span class="line">        document.put(&quot;hosting&quot;, &quot;hostA&quot;);</span><br><span class="line">        document.put(&quot;type&quot;, &quot;vps&quot;);</span><br><span class="line">        document.put(&quot;clients&quot;, 1000);</span><br><span class="line"></span><br><span class="line">        Document document2 = new Document();</span><br><span class="line">        document2.put(&quot;hosting&quot;, &quot;hostB&quot;);</span><br><span class="line">        document2.put(&quot;type&quot;, &quot;dedicated server&quot;);</span><br><span class="line">        document2.put(&quot;clients&quot;, 100);</span><br><span class="line"></span><br><span class="line">        Document document3 = new Document();</span><br><span class="line">        document3.put(&quot;hosting&quot;, &quot;hostC&quot;);</span><br><span class="line">        document3.put(&quot;type&quot;, &quot;vps&quot;);</span><br><span class="line">        document3.put(&quot;clients&quot;, 900);</span><br><span class="line"></span><br><span class="line">        collection.insertOne(document);</span><br><span class="line">        collection.insertOne(document2);</span><br><span class="line">        collection.insertOne(document3);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line"></span><br><span class="line">        try &#123;</span><br><span class="line"></span><br><span class="line">            MongoClient mongoClient = new MongoClient(&quot;localhost&quot;, 27017);</span><br><span class="line">            MongoDatabase database = mongoClient.getDatabase(&quot;test&quot;);</span><br><span class="line"></span><br><span class="line">            // get a single collection</span><br><span class="line">            MongoCollection&lt;Document&gt; collection = database.getCollection(&quot;dummyColl&quot;);</span><br><span class="line"></span><br><span class="line">            System.out.println(&quot;\nTesting 1...with $set&quot;);</span><br><span class="line"></span><br><span class="line">            insertDummyDocuments(collection);</span><br><span class="line"></span><br><span class="line">            Document updateDocument = new Document();</span><br><span class="line">            updateDocument.append(&quot;$set&quot;, new Document().append(&quot;clients&quot;, 110));</span><br><span class="line"></span><br><span class="line">            Document searchQuery2 = new Document().append(&quot;hosting&quot;, &quot;hostB&quot;);</span><br><span class="line"></span><br><span class="line">            collection.updateOne(searchQuery2, updateDocument);</span><br><span class="line"></span><br><span class="line">            printAllDocuments(collection);</span><br><span class="line">            removeAllDocuments(collection);</span><br><span class="line"></span><br><span class="line">            System.out.println(&quot;\nTesting 2... with $inc&quot;);</span><br><span class="line">            insertDummyDocuments(collection);</span><br><span class="line">            // find hosting = hostB and increase it&#x27;s &quot;clients&quot; value by 99</span><br><span class="line">            Document newDocument2 = new Document().append(&quot;$inc&quot;,</span><br><span class="line">                    new Document().append(&quot;clients&quot;, 99));</span><br><span class="line"></span><br><span class="line">            collection.updateOne(new Document().append(&quot;hosting&quot;, &quot;hostB&quot;), newDocument2);</span><br><span class="line"></span><br><span class="line">            printAllDocuments(collection);</span><br><span class="line">            removeAllDocuments(collection);</span><br><span class="line"></span><br><span class="line">            System.out.println(&quot;\nTesting 3... with $multi&quot;);</span><br><span class="line"></span><br><span class="line">            insertDummyDocuments(collection);</span><br><span class="line">            // find type = vps , update all matched documents , clients value to 888</span><br><span class="line">            Document updateQuery = new Document();</span><br><span class="line">            updateQuery.append(&quot;$set&quot;, new Document().append(&quot;clients&quot;, &quot;888&quot;));</span><br><span class="line"></span><br><span class="line">            Document searchQuery3 = new Document();</span><br><span class="line">            searchQuery3.append(&quot;type&quot;, &quot;vps&quot;);</span><br><span class="line"></span><br><span class="line">            collection.updateMany(searchQuery3, updateQuery);</span><br><span class="line">            // collection.update(searchQuery3, updateQuery, false, true);</span><br><span class="line"></span><br><span class="line">            printAllDocuments(collection);</span><br><span class="line">            removeAllDocuments(collection);</span><br><span class="line"></span><br><span class="line">            System.out.println(&quot;Done&quot;);</span><br><span class="line"></span><br><span class="line">        &#125; catch (MongoException e) &#123;</span><br><span class="line">            e.printStackTrace();</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="4-完整实例"><a href="#4-完整实例" class="headerlink" title="4. 完整实例"></a>4. 完整实例</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br></pre></td><td class="code"><pre><span class="line">import com.mongodb.MongoClient;</span><br><span class="line">import com.mongodb.MongoException;</span><br><span class="line">import com.mongodb.client.FindIterable;</span><br><span class="line">import com.mongodb.client.MongoCollection;</span><br><span class="line">import com.mongodb.client.MongoCursor;</span><br><span class="line">import com.mongodb.client.MongoDatabase;</span><br><span class="line">import org.bson.Document;</span><br><span class="line"></span><br><span class="line">public class UpdateDocument {</span><br><span class="line">    public static void printAllDocuments(MongoCollection&lt;Document&gt; collection) {</span><br><span class="line">        FindIterable&lt;Document&gt; documents = collection.find();</span><br><span class="line">        MongoCursor&lt;Document&gt; mongoCursor = documents.iterator();</span><br><span class="line">        while (mongoCursor.hasNext()) {</span><br><span class="line">            System.out.println(mongoCursor.next());</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    public static void removeAllDocuments(MongoCollection&lt;Document&gt; collection) {</span><br><span class="line">        collection.deleteMany(new Document());</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    public static void insertDummyDocuments(MongoCollection&lt;Document&gt; collection) {</span><br><span class="line">        Document document = new Document();</span><br><span class="line">        document.put("hosting", "hostA");</span><br><span class="line">        document.put("type", "vps");</span><br><span class="line">        document.put("clients", 1000);</span><br><span class="line"></span><br><span class="line">        Document document2 = new Document();</span><br><span class="line">        document2.put("hosting", "hostB");</span><br><span class="line">        document2.put("type", "dedicated server");</span><br><span class="line">        document2.put("clients", 100);</span><br><span class="line"></span><br><span class="line">        Document document3 = new Document();</span><br><span class="line">        document3.put("hosting", "hostC");</span><br><span class="line">        document3.put("type", "vps");</span><br><span class="line">        document3.put("clients", 900);</span><br><span class="line"></span><br><span class="line">        collection.insertOne(document);</span><br><span class="line">        collection.insertOne(document2);</span><br><span class="line">        collection.insertOne(document3);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line"></span><br><span class="line">        try {</span><br><span class="line"></span><br><span class="line">            MongoClient mongoClient = new MongoClient("localhost", 27017);</span><br><span class="line">            MongoDatabase database = mongoClient.getDatabase("test");</span><br><span class="line"></span><br><span class="line">            // get a single collection</span><br><span class="line">            MongoCollection&lt;Document&gt; collection = database.getCollection("dummyColl");</span><br><span class="line"></span><br><span class="line">            System.out.println("\nTesting 1...with $set");</span><br><span class="line"></span><br><span class="line">            insertDummyDocuments(collection);</span><br><span class="line"></span><br><span class="line">            Document updateDocument = new Document();</span><br><span class="line">            updateDocument.append("$set", new Document().append("clients", 110));</span><br><span class="line"></span><br><span class="line">            Document searchQuery2 = new Document().append("hosting", "hostB");</span><br><span class="line"></span><br><span class="line">            collection.updateOne(searchQuery2, updateDocument);</span><br><span class="line"></span><br><span class="line">            printAllDocuments(collection);</span><br><span class="line">            removeAllDocuments(collection);</span><br><span class="line"></span><br><span class="line">            System.out.println("\nTesting 2... with $inc");</span><br><span class="line">            insertDummyDocuments(collection);</span><br><span class="line">            // find hosting = hostB and increase it's "clients" value by 99</span><br><span class="line">            Document newDocument2 = new Document().append("$inc",</span><br><span class="line">                    new Document().append("clients", 99));</span><br><span class="line"></span><br><span class="line">            collection.updateOne(new Document().append("hosting", "hostB"), newDocument2);</span><br><span class="line"></span><br><span class="line">            printAllDocuments(collection);</span><br><span class="line">            removeAllDocuments(collection);</span><br><span class="line"></span><br><span class="line">            System.out.println("\nTesting 3... with $multi");</span><br><span class="line"></span><br><span class="line">            insertDummyDocuments(collection);</span><br><span class="line">            // find type = vps , update all matched documents , clients value to 888</span><br><span class="line">            Document updateQuery = new Document();</span><br><span class="line">            updateQuery.append("$set", new Document().append("clients", "888"));</span><br><span class="line"></span><br><span class="line">            Document searchQuery3 = new Document();</span><br><span class="line">            searchQuery3.append("type", "vps");</span><br><span class="line"></span><br><span class="line">            collection.updateMany(searchQuery3, updateQuery);</span><br><span class="line">            // collection.update(searchQuery3, updateQuery, false, true);</span><br><span class="line"></span><br><span class="line">            printAllDocuments(collection);</span><br><span class="line">            removeAllDocuments(collection);</span><br><span class="line"></span><br><span class="line">            System.out.println("Done");</span><br><span class="line"></span><br><span class="line">        } catch (MongoException e) {</span><br><span class="line">            e.printStackTrace();</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -305,13 +373,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Java%20MongoDB%E8%AE%A4%E8%AF%81/" rel="prev" title="Java MongoDB认证">
-                  <i class="fa fa-angle-left"></i> Java MongoDB认证
+                <a href="/2019/04/21/MongoDB/Java%20MongoDB%E6%9F%A5%E8%AF%A2/" rel="prev" title="Java MongoDB 查询">
+                  <i class="fa fa-angle-left"></i> Java MongoDB 查询
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/MongoDB%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97/" rel="next" title="MongoDB权威指南">
-                  MongoDB权威指南 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/MongoDB/Java%20MongoDB%E8%AE%A4%E8%AF%81/" rel="next" title="Java MongoDB 认证">
+                  Java MongoDB 认证 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -339,6 +407,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -373,6 +455,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

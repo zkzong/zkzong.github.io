@@ -17,15 +17,16 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="阿里巴巴 Java 开发手册前几天阿里巴巴在云栖社区首次公开阿里官方Java代码规范标准，就是一个PDF手册，有命名规范；有集合处理、并发处理、OOM&#x2F;NPE 异常、魔法值（魔法值：即未经定义的常量）等等好多规范；还有一个关于 Map 遍历的推荐，这个大家应该都知道，推荐使用 entry…">
+    <meta name="description" content="阿里巴巴 Java 开发手册前几天阿里巴巴在云栖社区首次公开阿里官方 Java 代码规范标准，就是一个 PDF 手册，有命名规范；有集合处理、并发处理、OOM&#x2F;NPE 异常、魔法值（魔法值：即未经定义的常量）等等好多规范；还有一个关于&nbsp;Map 遍历的推荐，这个大家应该都知道，推荐使用 e…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="为什么要用SLF4J">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/index.html">
+<meta property="og:title" content="为什么要用 SLF4J">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="阿里巴巴 Java 开发手册前几天阿里巴巴在云栖社区首次公开阿里官方Java代码规范标准，就是一个PDF手册，有命名规范；有集合处理、并发处理、OOM&#x2F;NPE 异常、魔法值（魔法值：即未经定义的常量）等等好多规范；还有一个关于 Map 遍历的推荐，这个大家应该都知道，推荐使用 entry…">
+<meta property="og:description" content="阿里巴巴 Java 开发手册前几天阿里巴巴在云栖社区首次公开阿里官方 Java 代码规范标准，就是一个 PDF 手册，有命名规范；有集合处理、并发处理、OOM&#x2F;NPE 异常、魔法值（魔法值：即未经定义的常量）等等好多规范；还有一个关于&nbsp;Map 遍历的推荐，这个大家应该都知道，推荐使用 e…">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-6ae030a7f3424ed7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-7f1c8a4e562b8d0e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
@@ -35,17 +36,18 @@
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.840Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="http://upload-images.jianshu.io/upload_images/292448-6ae030a7f3424ed7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/","path":"2019/04/21/Spring/为什么要用SLF4J/","title":"为什么要用SLF4J"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/","path":"2019/04/21/Spring/为什么要用SLF4J/","title":"为什么要用 SLF4J"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>为什么要用SLF4J | Zong's Blog</title>
+<title>为什么要用 SLF4J | Zong's Blog</title>
   
 
 
@@ -56,6 +58,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -64,6 +67,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -77,6 +81,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -166,7 +171,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -186,6 +191,9 @@
   <div class="links-of-author animated">
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
       </span>
   </div>
 
@@ -210,7 +218,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/Spring/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8SLF4J/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -219,16 +227,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="为什么要用SLF4J | Zong's Blog">
+      <meta itemprop="name" content="为什么要用 SLF4J | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          为什么要用SLF4J
+          为什么要用 SLF4J
         </h1>
 
         <div class="post-meta-container">
@@ -266,6 +274,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>4 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -274,51 +297,51 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="阿里巴巴-Java-开发手册"><a href="#阿里巴巴-Java-开发手册" class="headerlink" title="阿里巴巴 Java 开发手册"></a>阿里巴巴 Java 开发手册</h2><p>前几天阿里巴巴在云栖社区首次公开阿里官方Java代码规范标准，就是一个PDF手册，有命名规范；有集合处理、并发处理、OOM&#x2F;NPE 异常、魔法值（魔法值：即未经定义的常量）等等好多规范；还有一个关于 <code>Map 遍历</code>的推荐，这个大家应该都知道，推荐使用 entrySet 遍历 Map 类集合 KV，而不是 keySet 方式进行遍历。 因为 keySet 是遍历了 2 次，而 entrySet 只是遍历了一次就把 key 和 value 都放到了 entry 中，效率更高。还有接口类中的方法和属性不要加任何修饰符号（public 也不要加）这些推荐做法，这些都没什么，日常开发中应该做到的规范，但下面这个【强制】，我发现我接触的项目都没做到。</p>
+    <div class="post-body" itemprop="articleBody"><h2 id="阿里巴巴-Java-开发手册"><a href="#阿里巴巴-Java-开发手册" class="headerlink" title="阿里巴巴 Java 开发手册"></a>阿里巴巴 Java 开发手册</h2><p>前几天阿里巴巴在云栖社区首次公开阿里官方 Java 代码规范标准，就是一个 PDF 手册，有命名规范；有集合处理、并发处理、OOM/NPE 异常、魔法值（魔法值：即未经定义的常量）等等好多规范；还有一个关于&nbsp;<code>Map 遍历</code>的推荐，这个大家应该都知道，推荐使用 entrySet 遍历 Map 类集合 KV，而不是 keySet 方式进行遍历。 因为 keySet 是遍历了 2 次，而 entrySet 只是遍历了一次就把 key 和 value 都放到了 entry 中，效率更高。还有接口类中的方法和属性不要加任何修饰符号（public 也不要加）这些推荐做法，这些都没什么，日常开发中应该做到的规范，但下面这个【强制】，我发现我接触的项目都没做到。</p>
 <h2 id="【强制】应用中不可直接使用日志系统（Log4j、Logback）中的-API"><a href="#【强制】应用中不可直接使用日志系统（Log4j、Logback）中的-API" class="headerlink" title="【强制】应用中不可直接使用日志系统（Log4j、Logback）中的 API"></a>【强制】应用中不可直接使用日志系统（Log4j、Logback）中的 API</h2><p>在手册中的日志规约中，看到有一条这样的规定，说实话我有点懵逼， Log4j 不是 Java 中应用最广的日志系统么？为啥不让用？</p>
 <blockquote>
-<p>【强制】应用中不可直接使用日志系统（Log4j、Logback）中的API，而应依赖使用日志框架<br>SLF4J中的API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import org.slf4j.Logger;</span><br><span class="line">import org.slf4j.LoggerFactory;</span><br><span class="line">private static final Logger logger = LoggerFactory.getLogger(Abc.class);</span><br></pre></td></tr></table></figure></blockquote>
-<p>在这段规约中看到了推荐使用 <strong>SLF4J</strong> 这个日志框架，而且还是毫不由分说的【强制】，那它到底好在什么地方？</p>
+<p>【强制】应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架<br>SLF4J 中的 API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import org.slf4j.Logger;</span><br><span class="line">import org.slf4j.LoggerFactory;</span><br><span class="line">private static final Logger logger = LoggerFactory.getLogger(Abc.class);</span><br></pre></td></tr></tbody></table></figure></blockquote>
+<p>在这段规约中看到了推荐使用&nbsp;<strong>SLF4J</strong>&nbsp;这个日志框架，而且还是毫不由分说的【强制】，那它到底好在什么地方？</p>
 <blockquote>
-<p>SLF4J，即简单日志门面（Simple Logging Facade for Java），不是具体的日志解决方案，它只服务于各种各样的日志系统。按照官方的说法，SLF4J是一个用于日志系统的简单Facade，允许最终用户在部署其应用时使用其所希望的日志系统。</p>
+<p>SLF4J，即简单日志门面（Simple Logging Facade for Java），不是具体的日志解决方案，它只服务于各种各样的日志系统。按照官方的说法，SLF4J 是一个用于日志系统的简单 Facade，允许最终用户在部署其应用时使用其所希望的日志系统。</p>
 </blockquote>
 <p>大概意思就是说 SLF4J 是一个日志抽象层，允许你使用任何一个日志系统，并且可以随时切换还不需要动到已经写好的程序，这对于第三方组件的引入的不同日志系统来说几乎零学习成本了，况且它的优点不仅仅这一个而已，还有简洁的占位符的使用和日志级别的判断，众所周知的日志读写一定会影响系统的性能，但这些特性都是对系统性能友好的。<br>官网地址：<a target="_blank" rel="noopener" href="https://www.slf4j.org/">https://www.slf4j.org/</a></p>
-<h2 id="测试一下"><a href="#测试一下" class="headerlink" title="测试一下"></a>测试一下</h2><p>说了那么多，下面就建立一个Maven项目，并用 SLF4J 来结合 <strong>JDK14、Simple、Logback、Log4j</strong> 做日志系统，在上述几个日志系统间随意切换，而且<strong>不修改一行代码</strong>，甚至不用修改一个字符。</p>
+<h2 id="测试一下"><a href="#测试一下" class="headerlink" title="测试一下"></a>测试一下</h2><p>说了那么多，下面就建立一个 Maven 项目，并用 SLF4J 来结合&nbsp;<strong>JDK14、Simple、Logback、Log4j</strong>&nbsp;做日志系统，在上述几个日志系统间随意切换，而且<strong>不修改一行代码</strong>，甚至不用修改一个字符。</p>
 <p><strong>1. 首先建立一个简单的 Java 项目</strong>（Maven Project），目录结构如下：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-6ae030a7f3424ed7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="目录结构"></p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-6ae030a7f3424ed7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="目录结构" loading="lazy"></p>
 <p><strong>2. 在 pom.xml 中增加 SLF4J API 依赖包</strong></p>
 <p>使用的目前最新稳定版 1.7.22 的 SLF4J：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-api&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-api&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<p>接着并在测试项目中的 <code>App.java</code> 中加入日志输出代码，代码如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">package xyz.mafly.SLF4JTest;</span><br><span class="line"></span><br><span class="line">import org.slf4j.Logger;</span><br><span class="line">import org.slf4j.LoggerFactory;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Hello world!</span><br><span class="line"> *</span><br><span class="line">*/</span><br><span class="line">public class App &#123;</span><br><span class="line"></span><br><span class="line">    final Logger logger = LoggerFactory.getLogger(App.class);</span><br><span class="line"></span><br><span class="line">    private void test() &#123;</span><br><span class="line">        logger.info(&quot;这是一条日志信息 - &#123;&#125;&quot;, &quot;mafly&quot;);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        App app = new App();</span><br><span class="line">        app.test();</span><br><span class="line"></span><br><span class="line">        System.out.println(&quot;Hello World!&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>接着并在测试项目中的&nbsp;<code>App.java</code>&nbsp;中加入日志输出代码，代码如下：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">package xyz.mafly.SLF4JTest;</span><br><span class="line"></span><br><span class="line">import org.slf4j.Logger;</span><br><span class="line">import org.slf4j.LoggerFactory;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Hello world!</span><br><span class="line"> *</span><br><span class="line">*/</span><br><span class="line">public class App {</span><br><span class="line"></span><br><span class="line">    final Logger logger = LoggerFactory.getLogger(App.class);</span><br><span class="line"></span><br><span class="line">    private void test() {</span><br><span class="line">        logger.info("这是一条日志信息 - {}", "mafly");</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line">        App app = new App();</span><br><span class="line">        app.test();</span><br><span class="line"></span><br><span class="line">        System.out.println("Hello World!");</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <p>到这里，代码就写完了。以后无论在 Log4j 还是 Logback 日志系统切换，都不需要修改这里的代码！一个字符都不需要！！</p>
 <p><strong>3. JDK14 日志系统</strong></p>
-<p><code>pom.xml</code> 中增加 slf4j-jdk14 依赖包：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-jdk14&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<p><code>pom.xml</code>&nbsp;中增加 slf4j-jdk14 依赖包：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-jdk14&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
 
 <p>运行程序，即可看到如下图输出：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-7f1c8a4e562b8d0e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_jdk14"></p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-7f1c8a4e562b8d0e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_jdk14" loading="lazy"></p>
 <p><strong>4. Simple 日志系统</strong></p>
-<p>在 <code>pom.xml</code> 中注释掉 JDK14 包节点，增加 slf4j-simple 依赖包：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-simple&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<p>在&nbsp;<code>pom.xml</code>&nbsp;中注释掉 JDK14 包节点，增加 slf4j-simple 依赖包：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-simple&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
 
 <p>运行程序，即可看到如下图不同输出：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-fb752741037b6ea9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_simple"></p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-fb752741037b6ea9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_simple" loading="lazy"></p>
 <p><strong>5. Log4j 日志系统（最常用）</strong></p>
-<p>依然是在 <code>pom.xml</code> 中注释掉 Simple 包节点，增加 slf4j-log4j12 依赖包：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-log4j12&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">	&lt;groupId&gt;log4j&lt;/groupId&gt;</span><br><span class="line">	&lt;artifactId&gt;log4j&lt;/artifactId&gt;</span><br><span class="line">	&lt;version&gt;1.2.17&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<p>依然是在&nbsp;<code>pom.xml</code>&nbsp;中注释掉 Simple 包节点，增加 slf4j-log4j12 依赖包：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.slf4j&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;slf4j-log4j12&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.7.22&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">	&lt;groupId&gt;log4j&lt;/groupId&gt;</span><br><span class="line">	&lt;artifactId&gt;log4j&lt;/artifactId&gt;</span><br><span class="line">	&lt;version&gt;1.2.17&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<p>Log4j 除了导入 jar 包后，还需要增加一下日志格式的配置文件，我新增了一个<code>log4j.properties</code>的日志配置文件，具体 Log4j 详细配置我之前在 <a target="_blank" rel="noopener" href="http://blog.mayongfa.cn/128.html">《log4j 项目中的详细配置》</a> 这篇博客中写过。运行程序，即可看到如下图输出（输出格式可自己配置）：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-898e648cea010886.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_log4j"></p>
+<p>Log4j 除了导入 jar 包后，还需要增加一下日志格式的配置文件，我新增了一个<code>log4j.properties</code>的日志配置文件，具体 Log4j 详细配置我之前在&nbsp;<a target="_blank" rel="noopener" href="http://blog.mayongfa.cn/128.html">《log4j 项目中的详细配置》</a>&nbsp;这篇博客中写过。运行程序，即可看到如下图输出（输出格式可自己配置）：</p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-898e648cea010886.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_log4j" loading="lazy"></p>
 <p><strong>6. Logback 日志系统</strong></p>
-<p>在 <code>pom.xml</code> 中注释掉 Log4j 包节点，增加 slf4j-logback 依赖包：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;logback-core&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.1.9&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;logback-classic&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.1.9&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<p>在&nbsp;<code>pom.xml</code>&nbsp;中注释掉 Log4j 包节点，增加 slf4j-logback 依赖包：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;logback-core&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.1.9&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;logback-classic&lt;/artifactId&gt;</span><br><span class="line">    &lt;version&gt;1.1.9&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
 
 <p>运行程序，也可看到如下图日志输出：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-422cb16ce7a0d75a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_logback"></p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-422cb16ce7a0d75a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="slf4j_logback" loading="lazy"></p>
 <h2 id="总结一下"><a href="#总结一下" class="headerlink" title="总结一下"></a>总结一下</h2><p>看完阿里巴巴的这个开发手册，的确学到了一些新知识和规范，SLF4J 只是其中一个知识点而已。<br>说回 SLF4J 这个日志框架，在下一个开源项目或内部类库中都强烈推荐使用 SLF4J ，它的好处不言而喻，这也是阿里巴巴强制使用的原因所在。希望这篇文章对你的项目中日志系统有所帮助，任何一个任何编程语言的开发者，都应该重视日志的重要性和编码规范，对你、团队和未来阅读你代码的人都好。</p>
 
     </div>
@@ -333,13 +356,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/%E8%B6%85%E8%AF%A6%E7%BB%86Spring%20@RequestMapping%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/" rel="prev" title="超详细Spring @RequestMapping注解使用技巧">
-                  <i class="fa fa-angle-left"></i> 超详细Spring @RequestMapping注解使用技巧
+                <a href="/2019/04/21/Spring/Spring%E5%AE%9E%E6%88%98/" rel="prev" title="Spring 实战">
+                  <i class="fa fa-angle-left"></i> Spring 实战
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/Spring%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/" rel="next" title="Spring事务管理">
-                  Spring事务管理 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/Spring/Spring%E5%A3%B0%E6%98%8E%E5%BC%8F%E4%BA%8B%E5%8A%A1%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F/" rel="next" title="Spring 声明式事务的两种实现方式">
+                  Spring 声明式事务的两种实现方式 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -367,6 +390,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -401,6 +438,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

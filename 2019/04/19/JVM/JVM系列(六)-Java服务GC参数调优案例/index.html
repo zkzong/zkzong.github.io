@@ -17,15 +17,16 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文介绍了一次生产环境的JVM GC相关参数的调优过程，通过参数的调整避免了GC卡顿对JAVA服务成功率的影响。 这段时间在整理jvm系列的文章，无意中发现本文，作者思路清晰通过步步分析最终解决问题。我个人特别喜欢这种实战类的内容，经原作者的授权同意，将文章分享于此。原文链接：Java服务GC参数…">
+    <meta name="description" content="本文介绍了一次生产环境的 JVM GC 相关参数的调优过程，通过参数的调整避免了 GC 卡顿对 JAVA 服务成功率的影响。 这段时间在整理 jvm 系列的文章，无意中发现本文，作者思路清晰通过步步分析最终解决问题。我个人特别喜欢这种实战类的内容，经原作者的授权同意，将文章分享于此。原文链接：Ja…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="JVM系列(六)-Java服务GC参数调优案例">
-<meta property="og:url" content="http://yoursite.com/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/index.html">
+<meta property="og:title" content="JVM 系列 (六)-Java 服务 GC 参数调优案例">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="本文介绍了一次生产环境的JVM GC相关参数的调优过程，通过参数的调整避免了GC卡顿对JAVA服务成功率的影响。 这段时间在整理jvm系列的文章，无意中发现本文，作者思路清晰通过步步分析最终解决问题。我个人特别喜欢这种实战类的内容，经原作者的授权同意，将文章分享于此。原文链接：Java服务GC参数…">
+<meta property="og:description" content="本文介绍了一次生产环境的 JVM GC 相关参数的调优过程，通过参数的调整避免了 GC 卡顿对 JAVA 服务成功率的影响。 这段时间在整理 jvm 系列的文章，无意中发现本文，作者思路清晰通过步步分析最终解决问题。我个人特别喜欢这种实战类的内容，经原作者的授权同意，将文章分享于此。原文链接：Ja…">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-7a26f1eb93dae367.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-632740fc2428e4ff.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
@@ -37,17 +38,18 @@
 <meta property="article:published_time" content="2019-04-18T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.819Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="http://upload-images.jianshu.io/upload_images/292448-7a26f1eb93dae367.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/","path":"2019/04/19/JVM/JVM系列(六)-Java服务GC参数调优案例/","title":"JVM系列(六)-Java服务GC参数调优案例"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/","path":"2019/04/19/JVM/JVM系列(六)-Java服务GC参数调优案例/","title":"JVM 系列 (六)-Java 服务 GC 参数调优案例"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>JVM系列(六)-Java服务GC参数调优案例 | Zong's Blog</title>
+<title>JVM 系列 (六)-Java 服务 GC 参数调优案例 | Zong's Blog</title>
   
 
 
@@ -58,6 +60,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -66,6 +69,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -79,6 +83,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -161,14 +166,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF%E4%BB%A5%E5%8F%8A%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">背景以及遇到的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3%E8%BF%87%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">问题解决过程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%92%E9%99%A4%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E9%97%AE%E9%A2%98"><span class="nav-number">2.1.</span> <span class="nav-text">排除应用程序的内存使用问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%92%E9%99%A4Cache%E5%86%85%E5%AE%B9%E8%BF%87%E5%A4%9A%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">2.2.</span> <span class="nav-text">排除Cache内容过多的问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B0%83%E6%95%B4GC%E6%97%B6%E9%97%B4%E7%82%B9%EF%BC%88%E6%88%90%E5%8A%9F%E7%8E%87%E6%8A%96%E5%8A%A8%E9%97%AE%E9%A2%98%E5%8A%A0%E9%87%8D%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">调整GC时间点（成功率抖动问题加重）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B0%83%E6%95%B4%E5%AF%B9%E8%B1%A1%E5%9C%A8%E5%B9%B4%E8%BD%BB%E4%BB%A3%E5%86%85%E5%AD%98%E4%B8%AD%E9%A9%BB%E7%95%99%E7%9A%84%E6%97%B6%E9%97%B4%EF%BC%88%E6%95%88%E6%9E%9C%E4%B8%8D%E6%98%8E%E6%98%BE%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">调整对象在年轻代内存中驻留的时间（效果不明显）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#CMS-Remark%E4%B9%8B%E5%89%8D%E5%BC%BA%E5%88%B6%E8%BF%9B%E8%A1%8C%E5%B9%B4%E8%BD%BB%E4%BB%A3%E7%9A%84GC"><span class="nav-number">2.5.</span> <span class="nav-text">CMS-Remark之前强制进行年轻代的GC</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AE%BA"><span class="nav-number">3.</span> <span class="nav-text">结论</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF%E4%BB%A5%E5%8F%8A%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">背景以及遇到的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3%E8%BF%87%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">问题解决过程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%92%E9%99%A4%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%86%85%E5%AD%98%E4%BD%BF%E7%94%A8%E9%97%AE%E9%A2%98"><span class="nav-number">2.1.</span> <span class="nav-text">排除应用程序的内存使用问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%92%E9%99%A4Cache%E5%86%85%E5%AE%B9%E8%BF%87%E5%A4%9A%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">2.2.</span> <span class="nav-text">排除 Cache 内容过多的问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B0%83%E6%95%B4GC%E6%97%B6%E9%97%B4%E7%82%B9%EF%BC%88%E6%88%90%E5%8A%9F%E7%8E%87%E6%8A%96%E5%8A%A8%E9%97%AE%E9%A2%98%E5%8A%A0%E9%87%8D%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">调整 GC 时间点（成功率抖动问题加重）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B0%83%E6%95%B4%E5%AF%B9%E8%B1%A1%E5%9C%A8%E5%B9%B4%E8%BD%BB%E4%BB%A3%E5%86%85%E5%AD%98%E4%B8%AD%E9%A9%BB%E7%95%99%E7%9A%84%E6%97%B6%E9%97%B4%EF%BC%88%E6%95%88%E6%9E%9C%E4%B8%8D%E6%98%8E%E6%98%BE%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">调整对象在年轻代内存中驻留的时间（效果不明显）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#CMS-Remark%E4%B9%8B%E5%89%8D%E5%BC%BA%E5%88%B6%E8%BF%9B%E8%A1%8C%E5%B9%B4%E8%BD%BB%E4%BB%A3%E7%9A%84GC"><span class="nav-number">2.5.</span> <span class="nav-text">CMS-Remark 之前强制进行年轻代的 GC</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AE%BA"><span class="nav-number">3.</span> <span class="nav-text">结论</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -189,6 +194,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -196,6 +204,23 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E4%B9%9D)-%E5%A6%82%E4%BD%95%E4%BC%98%E5%8C%96Java-GC/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      JVM 系列 (九)- 如何优化 Java-GC
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -212,7 +237,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%85%AD)-Java%E6%9C%8D%E5%8A%A1GC%E5%8F%82%E6%95%B0%E8%B0%83%E4%BC%98%E6%A1%88%E4%BE%8B/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -221,16 +246,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="JVM系列(六)-Java服务GC参数调优案例 | Zong's Blog">
+      <meta itemprop="name" content="JVM 系列 (六)-Java 服务 GC 参数调优案例 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          JVM系列(六)-Java服务GC参数调优案例
+          JVM 系列 (六)-Java 服务 GC 参数调优案例
         </h1>
 
         <div class="post-meta-container">
@@ -268,6 +293,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -276,56 +316,56 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>本文介绍了一次生产环境的JVM GC相关参数的调优过程，通过参数的调整避免了GC卡顿对JAVA服务成功率的影响。</p>
-<p>这段时间在整理jvm系列的文章，无意中发现本文，作者思路清晰通过步步分析最终解决问题。我个人特别喜欢这种实战类的内容，经原作者的授权同意，将文章分享于此。原文链接：<a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000005174819">Java服务GC参数调优案例</a>，下面为转载此文的内容，备注部分为本人添加，主要起到说明的作用。</p>
-<h2 id="背景以及遇到的问题"><a href="#背景以及遇到的问题" class="headerlink" title="背景以及遇到的问题"></a>背景以及遇到的问题</h2><p>我们的Java HTTP服务属于OLTP类型，对成功率和响应时间的要求比较高，在生产环境中出现偶现的成功率突然下降然后又自动恢复的情况，如图所示：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-7a26f1eb93dae367.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"></p>
-<p>JVM和GC相关的参数如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">-Xmx22528m</span><br><span class="line">-Xms22528m</span><br><span class="line">-XX:NewRatio=2</span><br><span class="line">-XX:+UseConcMarkSweepGC</span><br><span class="line">-XX:+UseParNewGC</span><br><span class="line">-XX:+CMSParallelRemarkEnabled</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>本文介绍了一次生产环境的 JVM GC 相关参数的调优过程，通过参数的调整避免了 GC 卡顿对 JAVA 服务成功率的影响。</p>
+<p>这段时间在整理 jvm 系列的文章，无意中发现本文，作者思路清晰通过步步分析最终解决问题。我个人特别喜欢这种实战类的内容，经原作者的授权同意，将文章分享于此。原文链接：<a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000005174819">Java 服务 GC 参数调优案例</a>，下面为转载此文的内容，备注部分为本人添加，主要起到说明的作用。</p>
+<h2 id="背景以及遇到的问题"><a href="#背景以及遇到的问题" class="headerlink" title="背景以及遇到的问题"></a>背景以及遇到的问题</h2><p>我们的 Java HTTP 服务属于 OLTP 类型，对成功率和响应时间的要求比较高，在生产环境中出现偶现的成功率突然下降然后又自动恢复的情况，如图所示：</p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-7a26f1eb93dae367.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"></p>
+<p>JVM 和 GC 相关的参数如下：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">-Xmx22528m</span><br><span class="line">-Xms22528m</span><br><span class="line">-XX:NewRatio=2</span><br><span class="line">-XX:+UseConcMarkSweepGC</span><br><span class="line">-XX:+UseParNewGC</span><br><span class="line">-XX:+CMSParallelRemarkEnabled</span><br></pre></td></tr></tbody></table></figure>
 
-<p>总结来说，由于服务中大量使用了Cache，所以堆大小开到了22G。GC算法使用CMS（UseConcMarkSweepGC），开启了降低标记停顿（CMSParallelRemarkEnabled），设置年轻代为并行收集（UseParNewGC），年轻代和老年代的比例为1:2 （NewRatio＝2）。</p>
-<p>JVM GC日志相关的参数如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">-Xloggc:/data/gc.log</span><br><span class="line">-XX:GCLogFileSize=10M</span><br><span class="line">-XX:NumberOfGCLogFiles=10</span><br><span class="line">-XX:+UseGCLogFileRotation</span><br><span class="line">-XX:+PrintGCDateStamps</span><br><span class="line">-XX:+PrintGCTimeStamps</span><br><span class="line">-XX:+PrintGCDetails</span><br><span class="line">-XX:+DisableExplicitGC</span><br><span class="line">-verbose:gc</span><br></pre></td></tr></table></figure>
+<p>总结来说，由于服务中大量使用了 Cache，所以堆大小开到了 22G。GC 算法使用 CMS（UseConcMarkSweepGC），开启了降低标记停顿（CMSParallelRemarkEnabled），设置年轻代为并行收集（UseParNewGC），年轻代和老年代的比例为 1:2 （NewRatio＝2）。</p>
+<p>JVM GC 日志相关的参数如下：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">-Xloggc:/data/gc.log</span><br><span class="line">-XX:GCLogFileSize=10M</span><br><span class="line">-XX:NumberOfGCLogFiles=10</span><br><span class="line">-XX:+UseGCLogFileRotation</span><br><span class="line">-XX:+PrintGCDateStamps</span><br><span class="line">-XX:+PrintGCTimeStamps</span><br><span class="line">-XX:+PrintGCDetails</span><br><span class="line">-XX:+DisableExplicitGC</span><br><span class="line">-verbose:gc</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="问题解决过程"><a href="#问题解决过程" class="headerlink" title="问题解决过程"></a>问题解决过程</h2><h3 id="排除应用程序的内存使用问题"><a href="#排除应用程序的内存使用问题" class="headerlink" title="排除应用程序的内存使用问题"></a>排除应用程序的内存使用问题</h3><p>首先使用jmap查看内存使用情况：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">jmap -histo:live PID</span><br></pre></td></tr></table></figure>
+<h2 id="问题解决过程"><a href="#问题解决过程" class="headerlink" title="问题解决过程"></a>问题解决过程</h2><h3 id="排除应用程序的内存使用问题"><a href="#排除应用程序的内存使用问题" class="headerlink" title="排除应用程序的内存使用问题"></a>排除应用程序的内存使用问题</h3><p>首先使用 jmap 查看内存使用情况：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">jmap -histo:live PID</span><br></pre></td></tr></tbody></table></figure>
 
 <p>这个命令把程序中当前的对象按照个数和占用的空间排序以后打印出来。这里没有发现使用异常的对象。</p>
-<h3 id="排除Cache内容过多的问题"><a href="#排除Cache内容过多的问题" class="headerlink" title="排除Cache内容过多的问题"></a>排除Cache内容过多的问题</h3><p>如果Cache内容过多也会导致JVM老年代容易被用满导致频繁GC，因此调出GC日志进行查看，发现每次GC以后内存使用一般是从20G降低到5G左右，因此常驻内存的Cache不是导致GC长时间卡顿的根本原因。对于GC LOG的查看有多种方式，使用VisualVM比较直观，需要使用VisualGC：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-632740fc2428e4ff.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"></p>
-<p>从图中我们可以看到Eden区和老年代的空间分配，由于整体内存是20G，设置<code>-XX:NewRatio=2</code>。因此老年代是14G，Eden区＋S0+S1&#x3D;7G。</p>
-<h3 id="调整GC时间点（成功率抖动问题加重）"><a href="#调整GC时间点（成功率抖动问题加重）" class="headerlink" title="调整GC时间点（成功率抖动问题加重）"></a>调整GC时间点（成功率抖动问题加重）</h3><p>如果GC需要处理的内存量比较大，执行的时间也就比较长，STW （Stop the World）时间也就更长。按照这个思路调整CMS启动的时间点，希望提早GC，也就是让GC变得更加频繁但是期望每次执行的时间较少。添加了下面这两个参数：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">-XX:+UseCMSInitiatingOccupancyOnly</span><br><span class="line">-XX:CMSInitiatingOccupancyFraction=50</span><br></pre></td></tr></table></figure>
+<h3 id="排除Cache内容过多的问题"><a href="#排除Cache内容过多的问题" class="headerlink" title="排除Cache内容过多的问题"></a>排除 Cache 内容过多的问题</h3><p>如果 Cache 内容过多也会导致 JVM 老年代容易被用满导致频繁 GC，因此调出 GC 日志进行查看，发现每次 GC 以后内存使用一般是从 20G 降低到 5G 左右，因此常驻内存的 Cache 不是导致 GC 长时间卡顿的根本原因。对于 GC LOG 的查看有多种方式，使用 VisualVM 比较直观，需要使用 VisualGC：</p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-632740fc2428e4ff.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"></p>
+<p>从图中我们可以看到 Eden 区和老年代的空间分配，由于整体内存是 20G，设置<code>-XX:NewRatio=2</code>。因此老年代是 14G，Eden 区＋S0+S1=7G。</p>
+<h3 id="调整GC时间点（成功率抖动问题加重）"><a href="#调整GC时间点（成功率抖动问题加重）" class="headerlink" title="调整GC时间点（成功率抖动问题加重）"></a>调整 GC 时间点（成功率抖动问题加重）</h3><p>如果 GC 需要处理的内存量比较大，执行的时间也就比较长，STW （Stop the World）时间也就更长。按照这个思路调整 CMS 启动的时间点，希望提早 GC，也就是让 GC 变得更加频繁但是期望每次执行的时间较少。添加了下面这两个参数：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">-XX:+UseCMSInitiatingOccupancyOnly</span><br><span class="line">-XX:CMSInitiatingOccupancyFraction=50</span><br></pre></td></tr></tbody></table></figure>
 
-<p>意思是说在Old区使用了50%的时候触发GC。实验后发现GC的频率有所增加，但是每次GC造成的成功率降低现象并没有减弱，因此弃用这两个参数。</p>
-<h3 id="调整对象在年轻代内存中驻留的时间（效果不明显）"><a href="#调整对象在年轻代内存中驻留的时间（效果不明显）" class="headerlink" title="调整对象在年轻代内存中驻留的时间（效果不明显）"></a>调整对象在年轻代内存中驻留的时间（效果不明显）</h3><p>如果能够降低老年代GC的频率也可以达到降低GC影响的目的，因此尝试让对象在年轻代内存中进行更长时间的驻留，提升这些对象在年轻代GC时候被销毁的概率。使用参数<code>-XX:MaxTenuringThreshold=31</code>调整以后收效不明显。</p>
+<p>意思是说在 Old 区使用了 50% 的时候触发 GC。实验后发现 GC 的频率有所增加，但是每次 GC 造成的成功率降低现象并没有减弱，因此弃用这两个参数。</p>
+<h3 id="调整对象在年轻代内存中驻留的时间（效果不明显）"><a href="#调整对象在年轻代内存中驻留的时间（效果不明显）" class="headerlink" title="调整对象在年轻代内存中驻留的时间（效果不明显）"></a>调整对象在年轻代内存中驻留的时间（效果不明显）</h3><p>如果能够降低老年代 GC 的频率也可以达到降低 GC 影响的目的，因此尝试让对象在年轻代内存中进行更长时间的驻留，提升这些对象在年轻代 GC 时候被销毁的概率。使用参数<code>-XX:MaxTenuringThreshold=31</code>调整以后收效不明显。</p>
 <blockquote>
-<p>备注：<br>1、MaxTenuringThreshold 在1.5.0_05之前最大值可以设置为31，1.5.0_06以后最大值可以设置为15，超过15会被认为无限大。参考：<a target="_blank" rel="noopener" href="https://sourcevirtues.com/2013/03/29/never-set-gc-parameter-maxtenuringthreshold-greater-than-15/">Never set GC parameter -XX:MaxTenuringThreshold greater than 15</a><br>2、提升年轻代GC被销毁的概率，只是调整这个参数效果不大，第二次age的值会重新计算，参考：<a target="_blank" rel="noopener" href="http://bluedavy.me/?p=70">说说MaxTenuringThreshold这个参数</a></p>
+<p>备注：<br>1、MaxTenuringThreshold 在 1.5.0_05 之前最大值可以设置为 31，1.5.0_06 以后最大值可以设置为 15，超过 15 会被认为无限大。参考：<a target="_blank" rel="noopener" href="https://sourcevirtues.com/2013/03/29/never-set-gc-parameter-maxtenuringthreshold-greater-than-15/">Never set GC parameter -XX:MaxTenuringThreshold greater than 15</a><br>2、提升年轻代 GC 被销毁的概率，只是调整这个参数效果不大，第二次 age 的值会重新计算，参考：<a target="_blank" rel="noopener" href="http://bluedavy.me/?p=70">说说 MaxTenuringThreshold 这个参数</a></p>
 </blockquote>
-<h3 id="CMS-Remark之前强制进行年轻代的GC"><a href="#CMS-Remark之前强制进行年轻代的GC" class="headerlink" title="CMS-Remark之前强制进行年轻代的GC"></a>CMS-Remark之前强制进行年轻代的GC</h3><p>首先补充一下CMS的相关知识，在CMS整个过程中有两个步骤是STW的，如图红色部分：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-1a0da18dd572c207.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"></p>
-<p>CMS并非没有暂停，而是用两次短暂停来替代串行标记整理算法的长暂停，它的收集周期是这样：</p>
+<h3 id="CMS-Remark之前强制进行年轻代的GC"><a href="#CMS-Remark之前强制进行年轻代的GC" class="headerlink" title="CMS-Remark之前强制进行年轻代的GC"></a>CMS-Remark 之前强制进行年轻代的 GC</h3><p>首先补充一下 CMS 的相关知识，在 CMS 整个过程中有两个步骤是 STW 的，如图红色部分：</p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-1a0da18dd572c207.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"></p>
+<p>CMS 并非没有暂停，而是用两次短暂停来替代串行标记整理算法的长暂停，它的收集周期是这样：</p>
 <ul>
-<li>1、初始标记(CMS-initial-mark)，从root对象开始标记存活的对象</li>
-<li>2、并发标记(CMS-concurrent-mark)</li>
-<li>3、重新标记(CMS-remark)，暂停所有应用程序线程，重新标记并发标记阶段遗漏的对象（在并发标记阶段结束后对象状态的更新导致）</li>
-<li>4、并发清除(CMS-concurrent-sweep)</li>
-<li>5、并发重设状态等待下次CMS的触发(CMS-concurrent-reset)</li>
+<li>1、初始标记 (CMS-initial-mark)，从 root 对象开始标记存活的对象</li>
+<li>2、并发标记 (CMS-concurrent-mark)</li>
+<li>3、重新标记 (CMS-remark)，暂停所有应用程序线程，重新标记并发标记阶段遗漏的对象（在并发标记阶段结束后对象状态的更新导致）</li>
+<li>4、并发清除 (CMS-concurrent-sweep)</li>
+<li>5、并发重设状态等待下次 CMS 的触发 (CMS-concurrent-reset)</li>
 </ul>
-<p>通过GC日志和成功率下降的时间点进行比对发现并不是每一次老年代GC都会导致成功率的下降，但是从中发现了一个规律：</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-1de777a5285dc4cd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"></p>
-<p>前两次GC CMS-Remark过程在4s左右造成了成功率的下降，但是第三次GC并没有对成功率造成明显的影响，CMS-Remark只有0.18s。Java HTTP 服务是通过Nginx进行反向代理的，nginx设置的超时时间是3s，所以如果GC卡顿在3s以内就不会对成功率造成太大的影响。</p>
-<p>从GC日志中又发现一个信息：</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-2fb127bcc81ae0fa.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"></p>
-<p>在文档和相关资料中没有找到蓝色部分的含义，猜测是remark处理的内存量，处理的越多就越慢。添加下面两个参数强制在remark阶段和FULL GC阶段之前先在进行一次年轻代的GC，这样需要进行处理的内存量就不会太多。</p>
+<p>通过 GC 日志和成功率下降的时间点进行比对发现并不是每一次老年代 GC 都会导致成功率的下降，但是从中发现了一个规律：</p>
+<p><img src="http://upload-images.jianshu.io/upload_images/292448-1de777a5285dc4cd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"></p>
+<p>前两次 GC CMS-Remark 过程在 4s 左右造成了成功率的下降，但是第三次 GC 并没有对成功率造成明显的影响，CMS-Remark 只有 0.18s。Java HTTP 服务是通过 Nginx 进行反向代理的，nginx 设置的超时时间是 3s，所以如果 GC 卡顿在 3s 以内就不会对成功率造成太大的影响。</p>
+<p>从 GC 日志中又发现一个信息：</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-2fb127bcc81ae0fa.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"></p>
+<p>在文档和相关资料中没有找到蓝色部分的含义，猜测是 remark 处理的内存量，处理的越多就越慢。添加下面两个参数强制在 remark 阶段和 FULL GC 阶段之前先在进行一次年轻代的 GC，这样需要进行处理的内存量就不会太多。</p>
 <blockquote>
-<p>备注：<br>1、蓝色部分的含义：remark标记需要清理对象的容量。关于如何分析CMS日志，可以参考这篇文章：<a target="_blank" rel="noopener" href="http://ifeve.com/jvm-cms-log/">了解 CMS 垃圾回收日志</a><br>2、FULL GC阶段之前先在进行一次年轻代的GC的意义是：Young区对象引用了Old区的对象，如果在Old区进行清理之前不进行Young区清理，就会导致Old区被young区引用的对象无法释放。可以参考这篇文章：<a target="_blank" rel="noopener" href="http://mp.weixin.qq.com/s/HKdpmmvJKq45QZdV4Q2cYQ">假笨说-又抓了一个导致频繁GC的鬼–数组动态扩容</a></p>
+<p>备注：<br>1、蓝色部分的含义：remark 标记需要清理对象的容量。关于如何分析 CMS 日志，可以参考这篇文章：<a target="_blank" rel="noopener" href="http://ifeve.com/jvm-cms-log/">了解 CMS 垃圾回收日志</a><br>2、FULL GC 阶段之前先在进行一次年轻代的 GC 的意义是：Young 区对象引用了 Old 区的对象，如果在 Old 区进行清理之前不进行 Young 区清理，就会导致 Old 区被 young 区引用的对象无法释放。可以参考这篇文章：<a target="_blank" rel="noopener" href="http://mp.weixin.qq.com/s/HKdpmmvJKq45QZdV4Q2cYQ">假笨说 - 又抓了一个导致频繁 GC 的鬼–数组动态扩容</a></p>
 </blockquote>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">-XX:+ScavengeBeforeFullGC </span><br><span class="line">-XX:+CMSScavengeBeforeRemark</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">-XX:+ScavengeBeforeFullGC </span><br><span class="line">-XX:+CMSScavengeBeforeRemark</span><br></pre></td></tr></tbody></table></figure>
 
-<p>调优以后效果很明显，下面是两台配置完全相同的服务器在同一时间段的成功率和响应时间监控图，第一个没有添加强制年轻代GC的参数。</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-7b30aa2ba7127a14.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"><br><img src="https://upload-images.jianshu.io/upload_images/292448-4ca2f9af93be9f06.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240"></p>
-<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>1、在CMS-remark阶段需要对堆中所有的内存对象进行处理，如果在这个阶段之前强制执行一次年轻代的GC会大量减少remark需要处理的内存数量，进而降低JVM卡顿对成功率的影响。<br>2、对于Java HTTP服务，JVM的卡顿时间应该小于HTTP客户端的调用超时时间，否则JVM卡顿会对成功率造成影响。</p>
+<p>调优以后效果很明显，下面是两台配置完全相同的服务器在同一时间段的成功率和响应时间监控图，第一个没有添加强制年轻代 GC 的参数。</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/292448-7b30aa2ba7127a14.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"><br><img src="https://upload-images.jianshu.io/upload_images/292448-4ca2f9af93be9f06.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" loading="lazy"></p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>1、在 CMS-remark 阶段需要对堆中所有的内存对象进行处理，如果在这个阶段之前强制执行一次年轻代的 GC 会大量减少 remark 需要处理的内存数量，进而降低 JVM 卡顿对成功率的影响。<br>2、对于 Java HTTP 服务，JVM 的卡顿时间应该小于 HTTP 客户端的调用超时时间，否则 JVM 卡顿会对成功率造成影响。</p>
 
     </div>
 
@@ -339,13 +379,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/19/JVM/%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F-%E5%86%85%E5%AD%98%E6%BA%A2%E5%87%BA/" rel="prev" title="内存泄漏-内存溢出">
-                  <i class="fa fa-angle-left"></i> 内存泄漏-内存溢出
+                <a href="/2019/04/19/JVM/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Java%E8%99%9A%E6%8B%9F%E6%9C%BA/" rel="prev" title="深入理解 Java 虚拟机">
+                  <i class="fa fa-angle-left"></i> 深入理解 Java 虚拟机
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E5%9B%9B)-jvm%E8%B0%83%E4%BC%98-%E5%91%BD%E4%BB%A4%E7%AF%87/" rel="next" title="JVM系列(四)-jvm调优-命令篇">
-                  JVM系列(四)-jvm调优-命令篇 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/19/JVM/jvm%E7%B3%BB%E5%88%97(%E5%8D%81)-JVM%E6%BC%94%E8%AE%B2PPT%E5%88%86%E4%BA%AB/" rel="next" title="JVM 系列 (十)-JVM 演讲 PPT 分享">
+                  JVM 系列 (十)-JVM 演讲 PPT 分享 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -373,6 +413,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -407,6 +461,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

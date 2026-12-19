@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在MongoDB中，可以使用GridFS保存二进制文件。本文介绍如何使用GridFsTemplate保存和读取图片文件。 1. GridFS - 保存（使用Spring注解方式）1234567891011121314151617181920212223242526272829303132impor…">
+    <meta name="description" content="在 MongoDB 中，可以使用 GridFS 保存二进制文件。本文介绍如何使用GridFsTemplate保存和读取图片文件。 1. GridFS - 保存（使用 Spring 注解方式）123456789101112131415161718192021222324252627282930313…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Spring Data MongoDB：使用GridFS保存二进制文件">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/index.html">
+<meta property="og:title" content="Spring Data MongoDB：使用 GridFS 保存二进制文件">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="在MongoDB中，可以使用GridFS保存二进制文件。本文介绍如何使用GridFsTemplate保存和读取图片文件。 1. GridFS - 保存（使用Spring注解方式）1234567891011121314151617181920212223242526272829303132impor…">
+<meta property="og:description" content="在 MongoDB 中，可以使用 GridFS 保存二进制文件。本文介绍如何使用GridFsTemplate保存和读取图片文件。 1. GridFS - 保存（使用 Spring 注解方式）123456789101112131415161718192021222324252627282930313…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.827Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/","path":"2019/04/21/MongoDB/Spring Data MongoDB：使用GridFS保存二进制文件/","title":"Spring Data MongoDB：使用GridFS保存二进制文件"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/","path":"2019/04/21/MongoDB/Spring Data MongoDB：使用GridFS保存二进制文件/","title":"Spring Data MongoDB：使用 GridFS 保存二进制文件"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Spring Data MongoDB：使用GridFS保存二进制文件 | Zong's Blog</title>
+<title>Spring Data MongoDB：使用 GridFS 保存二进制文件 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-GridFS-%E4%BF%9D%E5%AD%98%EF%BC%88%E4%BD%BF%E7%94%A8Spring%E6%B3%A8%E8%A7%A3%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">1. GridFS - 保存（使用Spring注解方式）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-GridFS-%E8%AF%BB%E5%8F%96%EF%BC%88%E4%BD%BF%E7%94%A8xml%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">2. GridFS - 读取（使用xml方式）</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-GridFS-%E4%BF%9D%E5%AD%98%EF%BC%88%E4%BD%BF%E7%94%A8Spring%E6%B3%A8%E8%A7%A3%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">1. GridFS - 保存（使用 Spring 注解方式）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-GridFS-%E8%AF%BB%E5%8F%96%EF%BC%88%E4%BD%BF%E7%94%A8xml%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">2. GridFS - 读取（使用 xml 方式）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E4%BF%9D%E5%AD%98%E5%9B%BE%E7%89%87/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Java MongoDB 保存图片
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2022/02/19/hello-world/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-19</time>
+        <br>
+      Hello World
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Java MongoDB 更新
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      在 Windows 上安装 MongoDB
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E5%88%A0%E9%99%A4/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Java MongoDB 删除
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Spring Data MongoDB：使用GridFS保存二进制文件 | Zong's Blog">
+      <meta itemprop="name" content="Spring Data MongoDB：使用 GridFS 保存二进制文件 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Spring Data MongoDB：使用GridFS保存二进制文件
+          Spring Data MongoDB：使用 GridFS 保存二进制文件
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>92</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,17 +336,17 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在MongoDB中，可以使用GridFS保存二进制文件。本文介绍如何使用<code>GridFsTemplate</code>保存和读取图片文件。</p>
-<h2 id="1-GridFS-保存（使用Spring注解方式）"><a href="#1-GridFS-保存（使用Spring注解方式）" class="headerlink" title="1. GridFS - 保存（使用Spring注解方式）"></a>1. GridFS - 保存（使用Spring注解方式）</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.context.annotation.Bean;</span><br><span class="line">import org.springframework.context.annotation.Configuration;</span><br><span class="line">import org.springframework.data.mongodb.config.AbstractMongoConfiguration;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsTemplate;</span><br><span class="line"></span><br><span class="line">import com.mongodb.Mongo;</span><br><span class="line">import com.mongodb.MongoClient;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Spring MongoDB configuration file</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line">@Configuration</span><br><span class="line">public class SpringMongoConfig extends AbstractMongoConfiguration&#123;</span><br><span class="line"></span><br><span class="line">	@Bean</span><br><span class="line">	public GridFsTemplate gridFsTemplate() throws Exception &#123;</span><br><span class="line">		return new GridFsTemplate(mongoDbFactory(), mappingMongoConverter());</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	@Override</span><br><span class="line">	protected String getDatabaseName() &#123;</span><br><span class="line">		return &quot;yourdb&quot;;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	@Override</span><br><span class="line">	@Bean</span><br><span class="line">	public Mongo mongo() throws Exception &#123;</span><br><span class="line">		return new MongoClient(&quot;127.0.0.1&quot;);</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>在 MongoDB 中，可以使用 GridFS 保存二进制文件。本文介绍如何使用<code>GridFsTemplate</code>保存和读取图片文件。</p>
+<h2 id="1-GridFS-保存（使用Spring注解方式）"><a href="#1-GridFS-保存（使用Spring注解方式）" class="headerlink" title="1. GridFS - 保存（使用Spring注解方式）"></a>1. GridFS - 保存（使用 Spring 注解方式）</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.context.annotation.Bean;</span><br><span class="line">import org.springframework.context.annotation.Configuration;</span><br><span class="line">import org.springframework.data.mongodb.config.AbstractMongoConfiguration;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsTemplate;</span><br><span class="line"></span><br><span class="line">import com.mongodb.Mongo;</span><br><span class="line">import com.mongodb.MongoClient;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Spring MongoDB configuration file</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line">@Configuration</span><br><span class="line">public class SpringMongoConfig extends AbstractMongoConfiguration{</span><br><span class="line"></span><br><span class="line">	@Bean</span><br><span class="line">	public GridFsTemplate gridFsTemplate() throws Exception {</span><br><span class="line">		return new GridFsTemplate(mongoDbFactory(), mappingMongoConverter());</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	@Override</span><br><span class="line">	protected String getDatabaseName() {</span><br><span class="line">		return "yourdb";</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	@Override</span><br><span class="line">	@Bean</span><br><span class="line">	public Mongo mongo() throws Exception {</span><br><span class="line">		return new MongoClient("127.0.0.1");</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br></pre></td><td class="code"><pre><span class="line">import java.io.FileInputStream;</span><br><span class="line">import java.io.FileNotFoundException;</span><br><span class="line">import java.io.IOException;</span><br><span class="line">import java.io.InputStream;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.annotation.AnnotationConfigApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsOperations;</span><br><span class="line"></span><br><span class="line">import com.mkyong.config.SpringMongoConfig;</span><br><span class="line">import com.mongodb.BasicDBObject;</span><br><span class="line">import com.mongodb.DBObject;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * GridFs example</span><br><span class="line"> *</span><br><span class="line"> * @author zong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class GridFsAppStore &#123;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line"></span><br><span class="line">	ApplicationContext ctx =</span><br><span class="line">                     new AnnotationConfigApplicationContext(SpringMongoConfig.class);</span><br><span class="line">	GridFsOperations gridOperations =</span><br><span class="line">                      (GridFsOperations) ctx.getBean(&quot;gridFsTemplate&quot;);</span><br><span class="line"></span><br><span class="line">	DBObject metaData = new BasicDBObject();</span><br><span class="line">	metaData.put(&quot;extra1&quot;, &quot;anything 1&quot;);</span><br><span class="line">	metaData.put(&quot;extra2&quot;, &quot;anything 2&quot;);</span><br><span class="line"></span><br><span class="line">	InputStream inputStream = null;</span><br><span class="line">	try &#123;</span><br><span class="line">		inputStream = new FileInputStream(&quot;/Users/mkyong/Downloads/testing.png&quot;);</span><br><span class="line">		gridOperations.store(inputStream, &quot;testing.png&quot;, &quot;image/png&quot;, metaData);</span><br><span class="line"></span><br><span class="line">	&#125; catch (FileNotFoundException e) &#123;</span><br><span class="line">		e.printStackTrace();</span><br><span class="line">	&#125; finally &#123;</span><br><span class="line">		if (inputStream != null) &#123;</span><br><span class="line">			try &#123;</span><br><span class="line">				inputStream.close();</span><br><span class="line">			&#125; catch (IOException e) &#123;</span><br><span class="line">				e.printStackTrace();</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">		System.out.println(&quot;Done&quot;);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br></pre></td><td class="code"><pre><span class="line">import java.io.FileInputStream;</span><br><span class="line">import java.io.FileNotFoundException;</span><br><span class="line">import java.io.IOException;</span><br><span class="line">import java.io.InputStream;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.annotation.AnnotationConfigApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsOperations;</span><br><span class="line"></span><br><span class="line">import com.mkyong.config.SpringMongoConfig;</span><br><span class="line">import com.mongodb.BasicDBObject;</span><br><span class="line">import com.mongodb.DBObject;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * GridFs example</span><br><span class="line"> *</span><br><span class="line"> * @author zong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class GridFsAppStore {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line"></span><br><span class="line">	ApplicationContext ctx =</span><br><span class="line">                     new AnnotationConfigApplicationContext(SpringMongoConfig.class);</span><br><span class="line">	GridFsOperations gridOperations =</span><br><span class="line">                      (GridFsOperations) ctx.getBean("gridFsTemplate");</span><br><span class="line"></span><br><span class="line">	DBObject metaData = new BasicDBObject();</span><br><span class="line">	metaData.put("extra1", "anything 1");</span><br><span class="line">	metaData.put("extra2", "anything 2");</span><br><span class="line"></span><br><span class="line">	InputStream inputStream = null;</span><br><span class="line">	try {</span><br><span class="line">		inputStream = new FileInputStream("/Users/mkyong/Downloads/testing.png");</span><br><span class="line">		gridOperations.store(inputStream, "testing.png", "image/png", metaData);</span><br><span class="line"></span><br><span class="line">	} catch (FileNotFoundException e) {</span><br><span class="line">		e.printStackTrace();</span><br><span class="line">	} finally {</span><br><span class="line">		if (inputStream != null) {</span><br><span class="line">			try {</span><br><span class="line">				inputStream.close();</span><br><span class="line">			} catch (IOException e) {</span><br><span class="line">				e.printStackTrace();</span><br><span class="line">			}</span><br><span class="line">		}</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">		System.out.println("Done");</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<p>使用MongoDB控制台查看保存的文件：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">&gt; show dbs</span><br><span class="line">yourdb	0.203125GB</span><br><span class="line"></span><br><span class="line">&gt; use yourdb</span><br><span class="line">switched to db yourdb</span><br><span class="line"></span><br><span class="line">&gt; show collections</span><br><span class="line">fs.chunks</span><br><span class="line">fs.files</span><br><span class="line">system.indexes</span><br><span class="line"></span><br><span class="line">&gt; db.fs.files.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;51641c5630045c9b3db35afc&quot;), &quot;chunkSize&quot; : NumberLong(262144),</span><br><span class="line">&quot;length&quot; : NumberLong(4238), &quot;md5&quot; : &quot;9969527cd95a5a573f15e953f0036800&quot;, &quot;filename&quot; : &quot;testing.png&quot;,</span><br><span class="line">&quot;contentType&quot; : &quot;image/png&quot;, &quot;uploadDate&quot; : ISODate(&quot;2013-04-09T13:49:10.104Z&quot;),</span><br><span class="line">&quot;aliases&quot; : null, &quot;metadata&quot; : &#123; &quot;extra1&quot; : &quot;anything 1&quot;, &quot;extra2&quot; : &quot;anything 2&quot; &#125; &#125;</span><br><span class="line">&gt;</span><br><span class="line"></span><br><span class="line">&gt; db.fs.chunks.find()</span><br><span class="line">&#123; &quot;_id&quot; : ObjectId(&quot;51641c5630045c9b3db35afd&quot;),</span><br><span class="line">&quot;files_id&quot; : ObjectId(&quot;51641c5630045c9b3db35afc&quot;), &quot;n&quot; : 0,</span><br><span class="line">&quot;data&quot; : BinData(0,&quot;/9j/4AAQSkZJRgABAgAAZ......EQH/9k=&quot;) &#125;</span><br></pre></td></tr></table></figure>
+<p>使用 MongoDB 控制台查看保存的文件：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">&gt; show dbs</span><br><span class="line">yourdb	0.203125GB</span><br><span class="line"></span><br><span class="line">&gt; use yourdb</span><br><span class="line">switched to db yourdb</span><br><span class="line"></span><br><span class="line">&gt; show collections</span><br><span class="line">fs.chunks</span><br><span class="line">fs.files</span><br><span class="line">system.indexes</span><br><span class="line"></span><br><span class="line">&gt; db.fs.files.find()</span><br><span class="line">{ "_id" : ObjectId("51641c5630045c9b3db35afc"), "chunkSize" : NumberLong(262144),</span><br><span class="line">"length" : NumberLong(4238), "md5" : "9969527cd95a5a573f15e953f0036800", "filename" : "testing.png",</span><br><span class="line">"contentType" : "image/png", "uploadDate" : ISODate("2013-04-09T13:49:10.104Z"),</span><br><span class="line">"aliases" : null, "metadata" : { "extra1" : "anything 1", "extra2" : "anything 2" } }</span><br><span class="line">&gt;</span><br><span class="line"></span><br><span class="line">&gt; db.fs.chunks.find()</span><br><span class="line">{ "_id" : ObjectId("51641c5630045c9b3db35afd"),</span><br><span class="line">"files_id" : ObjectId("51641c5630045c9b3db35afc"), "n" : 0,</span><br><span class="line">"data" : BinData(0,"/9j/4AAQSkZJRgABAgAAZ......EQH/9k=") }</span><br></pre></td></tr></tbody></table></figure>
 <p>图片信息保存在<code>fs.files</code>，图片的二进制流保存在<code>fs.chunks</code>，通过<code>_id</code>和<code>files_id</code>关联。</p>
-<h2 id="2-GridFS-读取（使用xml方式）"><a href="#2-GridFS-读取（使用xml方式）" class="headerlink" title="2. GridFS - 读取（使用xml方式）"></a>2. GridFS - 读取（使用xml方式）</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span><br><span class="line">&lt;beans xmlns=&quot;http://www.springframework.org/schema/beans&quot;</span><br><span class="line">	xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span><br><span class="line">	xmlns:mongo=&quot;http://www.springframework.org/schema/data/mongo&quot;</span><br><span class="line">	xsi:schemaLocation=&quot;http://www.springframework.org/schema/data/mongo</span><br><span class="line">       http://www.springframework.org/schema/data/mongo/spring-mongo.xsd</span><br><span class="line">       http://www.springframework.org/schema/beans</span><br><span class="line">       http://www.springframework.org/schema/beans/spring-beans.xsd&quot;&gt;</span><br><span class="line"></span><br><span class="line">	&lt;mongo:db-factory id=&quot;mongoDbFactory&quot; dbname=&quot;yourdb&quot; /&gt;</span><br><span class="line">	&lt;mongo:mapping-converter id=&quot;converter&quot; /&gt;</span><br><span class="line"></span><br><span class="line">	&lt;bean name=&quot;gridFsTemplate&quot;</span><br><span class="line">		class=&quot;org.springframework.data.mongodb.gridfs.GridFsTemplate&quot;&gt;</span><br><span class="line">		&lt;constructor-arg ref=&quot;mongoDbFactory&quot; /&gt;</span><br><span class="line">		&lt;constructor-arg ref=&quot;converter&quot; /&gt;</span><br><span class="line">	&lt;/bean&gt;</span><br><span class="line"></span><br><span class="line">&lt;/beans&gt;</span><br></pre></td></tr></table></figure>
+<h2 id="2-GridFS-读取（使用xml方式）"><a href="#2-GridFS-读取（使用xml方式）" class="headerlink" title="2. GridFS - 读取（使用xml方式）"></a>2. GridFS - 读取（使用 xml 方式）</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span><br><span class="line">&lt;beans xmlns="http://www.springframework.org/schema/beans"</span><br><span class="line">	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"</span><br><span class="line">	xmlns:mongo="http://www.springframework.org/schema/data/mongo"</span><br><span class="line">	xsi:schemaLocation="http://www.springframework.org/schema/data/mongo</span><br><span class="line">       http://www.springframework.org/schema/data/mongo/spring-mongo.xsd</span><br><span class="line">       http://www.springframework.org/schema/beans</span><br><span class="line">       http://www.springframework.org/schema/beans/spring-beans.xsd"&gt;</span><br><span class="line"></span><br><span class="line">	&lt;mongo:db-factory id="mongoDbFactory" dbname="yourdb" /&gt;</span><br><span class="line">	&lt;mongo:mapping-converter id="converter" /&gt;</span><br><span class="line"></span><br><span class="line">	&lt;bean name="gridFsTemplate"</span><br><span class="line">		class="org.springframework.data.mongodb.gridfs.GridFsTemplate"&gt;</span><br><span class="line">		&lt;constructor-arg ref="mongoDbFactory" /&gt;</span><br><span class="line">		&lt;constructor-arg ref="converter" /&gt;</span><br><span class="line">	&lt;/bean&gt;</span><br><span class="line"></span><br><span class="line">&lt;/beans&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line">import java.io.IOException;</span><br><span class="line">import java.util.List;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.support.GenericXmlApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Criteria;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Query;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsOperations;</span><br><span class="line"></span><br><span class="line">import com.mongodb.BasicDBObject;</span><br><span class="line">import com.mongodb.DBObject;</span><br><span class="line">import com.mongodb.gridfs.GridFSDBFile;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * GridFs example</span><br><span class="line"> *</span><br><span class="line"> * @author zong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class GridFsAppRead &#123;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line"></span><br><span class="line">	ApplicationContext ctx =</span><br><span class="line">              new GenericXmlApplicationContext(&quot;SpringConfig.xml&quot;);</span><br><span class="line">	GridFsOperations gridOperations =</span><br><span class="line">              (GridFsOperations) ctx.getBean(&quot;gridFsTemplate&quot;);</span><br><span class="line"></span><br><span class="line">	List&lt;GridFSDBFile&gt; result = gridOperations.find(</span><br><span class="line">               new Query().addCriteria(Criteria.where(&quot;filename&quot;).is(&quot;testing.png&quot;)));</span><br><span class="line"></span><br><span class="line">	for (GridFSDBFile file : result) &#123;</span><br><span class="line">		try &#123;</span><br><span class="line">			System.out.println(file.getFilename());</span><br><span class="line">			System.out.println(file.getContentType());</span><br><span class="line"></span><br><span class="line">			//save as another image</span><br><span class="line">			file.writeTo(&quot;/Users/mkyong/Downloads/new-testing.png&quot;);</span><br><span class="line">		&#125; catch (IOException e) &#123;</span><br><span class="line">			e.printStackTrace();</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	System.out.println(&quot;Done&quot;);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line">import java.io.IOException;</span><br><span class="line">import java.util.List;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.support.GenericXmlApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Criteria;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Query;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsOperations;</span><br><span class="line"></span><br><span class="line">import com.mongodb.BasicDBObject;</span><br><span class="line">import com.mongodb.DBObject;</span><br><span class="line">import com.mongodb.gridfs.GridFSDBFile;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * GridFs example</span><br><span class="line"> *</span><br><span class="line"> * @author zong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class GridFsAppRead {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line"></span><br><span class="line">	ApplicationContext ctx =</span><br><span class="line">              new GenericXmlApplicationContext("SpringConfig.xml");</span><br><span class="line">	GridFsOperations gridOperations =</span><br><span class="line">              (GridFsOperations) ctx.getBean("gridFsTemplate");</span><br><span class="line"></span><br><span class="line">	List&lt;GridFSDBFile&gt; result = gridOperations.find(</span><br><span class="line">               new Query().addCriteria(Criteria.where("filename").is("testing.png")));</span><br><span class="line"></span><br><span class="line">	for (GridFSDBFile file : result) {</span><br><span class="line">		try {</span><br><span class="line">			System.out.println(file.getFilename());</span><br><span class="line">			System.out.println(file.getContentType());</span><br><span class="line"></span><br><span class="line">			//save as another image</span><br><span class="line">			file.writeTo("/Users/mkyong/Downloads/new-testing.png");</span><br><span class="line">		} catch (IOException e) {</span><br><span class="line">			e.printStackTrace();</span><br><span class="line">		}</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	System.out.println("Done");</span><br><span class="line"></span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -292,13 +360,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/%E5%9C%A8Ubuntu%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="prev" title="在Ubuntu上安装MongoDB">
-                  <i class="fa fa-angle-left"></i> 在Ubuntu上安装MongoDB
+                <a href="/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="prev" title="MongoDB 基本操作">
+                  <i class="fa fa-angle-left"></i> MongoDB 基本操作
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/mongodb%E5%AF%BC%E5%85%A5%E5%AF%BC%E5%87%BA/" rel="next" title="MongoDB导入导出">
-                  MongoDB导入导出 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%9F%A5%E8%AF%A2/" rel="next" title="Spring Data MongoDB 查询">
+                  Spring Data MongoDB 查询 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -326,6 +394,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -360,6 +442,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

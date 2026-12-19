@@ -17,26 +17,28 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文整理自 2026 年 12 月的最新的社区数据，包含选型建议、配置示例和安全避坑指南，建议收藏备用。  为什么要用 MySQL MCP？以前让 AI 帮忙查数据，流程是这样的：你描述表结构 → 它写 SQL → 你复制到客户端执行 → 报错了再贴回来……来回折腾。 有了 MySQL MCP（M…">
+    <meta name="description" content="本文整理自 2026 年 12 月的最新的社区数据，包含选型建议、配置示例和安全避坑指南，建议收藏备用。  为什么要用 MySQL MCP？以前让 AI 帮忙查数据，流程是这样的：你描述表结构 → 它写 SQL → 你复制到客户端执行 → 报错了再贴回来…… 来回折腾。 有了 MySQL MCP（…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐">
-<meta property="og:url" content="http://yoursite.com/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/index.html">
+<meta property="og:url" content="https://zkzong.github.io/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="本文整理自 2026 年 12 月的最新的社区数据，包含选型建议、配置示例和安全避坑指南，建议收藏备用。  为什么要用 MySQL MCP？以前让 AI 帮忙查数据，流程是这样的：你描述表结构 → 它写 SQL → 你复制到客户端执行 → 报错了再贴回来……来回折腾。 有了 MySQL MCP（M…">
+<meta property="og:description" content="本文整理自 2026 年 12 月的最新的社区数据，包含选型建议、配置示例和安全避坑指南，建议收藏备用。  为什么要用 MySQL MCP？以前让 AI 帮忙查数据，流程是这样的：你描述表结构 → 它写 SQL → 你复制到客户端执行 → 报错了再贴回来…… 来回折腾。 有了 MySQL MCP（…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-12-18T15:55:33.099Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/">
+<link rel="canonical" href="https://zkzong.github.io/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/","path":"2026/12/18/AI/让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐/","title":"让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/","path":"2026/12/18/AI/让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐/","title":"让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐 | Zong's Blog</title>
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -160,7 +165,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2022/01/29/Docker/Docker+MySQL%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E5%90%8E%E5%90%AF%E5%8A%A8%E5%A4%B1%E8%B4%A5/" rel="bookmark">
+        <time class="popular-posts-time">2022-01-29</time>
+        <br>
+      Docker+MySQL 修改配置后启动失败
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/" rel="bookmark">
+        <time class="popular-posts-time">2021-02-02</time>
+        <br>
+      MyEclipse web 项目导入 IntelliJ 并部署运行
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2022/02/19/hello-world/" rel="bookmark">
+        <time class="popular-posts-time">2022-02-19</time>
+        <br>
+      Hello World
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/16/Git/Git%20Command/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-16</time>
+        <br>
+      Git Command
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/MySQL/MySQL%20explain%E8%AF%A6%E8%A7%A3/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      MySQL explain 详解
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,7 +266,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -254,6 +307,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.7k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>6 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -265,8 +333,8 @@
     <div class="post-body" itemprop="articleBody"><blockquote>
 <p>本文整理自 2026 年 12 月的最新的社区数据，包含选型建议、配置示例和安全避坑指南，建议收藏备用。</p>
 </blockquote>
-<h2 id="为什么要用-MySQL-MCP？"><a href="#为什么要用-MySQL-MCP？" class="headerlink" title="为什么要用 MySQL MCP？"></a>为什么要用 MySQL MCP？</h2><p>以前让 AI 帮忙查数据，流程是这样的：你描述表结构 → 它写 SQL → 你复制到客户端执行 → 报错了再贴回来……来回折腾。</p>
-<p>有了 <strong>MySQL MCP（Model Context Protocol）</strong>，AI 客户端（Claude Code、Cursor、Cline、Windsurf 等）可以直接连接数据库，自动看表结构、跑查询、分析慢 SQL，真正实现”用自然语言查库”。</p>
+<h2 id="为什么要用-MySQL-MCP？"><a href="#为什么要用-MySQL-MCP？" class="headerlink" title="为什么要用 MySQL MCP？"></a>为什么要用 MySQL MCP？</h2><p>以前让 AI 帮忙查数据，流程是这样的：你描述表结构 → 它写 SQL → 你复制到客户端执行 → 报错了再贴回来…… 来回折腾。</p>
+<p>有了 <strong>MySQL MCP（Model Context Protocol）</strong>，AI 客户端（Claude Code、Cursor、Cline、Windsurf 等）可以直接连接数据库，自动看表结构、跑查询、分析慢 SQL，真正实现 ”用自然语言查库”。</p>
 <p>但问题也来了：市面上 MySQL MCP 少说几十个，到底选哪个？哪些默认只读？哪些适合生产环境？</p>
 <p>我把主流方案都研究了一遍，下面的结论可以直接抄作业。</p>
 <h2 id="先看一眼总览"><a href="#先看一眼总览" class="headerlink" title="先看一眼总览"></a>先看一眼总览</h2><table>
@@ -280,42 +348,42 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub"><strong>bytebase&#x2F;dbhub</strong></a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub"><strong>bytebase/dbhub</strong></a></td>
 <td>TypeScript</td>
 <td>~4k</td>
 <td>配置开启</td>
 <td>通用首选，多数据库</td>
 </tr>
 <tr>
-<td><a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql"><strong>benborla&#x2F;mcp-server-mysql</strong></a></td>
-<td>JS&#x2F;Node</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql"><strong>benborla/mcp-server-mysql</strong></a></td>
+<td>JS/Node</td>
 <td>~2.2k</td>
 <td>✅ 默认只读</td>
 <td>MySQL 专用，稳妥</td>
 </tr>
 <tr>
-<td><a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server"><strong>designcomputer&#x2F;mysql_mcp_server</strong></a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server"><strong>designcomputer/mysql_mcp_server</strong></a></td>
 <td>Python</td>
 <td>~1.4k</td>
 <td>❌ 无只读模式</td>
 <td>快速探索陌生库</td>
 </tr>
 <tr>
-<td><a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops"><strong>call518&#x2F;MCP-MySQL-Ops</strong></a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops"><strong>call518/MCP-MySQL-Ops</strong></a></td>
 <td>Python</td>
 <td>中</td>
 <td>✅ 只读</td>
 <td>DBA 运维诊断</td>
 </tr>
 <tr>
-<td><a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server"><strong>askdba&#x2F;mysql-mcp-server</strong></a></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server"><strong>askdba/mysql-mcp-server</strong></a></td>
 <td>Go</td>
 <td>新秀</td>
 <td>✅ 完全只读</td>
 <td>轻量、审计日志</td>
 </tr>
 <tr>
-<td>厂商托管（<a target="_blank" rel="noopener" href="https://github.com/awslabs/mcp">AWS</a> &#x2F; <a target="_blank" rel="noopener" href="https://github.com/googleapis/mcp-toolbox">Google</a> &#x2F; <a target="_blank" rel="noopener" href="https://github.com/MariaDB/mcp">MariaDB</a> &#x2F; <a target="_blank" rel="noopener" href="https://planetscale.com/docs/connect/mcp">PlanetScale</a>）</td>
+<td>厂商托管（<a target="_blank" rel="noopener" href="https://github.com/awslabs/mcp">AWS</a> / <a target="_blank" rel="noopener" href="https://github.com/googleapis/mcp-toolbox">Google</a> / <a target="_blank" rel="noopener" href="https://github.com/MariaDB/mcp">MariaDB</a> / <a target="_blank" rel="noopener" href="https://planetscale.com/docs/connect/mcp">PlanetScale</a>）</td>
 <td>-</td>
 <td>-</td>
 <td>视产品而定</td>
@@ -325,7 +393,7 @@
 <blockquote>
 <p>数据参考：GitHub、Glama、Bytebase 等公开榜单，Star 数会随时间变化，仅作参考。</p>
 </blockquote>
-<h2 id="1-DBHub：通用首选"><a href="#1-DBHub：通用首选" class="headerlink" title="1. DBHub：通用首选"></a>1. DBHub：通用首选</h2><p>仓库：<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub">github.com&#x2F;bytebase&#x2F;dbhub</a>（MIT 协议）</p>
+<h2 id="1-DBHub：通用首选"><a href="#1-DBHub：通用首选" class="headerlink" title="1. DBHub：通用首选"></a>1. DBHub：通用首选</h2><p>仓库：<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub">github.com/bytebase/dbhub</a>（MIT 协议）</p>
 <p>DBHub 是 <a target="_blank" rel="noopener" href="https://www.bytebase.com/">Bytebase</a> 出品的数据库 MCP 网关，一个服务同时支持 <strong>MySQL、MariaDB、PostgreSQL、SQL Server、Oracle、ClickHouse、SQLite</strong>。</p>
 <p>亮点：</p>
 <ul>
@@ -335,52 +403,52 @@
 <li><strong>活跃</strong>：近期更新频繁，社区响应快</li>
 </ul>
 <p><strong>一行命令体验：</strong></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx <span class="attr">-y</span> @bytebase/dbhub <span class="attr">--transport</span> stdio \</span><br><span class="line">  <span class="attr">--dsn</span> <span class="string">&quot;mysql://user:pass@host:3306/dbname&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx <span class="attr">-y</span> @bytebase/dbhub <span class="attr">--transport</span> stdio \</span><br><span class="line">  <span class="attr">--dsn</span> <span class="string">"mysql://user:pass@host:3306/dbname"</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>进阶玩法</strong>：用 TOML 配置文件，生产库只读、本地库可写，互不影响（DBHub 2.x 起，<code>readonly</code>、<code>max_rows</code> 改为按工具配置）。</p>
-<figure class="highlight toml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># dbhub.toml（DBHub 2.x）</span></span><br><span class="line"><span class="section">[[sources]]</span></span><br><span class="line"><span class="attr">id</span> = <span class="string">&quot;prod&quot;</span></span><br><span class="line"><span class="attr">dsn</span> = <span class="string">&quot;mysql://readonly_user:pass@prod-host:3306/app&quot;</span></span><br><span class="line"><span class="attr">query_timeout</span> = <span class="number">30</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[sources]]</span></span><br><span class="line"><span class="attr">id</span> = <span class="string">&quot;local&quot;</span></span><br><span class="line"><span class="attr">dsn</span> = <span class="string">&quot;mysql://root:pass@localhost:3306/dev&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 只读和行数限制按工具配置</span></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">&quot;execute_sql&quot;</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">&quot;prod&quot;</span></span><br><span class="line"><span class="attr">readonly</span> = <span class="literal">true</span></span><br><span class="line"><span class="attr">max_rows</span> = <span class="number">200</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">&quot;search_objects&quot;</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">&quot;prod&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">&quot;execute_sql&quot;</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">&quot;local&quot;</span></span><br><span class="line"><span class="attr">readonly</span> = <span class="literal">false</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">&quot;search_objects&quot;</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">&quot;local&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight toml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># dbhub.toml（DBHub 2.x）</span></span><br><span class="line"><span class="section">[[sources]]</span></span><br><span class="line"><span class="attr">id</span> = <span class="string">"prod"</span></span><br><span class="line"><span class="attr">dsn</span> = <span class="string">"mysql://readonly_user:pass@prod-host:3306/app"</span></span><br><span class="line"><span class="attr">query_timeout</span> = <span class="number">30</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[sources]]</span></span><br><span class="line"><span class="attr">id</span> = <span class="string">"local"</span></span><br><span class="line"><span class="attr">dsn</span> = <span class="string">"mysql://root:pass@localhost:3306/dev"</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 只读和行数限制按工具配置</span></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">"execute_sql"</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">"prod"</span></span><br><span class="line"><span class="attr">readonly</span> = <span class="literal">true</span></span><br><span class="line"><span class="attr">max_rows</span> = <span class="number">200</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">"search_objects"</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">"prod"</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">"execute_sql"</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">"local"</span></span><br><span class="line"><span class="attr">readonly</span> = <span class="literal">false</span></span><br><span class="line"></span><br><span class="line"><span class="section">[[tools]]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">"search_objects"</span></span><br><span class="line"><span class="attr">source</span> = <span class="string">"local"</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p>启动时加上 <code>--config dbhub.toml</code> 即可。注意：某个数据源一旦配置了 <code>[[tools]]</code>，默认工具就不会自动开启，需要像上面一样把 <code>search_objects</code> 也显式列出来。</p>
 <p><strong>适合</strong>：绝大多数人，尤其是同时用多种数据库、或者想给生产库加一道保险的团队。</p>
-<h2 id="2-benborla-mcp-server-mysql：MySQL-专用，默认最保守"><a href="#2-benborla-mcp-server-mysql：MySQL-专用，默认最保守" class="headerlink" title="2. benborla&#x2F;mcp-server-mysql：MySQL 专用，默认最保守"></a>2. benborla&#x2F;mcp-server-mysql：MySQL 专用，默认最保守</h2><p>仓库：<a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql">github.com&#x2F;benborla&#x2F;mcp-server-mysql</a>（MIT 协议）<br>npm：<a target="_blank" rel="noopener" href="https://www.npmjs.com/package/@benborla29/mcp-server-mysql">npmjs.com&#x2F;package&#x2F;@benborla29&#x2F;mcp-server-mysql</a></p>
+<h2 id="2-benborla-mcp-server-mysql：MySQL-专用，默认最保守"><a href="#2-benborla-mcp-server-mysql：MySQL-专用，默认最保守" class="headerlink" title="2. benborla/mcp-server-mysql：MySQL 专用，默认最保守"></a>2. benborla/mcp-server-mysql：MySQL 专用，默认最保守</h2><p>仓库：<a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql">github.com/benborla/mcp-server-mysql</a>（MIT 协议）<br>npm：<a target="_blank" rel="noopener" href="https://www.npmjs.com/package/@benborla29/mcp-server-mysql">npmjs.com/package/@benborla29/mcp-server-mysql</a></p>
 <p>如果只需要连 MySQL，不想引入多数据库的复杂度，这个是最经典的选择。</p>
 <p>亮点：</p>
 <ul>
-<li><strong>默认只读</strong>：INSERT &#x2F; UPDATE &#x2F; DELETE 全部禁用，必须通过环境变量逐项开启</li>
+<li><strong>默认只读</strong>：INSERT / UPDATE / DELETE 全部禁用，必须通过环境变量逐项开启</li>
 <li><strong>按 schema 授权</strong>：可以让 production 只读、staging 可写</li>
 <li><strong>支持 SSL、SSH 隧道、多库模式</strong></li>
 </ul>
-<p><strong>Claude Desktop &#x2F; Cursor 配置：</strong></p>
-<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;mcpServers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;mysql&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="string">&quot;npx&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;args&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;-y&quot;</span><span class="punctuation">,</span> <span class="string">&quot;@benborla29/mcp-server-mysql&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;env&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_HOST&quot;</span><span class="punctuation">:</span> <span class="string">&quot;127.0.0.1&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_PORT&quot;</span><span class="punctuation">:</span> <span class="string">&quot;3306&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_USER&quot;</span><span class="punctuation">:</span> <span class="string">&quot;readonly_user&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_PASS&quot;</span><span class="punctuation">:</span> <span class="string">&quot;your_password&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_DB&quot;</span><span class="punctuation">:</span> <span class="string">&quot;your_db&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;ALLOW_INSERT_OPERATION&quot;</span><span class="punctuation">:</span> <span class="string">&quot;false&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;ALLOW_UPDATE_OPERATION&quot;</span><span class="punctuation">:</span> <span class="string">&quot;false&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;ALLOW_DELETE_OPERATION&quot;</span><span class="punctuation">:</span> <span class="string">&quot;false&quot;</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<p><strong>Claude Desktop / Cursor 配置：</strong></p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"mcpServers"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">    <span class="attr">"mysql"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">      <span class="attr">"command"</span><span class="punctuation">:</span> <span class="string">"npx"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"args"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">"-y"</span><span class="punctuation">,</span> <span class="string">"@benborla29/mcp-server-mysql"</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"env"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">        <span class="attr">"MYSQL_HOST"</span><span class="punctuation">:</span> <span class="string">"127.0.0.1"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_PORT"</span><span class="punctuation">:</span> <span class="string">"3306"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_USER"</span><span class="punctuation">:</span> <span class="string">"readonly_user"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_PASS"</span><span class="punctuation">:</span> <span class="string">"your_password"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_DB"</span><span class="punctuation">:</span> <span class="string">"your_db"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"ALLOW_INSERT_OPERATION"</span><span class="punctuation">:</span> <span class="string">"false"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"ALLOW_UPDATE_OPERATION"</span><span class="punctuation">:</span> <span class="string">"false"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"ALLOW_DELETE_OPERATION"</span><span class="punctuation">:</span> <span class="string">"false"</span></span><br><span class="line">      <span class="punctuation">}</span></span><br><span class="line">    <span class="punctuation">}</span></span><br><span class="line">  <span class="punctuation">}</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p>注意：这个项目最近几个月更新节奏放缓，但功能稳定、用户量大，日常使用没问题。</p>
 <p><strong>适合</strong>：单实例 MySQL、重视默认只读安全的个人和中小团队。</p>
-<h2 id="3-designcomputer-mysql-mcp-server：Python-党的探索利器"><a href="#3-designcomputer-mysql-mcp-server：Python-党的探索利器" class="headerlink" title="3. designcomputer&#x2F;mysql_mcp_server：Python 党的探索利器"></a>3. designcomputer&#x2F;mysql_mcp_server：Python 党的探索利器</h2><p>仓库：<a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server">github.com&#x2F;designcomputer&#x2F;mysql_mcp_server</a>（MIT 协议）<br>PyPI：<a target="_blank" rel="noopener" href="https://pypi.org/project/mysql-mcp-server/">pypi.org&#x2F;project&#x2F;mysql-mcp-server</a></p>
+<h2 id="3-designcomputer-mysql-mcp-server：Python-党的探索利器"><a href="#3-designcomputer-mysql-mcp-server：Python-党的探索利器" class="headerlink" title="3. designcomputer/mysql_mcp_server：Python 党的探索利器"></a>3. designcomputer/mysql_mcp_server：Python 党的探索利器</h2><p>仓库：<a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server">github.com/designcomputer/mysql_mcp_server</a>（MIT 协议）<br>PyPI：<a target="_blank" rel="noopener" href="https://pypi.org/project/mysql-mcp-server/">pypi.org/project/mysql-mcp-server</a></p>
 <p>Python 实现，安装只需一条命令：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uvx <span class="attr">--from</span> mysql-mcp-server mysql_mcp_server</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uvx <span class="attr">--from</span> mysql-mcp-server mysql_mcp_server</span><br></pre></td></tr></tbody></table></figure>
 
 <p>亮点：</p>
 <ul>
 <li>提供 <code>execute_sql</code>、<code>get_schema_info</code> 等工具，还有 <code>explore_database</code>、<code>analyze_table</code> 两个提示模板，引导 AI 系统性地了解陌生库</li>
 <li>支持表名白名单校验，防注入</li>
-<li>支持 SSE&#x2F;HTTP 远程部署和 SSH 隧道</li>
+<li>支持 SSE/HTTP 远程部署和 SSH 隧道</li>
 </ul>
-<p><strong>注意</strong>：它没有只读模式，DML 语句只靠”破坏性提示”提醒客户端确认。<strong>务必使用只有 SELECT 权限的账号</strong>，不要给 root。</p>
-<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;mcpServers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;mysql&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="string">&quot;uvx&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;args&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;--from&quot;</span><span class="punctuation">,</span> <span class="string">&quot;mysql-mcp-server&quot;</span><span class="punctuation">,</span> <span class="string">&quot;mysql_mcp_server&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;env&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_HOST&quot;</span><span class="punctuation">:</span> <span class="string">&quot;127.0.0.1&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_PORT&quot;</span><span class="punctuation">:</span> <span class="string">&quot;3306&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_USER&quot;</span><span class="punctuation">:</span> <span class="string">&quot;readonly_user&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_PASS&quot;</span><span class="punctuation">:</span> <span class="string">&quot;your_password&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;MYSQL_DB&quot;</span><span class="punctuation">:</span> <span class="string">&quot;your_db&quot;</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<p><strong>注意</strong>：它没有只读模式，DML 语句只靠 ”破坏性提示” 提醒客户端确认。<strong>务必使用只有 SELECT 权限的账号</strong>，不要给 root。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">{</span></span><br><span class="line">  <span class="attr">"mcpServers"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">    <span class="attr">"mysql"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">      <span class="attr">"command"</span><span class="punctuation">:</span> <span class="string">"uvx"</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"args"</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">"--from"</span><span class="punctuation">,</span> <span class="string">"mysql-mcp-server"</span><span class="punctuation">,</span> <span class="string">"mysql_mcp_server"</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">"env"</span><span class="punctuation">:</span> <span class="punctuation">{</span></span><br><span class="line">        <span class="attr">"MYSQL_HOST"</span><span class="punctuation">:</span> <span class="string">"127.0.0.1"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_PORT"</span><span class="punctuation">:</span> <span class="string">"3306"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_USER"</span><span class="punctuation">:</span> <span class="string">"readonly_user"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_PASS"</span><span class="punctuation">:</span> <span class="string">"your_password"</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">"MYSQL_DB"</span><span class="punctuation">:</span> <span class="string">"your_db"</span></span><br><span class="line">      <span class="punctuation">}</span></span><br><span class="line">    <span class="punctuation">}</span></span><br><span class="line">  <span class="punctuation">}</span></span><br><span class="line"><span class="punctuation">}</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>适合</strong>：Python 技术栈、想快速摸清一个陌生数据库结构的开发者。</p>
 <h2 id="4-运维诊断类：DBA-的好帮手"><a href="#4-运维诊断类：DBA-的好帮手" class="headerlink" title="4. 运维诊断类：DBA 的好帮手"></a>4. 运维诊断类：DBA 的好帮手</h2><p>如果你想让 AI 帮你看慢查询、连接数、锁等待、表空间，可以考虑这两款：</p>
 <ul>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops">call518&#x2F;MCP-MySQL-Ops</a></strong>：内置 19+ 个运维工具，覆盖服务器状态、连接、表大小、索引、锁、Performance Schema，兼容 MySQL 5.7.9+ &#x2F; 8.0+ 和 RDS&#x2F;Aurora，只读且生产安全</li>
-<li><strong><a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server">askdba&#x2F;mysql-mcp-server</a></strong>：Go 编写的单二进制，完全只读（拦截非 SELECT&#x2F;SHOW&#x2F;DESCRIBE&#x2F;EXPLAIN），支持多 DSN 切换、查询超时、结构化审计日志，甚至自带 MySQL 9.0+ 的向量检索工具</li>
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops">call518/MCP-MySQL-Ops</a></strong>：内置 19+ 个运维工具，覆盖服务器状态、连接、表大小、索引、锁、Performance Schema，兼容 MySQL 5.7.9+ / 8.0+ 和 RDS/Aurora，只读且生产安全</li>
+<li><strong><a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server">askdba/mysql-mcp-server</a></strong>：Go 编写的单二进制，完全只读（拦截非 SELECT/SHOW/DESCRIBE/EXPLAIN），支持多 DSN 切换、查询超时、结构化审计日志，甚至自带 MySQL 9.0+ 的向量检索工具</li>
 </ul>
 <p><strong>适合</strong>：DBA、SRE，想用自然语言快速定位数据库性能问题。</p>
-<h2 id="5-云厂商和生态方案"><a href="#5-云厂商和生态方案" class="headerlink" title="5. 云厂商和生态方案"></a>5. 云厂商和生态方案</h2><p>如果你的数据库跑在这些平台上，优先用”官方队”：</p>
+<h2 id="5-云厂商和生态方案"><a href="#5-云厂商和生态方案" class="headerlink" title="5. 云厂商和生态方案"></a>5. 云厂商和生态方案</h2><p>如果你的数据库跑在这些平台上，优先用 ”官方队”：</p>
 <ul>
 <li><strong><a target="_blank" rel="noopener" href="https://github.com/googleapis/mcp-toolbox">Google MCP Toolbox for Databases</a></strong>：Go 编写，一个二进制支持多种数据库，社区 17k+ Star（在 Google 主仓库中），适合 GCP 和多云环境</li>
 <li><strong><a target="_blank" rel="noopener" href="https://github.com/awslabs/mcp">AWS Labs MySQL MCP</a></strong>：面向 Aurora MySQL、RDS for MySQL，默认只读，加 <code>--allow_write_query</code> 才允许写</li>
 <li><strong><a target="_blank" rel="noopener" href="https://github.com/MariaDB/mcp">MariaDB 官方 MCP</a></strong>：MariaDB 用户首选，默认只读（<code>MCP_READ_ONLY=true</code>）</li>
-<li><strong><a target="_blank" rel="noopener" href="https://planetscale.com/docs/connect/mcp">PlanetScale MCP</a></strong>（<a target="_blank" rel="noopener" href="https://github.com/planetscale/mcp-server">开源工具代码</a>）：托管服务，OAuth 登录时选择只读或完整权限，还有”禁止无 WHERE 写操作”的护栏</li>
+<li><strong><a target="_blank" rel="noopener" href="https://planetscale.com/docs/connect/mcp">PlanetScale MCP</a></strong>（<a target="_blank" rel="noopener" href="https://github.com/planetscale/mcp-server">开源工具代码</a>）：托管服务，OAuth 登录时选择只读或完整权限，还有 ”禁止无 WHERE 写操作” 的护栏</li>
 <li><strong><a target="_blank" rel="noopener" href="https://github.com/oracle/mcp/tree/main/src/mysql-mcp-server">Oracle MySQL MCP</a></strong>：面向 HeatWave，官方标注为概念验证，不建议直接上生产</li>
 </ul>
 <blockquote>
@@ -388,31 +456,31 @@
 </blockquote>
 <h2 id="安全红线：配置之前一定要看"><a href="#安全红线：配置之前一定要看" class="headerlink" title="安全红线：配置之前一定要看"></a>安全红线：配置之前一定要看</h2><p>MCP 把数据库交给 AI，权限给多了就是事故。记住这 5 条：</p>
 <p><strong>1. 绝不用 root，单独建只读账号</strong></p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="string">&#x27;mcp_readonly&#x27;</span>@<span class="string">&#x27;127.0.0.1&#x27;</span> IDENTIFIED <span class="keyword">BY</span> <span class="string">&#x27;强密码&#x27;</span>;</span><br><span class="line"><span class="keyword">GRANT</span> <span class="keyword">SELECT</span> <span class="keyword">ON</span> your_db.<span class="operator">*</span> <span class="keyword">TO</span> <span class="string">&#x27;mcp_readonly&#x27;</span>@<span class="string">&#x27;127.0.0.1&#x27;</span>;</span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="string">'mcp_readonly'</span>@<span class="string">'127.0.0.1'</span> IDENTIFIED <span class="keyword">BY</span> <span class="string">'强密码'</span>;</span><br><span class="line"><span class="keyword">GRANT</span> <span class="keyword">SELECT</span> <span class="keyword">ON</span> your_db.<span class="operator">*</span> <span class="keyword">TO</span> <span class="string">'mcp_readonly'</span>@<span class="string">'127.0.0.1'</span>;</span><br><span class="line">FLUSH PRIVILEGES;</span><br></pre></td></tr></tbody></table></figure>
 
 <p><strong>2. 只读开关按配置走，不按调用者分</strong></p>
 <p>同一个 MCP 进程里，所有客户端共享同一套权限。生产只读、测试可写，就起两个进程或配置两个 source。</p>
 <p><strong>3. 限制爆炸半径</strong></p>
 <p>开启 <code>max_rows</code>、<code>query_timeout</code>，只监听 <code>127.0.0.1</code>；远程访问走 SSH 隧道或 TLS。</p>
 <p><strong>4. 写权限按需逐项开启</strong></p>
-<p>真要让 AI 写数据，只对 dev&#x2F;test 库开，并且只开必要的操作。</p>
+<p>真要让 AI 写数据，只对 dev/test 库开，并且只开必要的操作。</p>
 <p><strong>5. 别把密码写进提交到 Git 的配置</strong></p>
 <p>用环境变量或本地私有的配置文件，<code>.gitignore</code> 加上它。</p>
 <h2 id="到底怎么选？"><a href="#到底怎么选？" class="headerlink" title="到底怎么选？"></a>到底怎么选？</h2><p>最后给个懒人版结论：</p>
 <ul>
 <li><strong>只想快点用起来、还想要安全默认</strong> → <a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub"><strong>DBHub</strong></a>，配只读 source</li>
-<li><strong>只用 MySQL、不想碰多数据库</strong> → <a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql"><strong>benborla&#x2F;mcp-server-mysql</strong></a></li>
-<li><strong>Python 项目、探索未知库</strong> → <a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server"><strong>designcomputer&#x2F;mysql_mcp_server</strong></a>（配只读账号）</li>
-<li><strong>DBA 排查性能问题</strong> → <a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops"><strong>call518&#x2F;MCP-MySQL-Ops</strong></a> 或 <a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server"><strong>askdba&#x2F;mysql-mcp-server</strong></a></li>
+<li><strong>只用 MySQL、不想碰多数据库</strong> → <a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql"><strong>benborla/mcp-server-mysql</strong></a></li>
+<li><strong>Python 项目、探索未知库</strong> → <a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server"><strong>designcomputer/mysql_mcp_server</strong></a>（配只读账号）</li>
+<li><strong>DBA 排查性能问题</strong> → <a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops"><strong>call518/MCP-MySQL-Ops</strong></a> 或 <a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server"><strong>askdba/mysql-mcp-server</strong></a></li>
 <li><strong>用云数据库或特定生态</strong> → 对应厂商官方 MCP</li>
 </ul>
 <p>一句话总结：<strong>工具选默认只读的，账号建只有 SELECT 的，生产环境永远留一道数据库层的门。</strong></p>
 <h2 id="附：项目链接汇总"><a href="#附：项目链接汇总" class="headerlink" title="附：项目链接汇总"></a>附：项目链接汇总</h2><ul>
 <li>DBHub：<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub">https://github.com/bytebase/dbhub</a></li>
-<li>benborla&#x2F;mcp-server-mysql：<a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql">https://github.com/benborla/mcp-server-mysql</a></li>
-<li>designcomputer&#x2F;mysql_mcp_server：<a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server">https://github.com/designcomputer/mysql_mcp_server</a></li>
-<li>call518&#x2F;MCP-MySQL-Ops：<a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops">https://github.com/call518/mcp-mysql-ops</a></li>
-<li>askdba&#x2F;mysql-mcp-server：<a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server">https://github.com/askdba/mysql-mcp-server</a></li>
+<li>benborla/mcp-server-mysql：<a target="_blank" rel="noopener" href="https://github.com/benborla/mcp-server-mysql">https://github.com/benborla/mcp-server-mysql</a></li>
+<li>designcomputer/mysql_mcp_server：<a target="_blank" rel="noopener" href="https://github.com/designcomputer/mysql_mcp_server">https://github.com/designcomputer/mysql_mcp_server</a></li>
+<li>call518/MCP-MySQL-Ops：<a target="_blank" rel="noopener" href="https://github.com/call518/mcp-mysql-ops">https://github.com/call518/mcp-mysql-ops</a></li>
+<li>askdba/mysql-mcp-server：<a target="_blank" rel="noopener" href="https://github.com/askdba/mysql-mcp-server">https://github.com/askdba/mysql-mcp-server</a></li>
 <li>Google MCP Toolbox：<a target="_blank" rel="noopener" href="https://github.com/googleapis/mcp-toolbox">https://github.com/googleapis/mcp-toolbox</a></li>
 <li>AWS Labs MCP：<a target="_blank" rel="noopener" href="https://github.com/awslabs/mcp">https://github.com/awslabs/mcp</a></li>
 <li>MariaDB MCP：<a target="_blank" rel="noopener" href="https://github.com/MariaDB/mcp">https://github.com/MariaDB/mcp</a></li>
@@ -463,6 +531,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -497,6 +579,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

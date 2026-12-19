@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在SpringMVC的Controller中使用@ModelAttribute时，其位置包括下面三种：  应用在方法上 应用在方法的参数上 应用在方法上，并且方法也使用了@RequestMapping  应用在方法上首先说明一下，被@ModelAttribute注解的方法会在Controller每…">
+    <meta name="description" content="在 SpringMVC 的 Controller 中使用@ModelAttribute时，其位置包括下面三种：  应用在方法上 应用在方法的参数上 应用在方法上，并且方法也使用了@RequestMapping  应用在方法上首先说明一下，被@ModelAttribute注解的方法会在Control…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ModelAttribute注解的使用">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:title" content="ModelAttribute 注解的使用">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="在SpringMVC的Controller中使用@ModelAttribute时，其位置包括下面三种：  应用在方法上 应用在方法的参数上 应用在方法上，并且方法也使用了@RequestMapping  应用在方法上首先说明一下，被@ModelAttribute注解的方法会在Controller每…">
+<meta property="og:description" content="在 SpringMVC 的 Controller 中使用@ModelAttribute时，其位置包括下面三种：  应用在方法上 应用在方法的参数上 应用在方法上，并且方法也使用了@RequestMapping  应用在方法上首先说明一下，被@ModelAttribute注解的方法会在Control…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.837Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/","path":"2019/04/21/Spring/@ModelAttribute注解的使用/","title":"ModelAttribute注解的使用"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/","path":"2019/04/21/Spring/@ModelAttribute注解的使用/","title":"ModelAttribute 注解的使用"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>ModelAttribute注解的使用 | Zong's Blog</title>
+<title>ModelAttribute 注解的使用 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BA%94%E7%94%A8%E5%9C%A8%E6%96%B9%E6%B3%95%E4%B8%8A"><span class="nav-number">1.</span> <span class="nav-text">应用在方法上</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E5%8F%82%E6%95%B0"><span class="nav-number">2.</span> <span class="nav-text">使用@ModelAttribute注解的参数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BA%94%E7%94%A8%E5%9C%A8%E6%96%B9%E6%B3%95%E4%B8%8A%EF%BC%8C%E5%B9%B6%E4%B8%94%E6%96%B9%E6%B3%95%E4%B8%8A%E4%B9%9F%E4%BD%BF%E7%94%A8%E4%BA%86-RequestMapping"><span class="nav-number">3.</span> <span class="nav-text">应用在方法上，并且方法上也使用了@RequestMapping</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BA%94%E7%94%A8%E5%9C%A8%E6%96%B9%E6%B3%95%E4%B8%8A"><span class="nav-number">1.</span> <span class="nav-text">应用在方法上</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E5%8F%82%E6%95%B0"><span class="nav-number">2.</span> <span class="nav-text">使用 @ModelAttribute 注解的参数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BA%94%E7%94%A8%E5%9C%A8%E6%96%B9%E6%B3%95%E4%B8%8A%EF%BC%8C%E5%B9%B6%E4%B8%94%E6%96%B9%E6%B3%95%E4%B8%8A%E4%B9%9F%E4%BD%BF%E7%94%A8%E4%BA%86-RequestMapping"><span class="nav-number">3.</span> <span class="nav-text">应用在方法上，并且方法上也使用了@RequestMapping</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring/%E8%B6%85%E8%AF%A6%E7%BB%86Spring%20@RequestMapping%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      超详细 Spring @RequestMapping 注解使用技巧
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring/Spring%E6%B3%A8%E8%A7%A3/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring 注解
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/Spring/Spring%20MVC%20tutorialspoint/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring MVC tutorialspoint
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Java/String/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      String
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/" rel="bookmark">
+        <time class="popular-posts-time">2021-02-02</time>
+        <br>
+      MyEclipse web 项目导入 IntelliJ 并部署运行
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/Spring/@ModelAttribute%E6%B3%A8%E8%A7%A3%E7%9A%84%E4%BD%BF%E7%94%A8/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="ModelAttribute注解的使用 | Zong's Blog">
+      <meta itemprop="name" content="ModelAttribute 注解的使用 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          ModelAttribute注解的使用
+          ModelAttribute 注解的使用
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>703</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,44 +336,44 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在SpringMVC的Controller中使用<code>@ModelAttribute</code>时，其位置包括下面三种：</p>
+    <div class="post-body" itemprop="articleBody"><p>在 SpringMVC 的 Controller 中使用<code>@ModelAttribute</code>时，其位置包括下面三种：</p>
 <ul>
 <li>应用在方法上</li>
 <li>应用在方法的参数上</li>
 <li>应用在方法上，并且方法也使用了<code>@RequestMapping</code></li>
 </ul>
-<h2 id="应用在方法上"><a href="#应用在方法上" class="headerlink" title="应用在方法上"></a>应用在方法上</h2><p>首先说明一下，被<code>@ModelAttribute</code>注解的方法会在<code>Controller</code>每个方法执行之前都执行，因此对于一个<code>Controller</code>中包含多个URL的时候，要谨慎使用。</p>
+<h2 id="应用在方法上"><a href="#应用在方法上" class="headerlink" title="应用在方法上"></a>应用在方法上</h2><p>首先说明一下，被<code>@ModelAttribute</code>注解的方法会在<code>Controller</code>每个方法执行之前都执行，因此对于一个<code>Controller</code>中包含多个 URL 的时候，要谨慎使用。</p>
 <p>1）使用<code>@ModelAttribute</code>注解无返回值的方法</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="meta">@RequestMapping(value = &quot;/modelattribute&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ModelAttributeController</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@ModelAttribute</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc, Model model)</span> &#123;</span><br><span class="line">        model.addAttribute(<span class="string">&quot;attributeName&quot;</span>, abc);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@RequestMapping(value = &quot;/method&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">method</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;method&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="meta">@RequestMapping(value = "/modelattribute")</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ModelAttributeController</span> {</span><br><span class="line"></span><br><span class="line">    <span class="meta">@ModelAttribute</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc, Model model)</span> {</span><br><span class="line">        model.addAttribute(<span class="string">"attributeName"</span>, abc);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@RequestMapping(value = "/method")</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">method</span><span class="params">()</span> {</span><br><span class="line">        <span class="keyword">return</span> <span class="string">"method"</span>;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>这个例子，在请求<code>/modelattribute/method?abc=aaa</code>后，会先执行<code>myModel</code>方法，然后接着执行<code>method</code>方法，参数<code>abc</code>的值被放到<code>Model</code>中后，接着被带到<code>method</code>方法中。</p>
 <p>当返回视图<code>/modelattribute/method</code>时，<code>Model</code>会被带到页面上，当然你在使用<code>@RequestParam</code>的时候可以使用<code>required</code>来指定参数是否是必须的。</p>
 <p>如果把<code>myModel</code>和<code>method</code>合二为一，代码如下，这也是我们最常用的方法：</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RequestMapping(value = &quot;/method&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">String</span> <span class="title function_">method</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc, Model model)</span> &#123;</span><br><span class="line">	model.addAttribute(<span class="string">&quot;attributeName&quot;</span>, abc);</span><br><span class="line">	<span class="keyword">return</span> <span class="string">&quot;method&quot;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RequestMapping(value = "/method")</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">String</span> <span class="title function_">method</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc, Model model)</span> {</span><br><span class="line">	model.addAttribute(<span class="string">"attributeName"</span>, abc);</span><br><span class="line">	<span class="keyword">return</span> <span class="string">"method"</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <p>2）使用<code>@ModelAttribute</code>注解带有返回值的方法</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ModelAttribute</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">String</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc)</span> &#123;</span><br><span class="line">	<span class="keyword">return</span> abc;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@ModelAttribute</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">Student</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc)</span> &#123;</span><br><span class="line">	<span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(abc);</span><br><span class="line">	<span class="keyword">return</span> student;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@ModelAttribute</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> <span class="type">int</span> number)</span> &#123;</span><br><span class="line">	<span class="keyword">return</span> number;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>对于这种情况，返回值对象会被默认放到隐含的<code>Model</code>中，在<code>Model</code>中的<code>key</code>为**<code>返回值首字母小写</code>**，<code>value</code>为返回的值。</p>
-<p>上面3种情况等同于：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">model.addAttribute(&quot;string&quot;, abc);</span><br><span class="line">model.addAttribute(&quot;int&quot;, number);</span><br><span class="line">model.addAttribute(&quot;student&quot;, student);</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ModelAttribute</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">String</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc)</span> {</span><br><span class="line">	<span class="keyword">return</span> abc;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="meta">@ModelAttribute</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">Student</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc)</span> {</span><br><span class="line">	<span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Student</span>(abc);</span><br><span class="line">	<span class="keyword">return</span> student;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="meta">@ModelAttribute</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> <span class="type">int</span> number)</span> {</span><br><span class="line">	<span class="keyword">return</span> number;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>对于这种情况，返回值对象会被默认放到隐含的<code>Model</code>中，在<code>Model</code>中的<code>key</code>为 **<code>返回值首字母小写</code>**，<code>value</code>为返回的值。</p>
+<p>上面 3 种情况等同于：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">model.addAttribute("string", abc);</span><br><span class="line">model.addAttribute("int", number);</span><br><span class="line">model.addAttribute("student", student);</span><br></pre></td></tr></tbody></table></figure>
 <blockquote>
-<p>在jsp页面使用<code>${int}</code>表达式时会报错：<code>javax.el.ELException: Failed to parse the expression [${int}]</code>。<br>解决办法：<br>在tomcat的配置文件<code>conf/catalina.properties</code>添加配置<code>org.apache.el.parser.SKIP_IDENTIFIER_CHECK=true</code></p>
+<p>在 jsp 页面使用<code>${int}</code>表达式时会报错：<code>javax.el.ELException: Failed to parse the expression [${int}]</code>。<br>解决办法：<br>在 tomcat 的配置文件<code>conf/catalina.properties</code>添加配置<code>org.apache.el.parser.SKIP_IDENTIFIER_CHECK=true</code></p>
 </blockquote>
 <p>如果只能这样，未免太局限了，我们很难接受<code>key</code>为<code>string</code>、<code>int</code>、<code>float</code>等等这样的。</p>
 <p>想自定义其实很简单，只需要给<code>@ModelAttribute</code>添加<code>value</code>属性即可，如下：</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ModelAttribute(value = &quot;num&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> <span class="type">int</span> number)</span> &#123;</span><br><span class="line">	<span class="keyword">return</span> number;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>这样就相当于<code>model.addAttribute(&quot;num&quot;, number);</code>。</p>
-<h2 id="使用-ModelAttribute注解的参数"><a href="#使用-ModelAttribute注解的参数" class="headerlink" title="使用@ModelAttribute注解的参数"></a>使用@ModelAttribute注解的参数</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="meta">@RequestMapping(value = &quot;/modelattribute&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ModelAttributeParamController</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@ModelAttribute(value = &quot;attributeName&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> abc;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@ModelAttribute</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">myModel3</span><span class="params">(Model model)</span> &#123;</span><br><span class="line">        model.addAttribute(<span class="string">&quot;name&quot;</span>, <span class="string">&quot;zong&quot;</span>);</span><br><span class="line">        model.addAttribute(<span class="string">&quot;age&quot;</span>, <span class="number">20</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@RequestMapping(value = &quot;/param&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">param</span><span class="params">(<span class="meta">@ModelAttribute(&quot;attributeName&quot;)</span> String str,</span></span><br><span class="line"><span class="params">                       <span class="meta">@ModelAttribute(&quot;name&quot;)</span> String str2,</span></span><br><span class="line"><span class="params">                       <span class="meta">@ModelAttribute(&quot;age&quot;)</span> <span class="type">int</span> str3)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;param&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ModelAttribute(value = "num")</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> <span class="type">int</span> number)</span> {</span><br><span class="line">	<span class="keyword">return</span> number;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>这样就相当于<code>model.addAttribute("num", number);</code>。</p>
+<h2 id="使用-ModelAttribute注解的参数"><a href="#使用-ModelAttribute注解的参数" class="headerlink" title="使用@ModelAttribute注解的参数"></a>使用 @ModelAttribute 注解的参数</h2><figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="meta">@RequestMapping(value = "/modelattribute")</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ModelAttributeParamController</span> {</span><br><span class="line"></span><br><span class="line">    <span class="meta">@ModelAttribute(value = "attributeName")</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">myModel</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String abc)</span> {</span><br><span class="line">        <span class="keyword">return</span> abc;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@ModelAttribute</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">myModel3</span><span class="params">(Model model)</span> {</span><br><span class="line">        model.addAttribute(<span class="string">"name"</span>, <span class="string">"zong"</span>);</span><br><span class="line">        model.addAttribute(<span class="string">"age"</span>, <span class="number">20</span>);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@RequestMapping(value = "/param")</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">param</span><span class="params">(<span class="meta">@ModelAttribute("attributeName")</span> String str,</span></span><br><span class="line"><span class="params">                       <span class="meta">@ModelAttribute("name")</span> String str2,</span></span><br><span class="line"><span class="params">                       <span class="meta">@ModelAttribute("age")</span> <span class="type">int</span> str3)</span> {</span><br><span class="line">        <span class="keyword">return</span> <span class="string">"param"</span>;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>从代码中可以看出，使用<code>@ModelAttribute</code>注解的参数，意思是从前面的<code>Model</code>中提取对应名称的属性。</p>
 <p>这里提及一下<code>@SessionAttributes</code>的使用：</p>
 <blockquote>
 <ul>
-<li>如果在类上面使用了<code>@SessionAttributes(&quot;attributeName&quot;)</code>注解，而本类中恰巧存在<code>attributeName</code>，则会将<code>attributeName</code>放入到<code>session</code>作用域。</li>
-<li>如果在类上面使用了<code>@SessionAttributes(&quot;attributeName&quot;)</code>注解，SpringMVC会在执行方法之前，自动从<code>session</code>中读取<code>key</code>为<code>attributeName</code>的值，并注入到<code>Model</code>中。所以我们在方法的参数中使用<code>ModelAttribute(&quot;attributeName&quot;)</code>就会正常的从<code>Model</code>读取这个值，也就相当于获取了<code>session</code>中的值。</li>
-<li>使用了<code>@SessionAttributes</code>之后，Spring无法知道什么时候要清掉<code>@SessionAttributes</code>存进去的数据，如果要明确告知，也就是在方法中传入<code>SessionStatus</code>对象参数，并调用<code>status.setComplete</code>就可以了。</li>
+<li>如果在类上面使用了<code>@SessionAttributes("attributeName")</code>注解，而本类中恰巧存在<code>attributeName</code>，则会将<code>attributeName</code>放入到<code>session</code>作用域。</li>
+<li>如果在类上面使用了<code>@SessionAttributes("attributeName")</code>注解，SpringMVC 会在执行方法之前，自动从<code>session</code>中读取<code>key</code>为<code>attributeName</code>的值，并注入到<code>Model</code>中。所以我们在方法的参数中使用<code>ModelAttribute("attributeName")</code>就会正常的从<code>Model</code>读取这个值，也就相当于获取了<code>session</code>中的值。</li>
+<li>使用了<code>@SessionAttributes</code>之后，Spring 无法知道什么时候要清掉<code>@SessionAttributes</code>存进去的数据，如果要明确告知，也就是在方法中传入<code>SessionStatus</code>对象参数，并调用<code>status.setComplete</code>就可以了。</li>
 </ul>
 </blockquote>
-<h2 id="应用在方法上，并且方法上也使用了-RequestMapping"><a href="#应用在方法上，并且方法上也使用了-RequestMapping" class="headerlink" title="应用在方法上，并且方法上也使用了@RequestMapping"></a>应用在方法上，并且方法上也使用了<code>@RequestMapping</code></h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="meta">@RequestMapping(value = &quot;/modelattribute&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ModelAttributeController</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@RequestMapping(value = &quot;/test&quot;)</span></span><br><span class="line">    <span class="meta">@ModelAttribute(&quot;name&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">test</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String name)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> name;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>这种情况下，返回值String（或者其他对象）就不再是视图了，而是放入到<code>Model</code>中的值，此时对应的页面就是<code>@RequestMapping</code>的值<code>test</code>。<br>如果类上有<code>@RequestMapping</code>，则视图路径还要加上类的<code>@RequestMapping</code>的值，本例中视图路径为<code>modelattribute/test.jsp</code>。</p>
+<h2 id="应用在方法上，并且方法上也使用了-RequestMapping"><a href="#应用在方法上，并且方法上也使用了-RequestMapping" class="headerlink" title="应用在方法上，并且方法上也使用了@RequestMapping"></a>应用在方法上，并且方法上也使用了<code>@RequestMapping</code></h2><figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Controller</span></span><br><span class="line"><span class="meta">@RequestMapping(value = "/modelattribute")</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ModelAttributeController</span> {</span><br><span class="line"></span><br><span class="line">    <span class="meta">@RequestMapping(value = "/test")</span></span><br><span class="line">    <span class="meta">@ModelAttribute("name")</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">test</span><span class="params">(<span class="meta">@RequestParam(required = false)</span> String name)</span> {</span><br><span class="line">        <span class="keyword">return</span> name;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<p>这种情况下，返回值 String（或者其他对象）就不再是视图了，而是放入到<code>Model</code>中的值，此时对应的页面就是<code>@RequestMapping</code>的值<code>test</code>。<br>如果类上有<code>@RequestMapping</code>，则视图路径还要加上类的<code>@RequestMapping</code>的值，本例中视图路径为<code>modelattribute/test.jsp</code>。</p>
 
     </div>
 
@@ -319,13 +387,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/" rel="prev" title="JPA、Hibernate、Spring Data JPA之间的关系">
-                  <i class="fa fa-angle-left"></i> JPA、Hibernate、Spring Data JPA之间的关系
+                <a href="/2019/04/21/Spring/JPA%E3%80%81Hibernate%E3%80%81Spring%20Data%20JPA%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/" rel="prev" title="JPA、Hibernate、Spring Data JPA 之间的关系">
+                  <i class="fa fa-angle-left"></i> JPA、Hibernate、Spring Data JPA 之间的关系
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="next" title="在Windows上安装MongoDB">
-                  在Windows上安装MongoDB <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/Spring/CrudRepository%20JpaRepository%20PagingAndSortingRepository%E4%B9%8B%E9%97%B4%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="next" title="CrudRepository JpaRepository PagingAndSortingRepository 之间的区别">
+                  CrudRepository JpaRepository PagingAndSortingRepository 之间的区别 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -353,6 +421,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -387,6 +469,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

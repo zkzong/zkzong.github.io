@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Spring Boot默认提供内嵌的tomcat，所以打包直接生成jar包，用java -jar命令就可以启动。但是，有时候我们更希望一个tomcat来管理多个项目，这种情况下就需要项目是war格式的包而不是jar格式的包。 本文介绍如何把Spring Boot项目的war包部署到tomcat。 …">
+    <meta name="description" content="Spring Boot 默认提供内嵌的 tomcat，所以打包直接生成 jar 包，用java -jar命令就可以启动。但是，有时候我们更希望一个 tomcat 来管理多个项目，这种情况下就需要项目是 war 格式的包而不是 jar 格式的包。 本文介绍如何把 Spring Boot 项目的 wa…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="如何把Spring Boot项目的war包部署到tomcat">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/index.html">
+<meta property="og:title" content="如何把 Spring Boot 项目的 war 包部署到 tomcat">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="Spring Boot默认提供内嵌的tomcat，所以打包直接生成jar包，用java -jar命令就可以启动。但是，有时候我们更希望一个tomcat来管理多个项目，这种情况下就需要项目是war格式的包而不是jar格式的包。 本文介绍如何把Spring Boot项目的war包部署到tomcat。 …">
+<meta property="og:description" content="Spring Boot 默认提供内嵌的 tomcat，所以打包直接生成 jar 包，用java -jar命令就可以启动。但是，有时候我们更希望一个 tomcat 来管理多个项目，这种情况下就需要项目是 war 格式的包而不是 jar 格式的包。 本文介绍如何把 Spring Boot 项目的 wa…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.834Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/","path":"2019/04/18/Spring Boot/如何把Spring Boot项目的war包部署到tomcat/","title":"如何把Spring Boot项目的war包部署到tomcat"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/","path":"2019/04/18/Spring Boot/如何把Spring Boot项目的war包部署到tomcat/","title":"如何把 Spring Boot 项目的 war 包部署到 tomcat"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>如何把Spring Boot项目的war包部署到tomcat | Zong's Blog</title>
+<title>如何把 Spring Boot 项目的 war 包部署到 tomcat | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -153,14 +158,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E7%BB%A7%E6%89%BFSpringBootServletInitializer"><span class="nav-number">1.</span> <span class="nav-text">1. 继承SpringBootServletInitializer</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E5%85%B8%E5%9E%8B%E7%9A%84Spring-Boot-JAR%E9%83%A8%E7%BD%B2%EF%BC%88%E6%9B%B4%E6%96%B0%E8%AF%A5%E6%96%87%E4%BB%B6%E4%BB%A5%E6%94%AF%E6%8C%81war%E5%8C%85%E9%83%A8%E7%BD%B2%EF%BC%89"><span class="nav-number">1.1.</span> <span class="nav-text">1.1 典型的Spring Boot JAR部署（更新该文件以支持war包部署）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-Spring-Boot-war%E5%8C%85%E9%83%A8%E7%BD%B2"><span class="nav-number">1.2.</span> <span class="nav-text">1.2 Spring Boot war包部署</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%A0%87%E8%AE%B0%E5%86%85%E5%B5%8C%E7%9A%84servlet%E5%AE%B9%E5%99%A8%E4%B8%BAprovided"><span class="nav-number">2.</span> <span class="nav-text">2. 标记内嵌的servlet容器为provided</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%9B%B4%E6%96%B0packaging%E4%B8%BAwar"><span class="nav-number">3.</span> <span class="nav-text">3. 更新packaging为war</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E7%BB%A7%E6%89%BFSpringBootServletInitializer"><span class="nav-number">1.</span> <span class="nav-text">1. 继承 SpringBootServletInitializer</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E5%85%B8%E5%9E%8B%E7%9A%84Spring-Boot-JAR%E9%83%A8%E7%BD%B2%EF%BC%88%E6%9B%B4%E6%96%B0%E8%AF%A5%E6%96%87%E4%BB%B6%E4%BB%A5%E6%94%AF%E6%8C%81war%E5%8C%85%E9%83%A8%E7%BD%B2%EF%BC%89"><span class="nav-number">1.1.</span> <span class="nav-text">1.1 典型的 Spring Boot JAR 部署（更新该文件以支持 war 包部署）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-Spring-Boot-war%E5%8C%85%E9%83%A8%E7%BD%B2"><span class="nav-number">1.2.</span> <span class="nav-text">1.2 Spring Boot war 包部署</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%A0%87%E8%AE%B0%E5%86%85%E5%B5%8C%E7%9A%84servlet%E5%AE%B9%E5%99%A8%E4%B8%BAprovided"><span class="nav-number">2.</span> <span class="nav-text">2. 标记内嵌的 servlet 容器为provided</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%9B%B4%E6%96%B0packaging%E4%B8%BAwar"><span class="nav-number">3.</span> <span class="nav-text">3. 更新 packaging 为 war</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
+        <time class="popular-posts-time">2019-05-14</time>
+        <br>
+      PageHelper
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      删除集合中的_class 列
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/16/IDE/IDEA/IntelliJ%20IDEA%20Default%20Keymap/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-16</time>
+        <br>
+      IntelliJ IDEA Default Keymap
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-2/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-18</time>
+        <br>
+      Spring Boot 使用 Servlet，Filter 和 Listener-2
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/" rel="bookmark">
+        <time class="popular-posts-time">2021-02-02</time>
+        <br>
+      MyEclipse web 项目导入 IntelliJ 并部署运行
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="如何把Spring Boot项目的war包部署到tomcat | Zong's Blog">
+      <meta itemprop="name" content="如何把 Spring Boot 项目的 war 包部署到 tomcat | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          如何把Spring Boot项目的war包部署到tomcat
+          如何把 Spring Boot 项目的 war 包部署到 tomcat
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>391</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,28 +336,28 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Spring Boot默认提供内嵌的tomcat，所以打包直接生成jar包，用<code>java -jar</code>命令就可以启动。但是，有时候我们更希望一个tomcat来管理多个项目，这种情况下就需要项目是war格式的包而不是jar格式的包。</p>
-<p>本文介绍如何把Spring Boot项目的war包部署到tomcat。</p>
-<p>把Spring Boot的war包部署到tomcat，需要三步：</p>
+    <div class="post-body" itemprop="articleBody"><p>Spring Boot 默认提供内嵌的 tomcat，所以打包直接生成 jar 包，用<code>java -jar</code>命令就可以启动。但是，有时候我们更希望一个 tomcat 来管理多个项目，这种情况下就需要项目是 war 格式的包而不是 jar 格式的包。</p>
+<p>本文介绍如何把 Spring Boot 项目的 war 包部署到 tomcat。</p>
+<p>把 Spring Boot 的 war 包部署到 tomcat，需要三步：</p>
 <ul>
-<li>继承SpringBootServletInitializer</li>
-<li>标记嵌入的servlet容器为<code>provided</code></li>
-<li>更新packaging为war</li>
+<li>继承 SpringBootServletInitializer</li>
+<li>标记嵌入的 servlet 容器为<code>provided</code></li>
+<li>更新 packaging 为 war</li>
 </ul>
-<h2 id="1-继承SpringBootServletInitializer"><a href="#1-继承SpringBootServletInitializer" class="headerlink" title="1. 继承SpringBootServletInitializer"></a>1. 继承SpringBootServletInitializer</h2><p>修改已存在的<code>@SpringBootApplication</code>类，使其继承SpringBootServletInitializer。</p>
-<h3 id="1-1-典型的Spring-Boot-JAR部署（更新该文件以支持war包部署）"><a href="#1-1-典型的Spring-Boot-JAR部署（更新该文件以支持war包部署）" class="headerlink" title="1.1 典型的Spring Boot JAR部署（更新该文件以支持war包部署）"></a>1.1 典型的Spring Boot JAR部署（更新该文件以支持war包部署）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.boot.SpringApplication;</span><br><span class="line">import org.springframework.boot.autoconfigure.SpringBootApplication;</span><br><span class="line"></span><br><span class="line">@SpringBootApplication</span><br><span class="line">public class DeployWarApplication extends SpringBootServletInitializer &#123;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        SpringApplication.run(DeployWarApplication.class, args);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="1-继承SpringBootServletInitializer"><a href="#1-继承SpringBootServletInitializer" class="headerlink" title="1. 继承SpringBootServletInitializer"></a>1. 继承 SpringBootServletInitializer</h2><p>修改已存在的<code>@SpringBootApplication</code>类，使其继承 SpringBootServletInitializer。</p>
+<h3 id="1-1-典型的Spring-Boot-JAR部署（更新该文件以支持war包部署）"><a href="#1-1-典型的Spring-Boot-JAR部署（更新该文件以支持war包部署）" class="headerlink" title="1.1 典型的Spring Boot JAR部署（更新该文件以支持war包部署）"></a>1.1 典型的 Spring Boot JAR 部署（更新该文件以支持 war 包部署）</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.boot.SpringApplication;</span><br><span class="line">import org.springframework.boot.autoconfigure.SpringBootApplication;</span><br><span class="line"></span><br><span class="line">@SpringBootApplication</span><br><span class="line">public class DeployWarApplication extends SpringBootServletInitializer {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line">        SpringApplication.run(DeployWarApplication.class, args);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="1-2-Spring-Boot-war包部署"><a href="#1-2-Spring-Boot-war包部署" class="headerlink" title="1.2 Spring Boot war包部署"></a>1.2 Spring Boot war包部署</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.boot.SpringApplication;</span><br><span class="line">import org.springframework.boot.autoconfigure.SpringBootApplication;</span><br><span class="line">import org.springframework.boot.builder.SpringApplicationBuilder;</span><br><span class="line">import org.springframework.boot.web.support.SpringBootServletInitializer;</span><br><span class="line"></span><br><span class="line">@SpringBootApplication</span><br><span class="line">public class DeployWarApplication extends SpringBootServletInitializer &#123;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        SpringApplication.run(DeployWarApplication.class, args);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) &#123;</span><br><span class="line">        return builder.sources(DeployWarApplication.class);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="1-2-Spring-Boot-war包部署"><a href="#1-2-Spring-Boot-war包部署" class="headerlink" title="1.2 Spring Boot war包部署"></a>1.2 Spring Boot war 包部署</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.boot.SpringApplication;</span><br><span class="line">import org.springframework.boot.autoconfigure.SpringBootApplication;</span><br><span class="line">import org.springframework.boot.builder.SpringApplicationBuilder;</span><br><span class="line">import org.springframework.boot.web.support.SpringBootServletInitializer;</span><br><span class="line"></span><br><span class="line">@SpringBootApplication</span><br><span class="line">public class DeployWarApplication extends SpringBootServletInitializer {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line">        SpringApplication.run(DeployWarApplication.class, args);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {</span><br><span class="line">        return builder.sources(DeployWarApplication.class);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<p>如果创建了额外的DeployWarApplication类部署，确保高速Spring Boot启动哪个main类。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;properties&gt;</span><br><span class="line">      &lt;start-class&gt;com.zkzong.NewSpringBootWebApplicationForWAR&lt;/start-class&gt;</span><br><span class="line">&lt;/properties&gt;</span><br></pre></td></tr></table></figure>
+<p>如果创建了额外的 DeployWarApplication 类部署，确保高速 Spring Boot 启动哪个 main 类。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&lt;properties&gt;</span><br><span class="line">      &lt;start-class&gt;com.zkzong.NewSpringBootWebApplicationForWAR&lt;/start-class&gt;</span><br><span class="line">&lt;/properties&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="2-标记内嵌的servlet容器为provided"><a href="#2-标记内嵌的servlet容器为provided" class="headerlink" title="2. 标记内嵌的servlet容器为provided"></a>2. 标记内嵌的servlet容器为<code>provided</code></h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;</span><br><span class="line">    &lt;scope&gt;provided&lt;/scope&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure>
+<h2 id="2-标记内嵌的servlet容器为provided"><a href="#2-标记内嵌的servlet容器为provided" class="headerlink" title="2. 标记内嵌的servlet容器为provided"></a>2. 标记内嵌的 servlet 容器为<code>provided</code></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;</span><br><span class="line">    &lt;scope&gt;provided&lt;/scope&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="3-更新packaging为war"><a href="#3-更新packaging为war" class="headerlink" title="3. 更新packaging为war"></a>3. 更新packaging为war</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;packaging&gt;war&lt;/packaging&gt;</span><br></pre></td></tr></table></figure>
+<h2 id="3-更新packaging为war"><a href="#3-更新packaging为war" class="headerlink" title="3. 更新packaging为war"></a>3. 更新 packaging 为 war</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;packaging&gt;war&lt;/packaging&gt;</span><br></pre></td></tr></tbody></table></figure>
 
-<p>需要注意的是这样部署的request url需要在端口后加上项目的名字才能正常访问。spring-boot更加强大的一点就是：即便项目是以上配置，依然可以用内嵌的tomcat来调试，启动命令和以前没变，还是：<code>mvn spring-boot:run</code>。</p>
-<p>如果需要在spring boot中加上request前缀，需要在<code>application.properties</code>中添加<code>server.contextPath=/prefix/</code>即可。其中<code>prefix</code>为前缀名。这个前缀会在war包中失效，取而代之的是war包名称，如果war包名称和prefix相同的话，那么调试环境和正式部署环境就是一个request地址了。</p>
+<p>需要注意的是这样部署的 request url 需要在端口后加上项目的名字才能正常访问。spring-boot 更加强大的一点就是：即便项目是以上配置，依然可以用内嵌的 tomcat 来调试，启动命令和以前没变，还是：<code>mvn spring-boot:run</code>。</p>
+<p>如果需要在 spring boot 中加上 request 前缀，需要在<code>application.properties</code>中添加<code>server.contextPath=/prefix/</code>即可。其中<code>prefix</code>为前缀名。这个前缀会在 war 包中失效，取而代之的是 war 包名称，如果 war 包名称和 prefix 相同的话，那么调试环境和正式部署环境就是一个 request 地址了。</p>
 <p>参考：<br><a target="_blank" rel="noopener" href="https://zhidao.baidu.com/question/1897916337731983300.html">https://zhidao.baidu.com/question/1897916337731983300.html</a><br><a target="_blank" rel="noopener" href="https://www.mkyong.com/spring-boot/spring-boot-deploy-war-file-to-tomcat/">https://www.mkyong.com/spring-boot/spring-boot-deploy-war-file-to-tomcat/</a></p>
 
     </div>
@@ -304,13 +372,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/" rel="prev" title="Spring Boot实战">
-                  <i class="fa fa-angle-left"></i> Spring Boot实战
+                <a href="/2019/04/16/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%BF%85%E7%9F%A5%E5%BF%85%E4%BC%9A/" rel="prev" title="正则表达式必知必会">
+                  <i class="fa fa-angle-left"></i> 正则表达式必知必会
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BE%9D%E8%B5%96%E5%BC%95%E5%85%A5%E7%9A%84%E5%A4%9A%E7%A7%8D%E6%96%B9%E5%BC%8F/" rel="next" title="Spring Boot依赖引入的多种方式">
-                  Spring Boot依赖引入的多种方式 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/JDK%E4%B8%AD%E6%B6%89%E5%8F%8A%E7%9A%84%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/" rel="next" title="JDK 中涉及的设计模式">
+                  JDK 中涉及的设计模式 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -338,6 +406,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -372,6 +454,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

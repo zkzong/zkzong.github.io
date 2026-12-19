@@ -17,29 +17,31 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在Spring Data MongoDB中，可以使用remove()和findAndRemove()删除文档。   remove() - 删除一个或多个文档。    findAndRemove() - 删除单个文档，并返回删除的文档。    常见错误：不要使用findAndRemove()执行批量…">
+    <meta name="description" content="在 Spring Data MongoDB 中，可以使用remove()和findAndRemove()删除文档。   remove () - 删除一个或多个文档。    findAndRemove () - 删除单个文档，并返回删除的文档。    常见错误：不要使用findAndRemove()…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Spring Data MongoDB删除">
-<meta property="og:url" content="http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/index.html">
+<meta property="og:title" content="Spring Data MongoDB 删除">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="在Spring Data MongoDB中，可以使用remove()和findAndRemove()删除文档。   remove() - 删除一个或多个文档。    findAndRemove() - 删除单个文档，并返回删除的文档。    常见错误：不要使用findAndRemove()执行批量…">
+<meta property="og:description" content="在 Spring Data MongoDB 中，可以使用remove()和findAndRemove()删除文档。   remove () - 删除一个或多个文档。    findAndRemove () - 删除单个文档，并返回删除的文档。    常见错误：不要使用findAndRemove()…">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2019-04-20T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.826Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/","path":"2019/04/21/MongoDB/Spring Data MongoDB删除/","title":"Spring Data MongoDB删除"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/","path":"2019/04/21/MongoDB/Spring Data MongoDB删除/","title":"Spring Data MongoDB 删除"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Spring Data MongoDB删除 | Zong's Blog</title>
+<title>Spring Data MongoDB 删除 | Zong's Blog</title>
   
 
 
@@ -50,6 +52,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -58,6 +61,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -71,6 +75,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -160,7 +165,7 @@
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -181,6 +186,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -188,6 +196,51 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%8F%92%E5%85%A5/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB 插入
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      MongoDB 基本操作
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/%E9%9B%86%E5%90%88/List%E7%9A%84asList%E3%80%81toArray%E3%80%81subList%E6%96%B9%E6%B3%95/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      List 的 asList、toArray、subList 方法
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/%E5%A4%9A%E7%BA%BF%E7%A8%8B/ThreadLocal/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      ThreadLocal
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%9B%B4%E6%96%B0/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      Spring Data MongoDB 更新
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -204,7 +257,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%88%A0%E9%99%A4/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -213,16 +266,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Spring Data MongoDB删除 | Zong's Blog">
+      <meta itemprop="name" content="Spring Data MongoDB 删除 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Spring Data MongoDB删除
+          Spring Data MongoDB 删除
         </h1>
 
         <div class="post-meta-container">
@@ -260,6 +313,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>85</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -268,21 +336,21 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在Spring Data MongoDB中，可以使用<code>remove()</code>和<code>findAndRemove()</code>删除文档。</p>
+    <div class="post-body" itemprop="articleBody"><p>在 Spring Data MongoDB 中，可以使用<code>remove()</code>和<code>findAndRemove()</code>删除文档。</p>
 <ul>
 <li><ol>
-<li>remove() - 删除一个或多个文档。</li>
+<li>remove () - 删除一个或多个文档。</li>
 </ol>
 </li>
 <li><ol start="2">
-<li>findAndRemove() - 删除单个文档，并返回删除的文档。</li>
+<li>findAndRemove () - 删除单个文档，并返回删除的文档。</li>
 </ol>
 </li>
 </ul>
 <p><em><strong>常见错误：</strong></em><br><em>不要使用<code>findAndRemove()</code>执行批量删除，因为只有符合条件的第一个文档被删除了。</em></p>
-<h2 id="1-删除文档实例"><a href="#1-删除文档实例" class="headerlink" title="1. 删除文档实例"></a>1. 删除文档实例</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br></pre></td><td class="code"><pre><span class="line">import java.util.ArrayList;</span><br><span class="line">import java.util.List;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.annotation.AnnotationConfigApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.core.MongoOperations;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Criteria;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Query;</span><br><span class="line"></span><br><span class="line">import com.mkyong.config.SpringMongoConfig;</span><br><span class="line">import com.mkyong.model.User;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Delete example</span><br><span class="line"> *</span><br><span class="line"> * @author mkyong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class DeleteApp &#123;</span><br><span class="line"></span><br><span class="line">	public static void main(String[] args) &#123;</span><br><span class="line"></span><br><span class="line">		ApplicationContext ctx =</span><br><span class="line">                      new AnnotationConfigApplicationContext(SpringMongoConfig.class);</span><br><span class="line">		MongoOperations mongoOperation =</span><br><span class="line">                      (MongoOperations) ctx.getBean(&quot;mongoTemplate&quot;);</span><br><span class="line"></span><br><span class="line">		// insert 6 users for testing</span><br><span class="line">		List&lt;User&gt; users = new ArrayList&lt;User&gt;();</span><br><span class="line"></span><br><span class="line">		User user1 = new User(&quot;1001&quot;, &quot;ant&quot;, 10);</span><br><span class="line">		User user2 = new User(&quot;1002&quot;, &quot;bird&quot;, 20);</span><br><span class="line">		User user3 = new User(&quot;1003&quot;, &quot;cat&quot;, 30);</span><br><span class="line">		User user4 = new User(&quot;1004&quot;, &quot;dog&quot;, 40);</span><br><span class="line">		User user5 = new User(&quot;1005&quot;, &quot;elephant&quot;, 50);</span><br><span class="line">		User user6 = new User(&quot;1006&quot;, &quot;frog&quot;, 60);</span><br><span class="line">		users.add(user1);</span><br><span class="line">		users.add(user2);</span><br><span class="line">		users.add(user3);</span><br><span class="line">		users.add(user4);</span><br><span class="line">		users.add(user5);</span><br><span class="line">		users.add(user6);</span><br><span class="line">		mongoOperation.insert(users, User.class);</span><br><span class="line"></span><br><span class="line">		Query query1 = new Query();</span><br><span class="line">		query1.addCriteria(Criteria.where(&quot;name&quot;).exists(true)</span><br><span class="line">			.orOperator(</span><br><span class="line">                           Criteria.where(&quot;name&quot;).is(&quot;frog&quot;),</span><br><span class="line">                           Criteria.where(&quot;name&quot;).is(&quot;dog&quot;)</span><br><span class="line">                        ));</span><br><span class="line">		mongoOperation.remove(query1, User.class);</span><br><span class="line"></span><br><span class="line">		Query query2 = new Query();</span><br><span class="line">		query2.addCriteria(Criteria.where(&quot;name&quot;).is(&quot;bird&quot;));</span><br><span class="line">		User userTest2 = mongoOperation.findOne(query2, User.class);</span><br><span class="line">		mongoOperation.remove(userTest2);</span><br><span class="line"></span><br><span class="line">		// The first document that matches the query is returned and also</span><br><span class="line">		// removed from the collection in the database.</span><br><span class="line">		Query query3 = new Query();</span><br><span class="line">		query3.addCriteria(Criteria.where(&quot;name&quot;).is(&quot;ant&quot;));</span><br><span class="line">		User userTest3 = mongoOperation.findAndRemove(query3, User.class);</span><br><span class="line">		System.out.println(&quot;Deleted document : &quot; + userTest3);</span><br><span class="line"></span><br><span class="line">		// either cat or elephant is deleted only,</span><br><span class="line">                // common mistake, don&#x27;t use for batch delete.</span><br><span class="line">		/*</span><br><span class="line">		  Query query4 = new Query();</span><br><span class="line">                  query4.addCriteria(Criteria.where(&quot;name&quot;) .exists(true)</span><br><span class="line">		       .orOperator(</span><br><span class="line">                             Criteria.where(&quot;name&quot;).is(&quot;cat&quot;),</span><br><span class="line">		             Criteria.where(&quot;name&quot;).is(&quot;elephant&quot;)</span><br><span class="line">                        )</span><br><span class="line">                  );</span><br><span class="line">		  mongoOperation.findAndRemove(query4, User.class);</span><br><span class="line">		  System.out.println(&quot;Deleted document : &quot; + userTest4);</span><br><span class="line">		 */</span><br><span class="line"></span><br><span class="line">		System.out.println(&quot;\nAll users : &quot;);</span><br><span class="line">		List&lt;User&gt; allUsers = mongoOperation.findAll(User.class);</span><br><span class="line">		for (User user : allUsers) &#123;</span><br><span class="line">			System.out.println(user);</span><br><span class="line">		&#125;</span><br><span class="line"></span><br><span class="line">		mongoOperation.dropCollection(User.class);</span><br><span class="line"></span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="1-删除文档实例"><a href="#1-删除文档实例" class="headerlink" title="1. 删除文档实例"></a>1. 删除文档实例</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br></pre></td><td class="code"><pre><span class="line">import java.util.ArrayList;</span><br><span class="line">import java.util.List;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.annotation.AnnotationConfigApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.core.MongoOperations;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Criteria;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Query;</span><br><span class="line"></span><br><span class="line">import com.mkyong.config.SpringMongoConfig;</span><br><span class="line">import com.mkyong.model.User;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Delete example</span><br><span class="line"> *</span><br><span class="line"> * @author mkyong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class DeleteApp {</span><br><span class="line"></span><br><span class="line">	public static void main(String[] args) {</span><br><span class="line"></span><br><span class="line">		ApplicationContext ctx =</span><br><span class="line">                      new AnnotationConfigApplicationContext(SpringMongoConfig.class);</span><br><span class="line">		MongoOperations mongoOperation =</span><br><span class="line">                      (MongoOperations) ctx.getBean("mongoTemplate");</span><br><span class="line"></span><br><span class="line">		// insert 6 users for testing</span><br><span class="line">		List&lt;User&gt; users = new ArrayList&lt;User&gt;();</span><br><span class="line"></span><br><span class="line">		User user1 = new User("1001", "ant", 10);</span><br><span class="line">		User user2 = new User("1002", "bird", 20);</span><br><span class="line">		User user3 = new User("1003", "cat", 30);</span><br><span class="line">		User user4 = new User("1004", "dog", 40);</span><br><span class="line">		User user5 = new User("1005", "elephant", 50);</span><br><span class="line">		User user6 = new User("1006", "frog", 60);</span><br><span class="line">		users.add(user1);</span><br><span class="line">		users.add(user2);</span><br><span class="line">		users.add(user3);</span><br><span class="line">		users.add(user4);</span><br><span class="line">		users.add(user5);</span><br><span class="line">		users.add(user6);</span><br><span class="line">		mongoOperation.insert(users, User.class);</span><br><span class="line"></span><br><span class="line">		Query query1 = new Query();</span><br><span class="line">		query1.addCriteria(Criteria.where("name").exists(true)</span><br><span class="line">			.orOperator(</span><br><span class="line">                           Criteria.where("name").is("frog"),</span><br><span class="line">                           Criteria.where("name").is("dog")</span><br><span class="line">                        ));</span><br><span class="line">		mongoOperation.remove(query1, User.class);</span><br><span class="line"></span><br><span class="line">		Query query2 = new Query();</span><br><span class="line">		query2.addCriteria(Criteria.where("name").is("bird"));</span><br><span class="line">		User userTest2 = mongoOperation.findOne(query2, User.class);</span><br><span class="line">		mongoOperation.remove(userTest2);</span><br><span class="line"></span><br><span class="line">		// The first document that matches the query is returned and also</span><br><span class="line">		// removed from the collection in the database.</span><br><span class="line">		Query query3 = new Query();</span><br><span class="line">		query3.addCriteria(Criteria.where("name").is("ant"));</span><br><span class="line">		User userTest3 = mongoOperation.findAndRemove(query3, User.class);</span><br><span class="line">		System.out.println("Deleted document : " + userTest3);</span><br><span class="line"></span><br><span class="line">		// either cat or elephant is deleted only,</span><br><span class="line">                // common mistake, don't use for batch delete.</span><br><span class="line">		/*</span><br><span class="line">		  Query query4 = new Query();</span><br><span class="line">                  query4.addCriteria(Criteria.where("name") .exists(true)</span><br><span class="line">		       .orOperator(</span><br><span class="line">                             Criteria.where("name").is("cat"),</span><br><span class="line">		             Criteria.where("name").is("elephant")</span><br><span class="line">                        )</span><br><span class="line">                  );</span><br><span class="line">		  mongoOperation.findAndRemove(query4, User.class);</span><br><span class="line">		  System.out.println("Deleted document : " + userTest4);</span><br><span class="line">		 */</span><br><span class="line"></span><br><span class="line">		System.out.println("\nAll users : ");</span><br><span class="line">		List&lt;User&gt; allUsers = mongoOperation.findAll(User.class);</span><br><span class="line">		for (User user : allUsers) {</span><br><span class="line">			System.out.println(user);</span><br><span class="line">		}</span><br><span class="line"></span><br><span class="line">		mongoOperation.dropCollection(User.class);</span><br><span class="line"></span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 <p>输出：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Deleted document : User [id=5162e0153004c3cb0a907370, ic=1001, name=ant, age=10]</span><br><span class="line"></span><br><span class="line">All users :</span><br><span class="line">User [id=5162e0153004c3cb0a907372, ic=1003, name=cat, age=30]</span><br><span class="line">User [id=5162e0153004c3cb0a907374, ic=1005, name=elephant, age=50]</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Deleted document : User [id=5162e0153004c3cb0a907370, ic=1001, name=ant, age=10]</span><br><span class="line"></span><br><span class="line">All users :</span><br><span class="line">User [id=5162e0153004c3cb0a907372, ic=1003, name=cat, age=30]</span><br><span class="line">User [id=5162e0153004c3cb0a907374, ic=1005, name=elephant, age=50]</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -296,13 +364,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%8F%92%E5%85%A5/" rel="prev" title="Spring Data MongoDB插入">
-                  <i class="fa fa-angle-left"></i> Spring Data MongoDB插入
+                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="prev" title="Spring Data MongoDB 基本操作">
+                  <i class="fa fa-angle-left"></i> Spring Data MongoDB 基本操作
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Java%20MongoDB%E8%AE%A4%E8%AF%81/" rel="next" title="Java MongoDB认证">
-                  Java MongoDB认证 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/21/MongoDB/MongoDB%E5%89%AF%E6%9C%AC%E9%9B%86%E6%90%AD%E5%BB%BA/" rel="next" title="MongoDB 副本集搭建">
+                  MongoDB 副本集搭建 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -330,6 +398,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -364,6 +446,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>

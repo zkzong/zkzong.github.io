@@ -17,31 +17,33 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"yoursite.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="1. Java类装载过程 装载：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成Java.lang.class对象；  链接：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的；   校验：检查导入类或接口的二进制数据的正确性；（文件格式验证，元数…">
+    <meta name="description" content="1. Java 类装载过程 装载：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成 Java.lang.class 对象；  链接：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的；   校验：检查导入类或接口的二进制数据的正确性；（文件格式验证…">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Class.forName()与ClassLoader.loadClass()的区别">
-<meta property="og:url" content="http://yoursite.com/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/index.html">
+<meta property="og:title" content="Class.forName() 与 ClassLoader.loadClass() 的区别">
+<meta property="og:url" content="https://zkzong.github.io/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/index.html">
 <meta property="og:site_name" content="Zong&#39;s Blog">
-<meta property="og:description" content="1. Java类装载过程 装载：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成Java.lang.class对象；  链接：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的；   校验：检查导入类或接口的二进制数据的正确性；（文件格式验证，元数…">
+<meta property="og:description" content="1. Java 类装载过程 装载：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成 Java.lang.class 对象；  链接：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的；   校验：检查导入类或接口的二进制数据的正确性；（文件格式验证…">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-0ae50e84c96b2abb.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
 <meta property="article:modified_time" content="2022-02-19T14:21:30.820Z">
 <meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="http://upload-images.jianshu.io/upload_images/292448-0ae50e84c96b2abb.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
 
 
-<link rel="canonical" href="http://yoursite.com/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/">
+<link rel="canonical" href="https://zkzong.github.io/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://yoursite.com/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/","path":"2019/04/18/Java/Class.forName()与ClassLoader.loadClass()的区别/","title":"Class.forName()与ClassLoader.loadClass()的区别"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/","path":"2019/04/18/Java/Class.forName()与ClassLoader.loadClass()的区别/","title":"Class.forName() 与 ClassLoader.loadClass() 的区别"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Class.forName()与ClassLoader.loadClass()的区别 | Zong's Blog</title>
+<title>Class.forName() 与 ClassLoader.loadClass() 的区别 | Zong's Blog</title>
   
 
 
@@ -52,6 +54,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
@@ -60,6 +63,7 @@
 
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -73,6 +77,7 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
+<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
@@ -155,14 +160,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Java%E7%B1%BB%E8%A3%85%E8%BD%BD%E8%BF%87%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">1. Java类装载过程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%88%86%E6%9E%90Class-forName-%E5%92%8CClassLoader-loadClass"><span class="nav-number">2.</span> <span class="nav-text">2. 分析Class.forName()和ClassLoader.loadClass()</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%95%B0%E6%8D%AE%E5%BA%93%E9%93%BE%E6%8E%A5%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8Class-forName-className"><span class="nav-number">3.</span> <span class="nav-text">3. 数据库链接为什么使用Class.forName(className)</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Java%E7%B1%BB%E8%A3%85%E8%BD%BD%E8%BF%87%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">1. Java 类装载过程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%88%86%E6%9E%90Class-forName-%E5%92%8CClassLoader-loadClass"><span class="nav-number">2.</span> <span class="nav-text">2. 分析 Class.forName() 和 ClassLoader.loadClass()</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%95%B0%E6%8D%AE%E5%BA%93%E9%93%BE%E6%8E%A5%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8Class-forName-className"><span class="nav-number">3.</span> <span class="nav-text">3. 数据库链接为什么使用 Class.forName(className)</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
         <div class="site-overview-wrap sidebar-panel">
           <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
   <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
@@ -183,6 +188,9 @@
       <span class="links-of-author-item">
         <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
       </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
   </div>
 
         </div>
@@ -190,6 +198,30 @@
     </div>
 
     
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-21</time>
+        <br>
+      删除集合中的_class 列
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E4%B8%80)-java%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/" rel="bookmark">
+        <time class="popular-posts-time">2019-04-19</time>
+        <br>
+      JVM 系列 (一)-java 类的加载机制
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
   </aside>
 
 
@@ -206,7 +238,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/">
+    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/Java/Class.forName()%E4%B8%8EClassLoader.loadClass()%E7%9A%84%E5%8C%BA%E5%88%AB/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -215,16 +247,16 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Class.forName()与ClassLoader.loadClass()的区别 | Zong's Blog">
+      <meta itemprop="name" content="Class.forName() 与 ClassLoader.loadClass() 的区别 | Zong's Blog">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Class.forName()与ClassLoader.loadClass()的区别
+          Class.forName() 与 ClassLoader.loadClass() 的区别
         </h1>
 
         <div class="post-meta-container">
@@ -262,6 +294,21 @@
       <span class="post-meta-item-text">阅读次数：</span>
       <span id="busuanzi_value_page_pv"></span>
     </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>445</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>1 分钟</span>
+    </span>
 </div>
 
         </div>
@@ -270,17 +317,17 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h2 id="1-Java类装载过程"><a href="#1-Java类装载过程" class="headerlink" title="1. Java类装载过程"></a>1. Java类装载过程</h2><p><img src="http://upload-images.jianshu.io/upload_images/292448-0ae50e84c96b2abb.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="类加载过程"></p>
-<p><strong>装载</strong>：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成Java.lang.class对象； </p>
+    <div class="post-body" itemprop="articleBody"><h2 id="1-Java类装载过程"><a href="#1-Java类装载过程" class="headerlink" title="1. Java类装载过程"></a>1. Java 类装载过程</h2><p><img src="http://upload-images.jianshu.io/upload_images/292448-0ae50e84c96b2abb.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="类加载过程" loading="lazy"></p>
+<p><strong>装载</strong>：通过累的全限定名获取二进制字节流，将二进制字节流转换成方法区中的运行时数据结构，在内存中生成 Java.lang.class 对象； </p>
 <p><strong>链接</strong>：执行下面的校验、准备和解析步骤，其中解析步骤是可以选择的； </p>
 <blockquote>
 <p>校验：检查导入类或接口的二进制数据的正确性；（文件格式验证，元数据验证，字节码验证，符号引用验证）<br>准备：给类的静态变量分配并初始化存储空间；<br>解析：将常量池中的符号引用转成直接引用； </p>
 </blockquote>
-<p><strong>初始化</strong>：激活类的静态变量的初始化Java代码和静态Java代码块，并初始化程序员设置的变量值。</p>
-<h2 id="2-分析Class-forName-和ClassLoader-loadClass"><a href="#2-分析Class-forName-和ClassLoader-loadClass" class="headerlink" title="2. 分析Class.forName()和ClassLoader.loadClass()"></a>2. 分析Class.forName()和ClassLoader.loadClass()</h2><p>Class.forName(className)方法，内部实际调用的方法是Class.forName(className,true,classloader)；<br>第2个boolean参数表示类是否需要初始化，Class.forName(className)默认是需要初始化。<br>一旦初始化，就会触发目标对象的static块代码执行，static参数也也会被再次初始化。</p>
-<p>ClassLoader.loadClass(className)方法，内部实际调用的方法是  ClassLoader.loadClass(className,false)；<br>第2个 boolean参数，表示目标对象是否进行链接，false表示不进行链接，由上面介绍可以看出，不进行链接意味着不进行包括初始化等一些列步骤，那么静态块和静态对象就不会得到执行。</p>
-<h2 id="3-数据库链接为什么使用Class-forName-className"><a href="#3-数据库链接为什么使用Class-forName-className" class="headerlink" title="3. 数据库链接为什么使用Class.forName(className)"></a>3. 数据库链接为什么使用Class.forName(className)</h2><p>JDBC  Driver源码如下，因为在JDBC规范中明确要求Driver(数据库驱动)类必须向DriverManager注册自己，所以使用Class.forName(classname)才能在反射回去类的时候执行static块。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">static &#123;</span><br><span class="line">    try &#123;</span><br><span class="line">        java.sql.DriverManager.registerDriver(new Driver());</span><br><span class="line">    &#125; catch (SQLException E) &#123;</span><br><span class="line">        throw new RuntimeException(&quot;Can&#x27;t register driver!&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>初始化</strong>：激活类的静态变量的初始化 Java 代码和静态 Java 代码块，并初始化程序员设置的变量值。</p>
+<h2 id="2-分析Class-forName-和ClassLoader-loadClass"><a href="#2-分析Class-forName-和ClassLoader-loadClass" class="headerlink" title="2. 分析Class.forName()和ClassLoader.loadClass()"></a>2. 分析 Class.forName() 和 ClassLoader.loadClass()</h2><p>Class.forName(className) 方法，内部实际调用的方法是 Class.forName(className,true,classloader)；<br>第 2 个 boolean 参数表示类是否需要初始化，Class.forName(className) 默认是需要初始化。<br>一旦初始化，就会触发目标对象的 static 块代码执行，static 参数也也会被再次初始化。</p>
+<p>ClassLoader.loadClass(className) 方法，内部实际调用的方法是  ClassLoader.loadClass(className,false)；<br>第 2 个 boolean 参数，表示目标对象是否进行链接，false 表示不进行链接，由上面介绍可以看出，不进行链接意味着不进行包括初始化等一些列步骤，那么静态块和静态对象就不会得到执行。</p>
+<h2 id="3-数据库链接为什么使用Class-forName-className"><a href="#3-数据库链接为什么使用Class-forName-className" class="headerlink" title="3. 数据库链接为什么使用Class.forName(className)"></a>3. 数据库链接为什么使用 Class.forName(className)</h2><p>JDBC&nbsp; Driver 源码如下，因为在 JDBC 规范中明确要求 Driver (数据库驱动) 类必须向 DriverManager 注册自己，所以使用 Class.forName(classname) 才能在反射回去类的时候执行 static 块。</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">static {</span><br><span class="line">    try {</span><br><span class="line">        java.sql.DriverManager.registerDriver(new Driver());</span><br><span class="line">    } catch (SQLException E) {</span><br><span class="line">        throw new RuntimeException("Can't register driver!");</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
     </div>
 
@@ -294,13 +341,13 @@
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2019/04/18/Java/Java%20equals()%E5%92%8ChashCode()/" rel="prev" title="Java equals()和hashCode()">
-                  <i class="fa fa-angle-left"></i> Java equals()和hashCode()
+                <a href="/2019/04/18/Java/Java%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86%E7%9A%84%E8%89%BA%E6%9C%AF/" rel="prev" title="Java 加密与解密的艺术">
+                  <i class="fa fa-angle-left"></i> Java 加密与解密的艺术
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2019/04/18/Java/BigDecimal%E4%BD%BF%E7%94%A8ROUND_HALF_UP%E8%BF%9B%E8%A1%8C%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5/" rel="next" title="BigDecimal使用ROUND_HALF_UP进行四舍五入">
-                  BigDecimal使用ROUND_HALF_UP进行四舍五入 <i class="fa fa-angle-right"></i>
+                <a href="/2019/04/18/Java/BeanUtils.copyProperties()%E4%BD%BF%E7%94%A8/" rel="next" title="BeanUtils.copyProperties() 使用">
+                  BeanUtils.copyProperties() 使用 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -328,6 +375,20 @@
     </span>
     <span class="author" itemprop="copyrightHolder">Zong</span>
   </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">139k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">7:42</span>
+  </span>
+</div>
 <div class="busuanzi-count">
     <span class="post-meta-item" id="busuanzi_container_site_uv">
       <span class="post-meta-item-icon">
@@ -362,6 +423,7 @@
     <i class="fa fa-arrow-up fa-lg"></i>
     <span>0%</span>
   </div>
+  <div class="reading-progress-bar"></div>
 
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
