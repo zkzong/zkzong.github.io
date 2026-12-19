@@ -341,15 +341,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" target="_self">
-          如何把 Spring Boot 项目的 war 包部署到 tomcat
+        <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-1/" target="_self">
+          Spring Boot 使用 Servlet，Filter 和 Listener-1
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-1/" target="_self">
         <div>
-          Spring Boot 默认提供内嵌的 tomcat，所以打包直接生成 jar 包，用java -jar命令就可以启动。但是，有时候我们更希望一个 tomcat 来管理多个项目，这种情况下就需要项目是 war 格式的包而不是 jar 格式的包。 本文介绍如何把 Spring Boot 项目的 wa…
+          在 Spring Boot 应用中，Servlet，Filter 和 Listener 可以通过两种方式注册：一是使用 Spring 的@Bean，二是使用内置容器通过扫描@WebServlet，@WebFilter和@WebListener注解类。 本文介绍如何使用@Bean的方式注册Servl…
         </div>
       </a>
 
@@ -395,15 +395,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/" target="_self">
-          Spring Boot 实战
+        <a href="/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/" target="_self">
+          实践 Druid 作为 Spring Boot 工程的数据源添加 SQL 监控
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2019/04/18/Spring%20Boot/Spring%20Boot%E5%AE%9E%E6%88%98/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2019/04/18/Spring%20Boot/%E5%AE%9E%E8%B7%B5Druid%E4%BD%9C%E4%B8%BASpring%20Boot%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E6%B7%BB%E5%8A%A0SQL%E7%9B%91%E6%8E%A7/" target="_self">
         <div>
-          第 1 章 入门1.1 Spring 风云再起1.1.1 重新认识 Spring1.1.2 Spring Boot 精要四个核心：  自动配置：针对很多 Spring 应用程序常见的应用功能，Spring Boot 能自动提供相关配置。 起步依赖：告诉 Spring Boot 需要什么功能，他就能…
+          在大型业务系统上线后，为了保证系统能够更好地持续稳定运行，及时发现各种故障（代码缺陷、SQL 性能问题、服务器 CPU &#x2F; 磁盘参数指标和各类业务异常等），因此需要针对系统开发各种监控功能。在微服务架构下的各类业务平台中，针对 SQL 进行监控，并根据业务的发展情况及时进行调优尤为重要。如果让中间…
         </div>
       </a>
 
@@ -458,6 +458,60 @@
       <a class="index-excerpt index-excerpt__noimg" href="/2019/04/18/Spring%20Boot/Spring%20Boot%E4%BD%BF%E7%94%A8Servlet%EF%BC%8CFilter%E5%92%8CListener-2/" target="_self">
         <div>
           上一篇文章介绍了在 Spring Boot 应用中如何使用@Bean的方式注册 Servlet，Filter 和 Listener。 本文介绍如何使用@WebServlet，@WebFilter和@WebListener注解类分别注册 Servlet，Filter 和 Listener。 依赖 j…
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2019-04-18 00:00" pubdate>
+              2019-04-18
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Spring-Boot/" class="category-chain-item">Spring Boot</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" target="_self">
+          如何把 Spring Boot 项目的 war 包部署到 tomcat
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" target="_self">
+        <div>
+          Spring Boot 默认提供内嵌的 tomcat，所以打包直接生成 jar 包，用java -jar命令就可以启动。但是，有时候我们更希望一个 tomcat 来管理多个项目，这种情况下就需要项目是 war 格式的包而不是 jar 格式的包。 本文介绍如何把 Spring Boot 项目的 wa…
         </div>
       </a>
 

@@ -1,0 +1,1160 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+    <link rel="canonical" href="https://zkzong.github.io/2026/12/19/AI/dbhub-mcp-使用教程/"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Zong">
+  <meta name="keywords" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
+  
+    <meta name="description" content="DBHub MCP 使用教程 DBHub（github.com&#x2F;bytebase&#x2F;dbhub）是 Bytebase 开源的一个通用数据库 MCP 服务器，一个进程即可连接 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、ClickHouse、SQLite 等多…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DBHub MCP 使用教程">
+<meta property="og:url" content="https://zkzong.github.io/2026/12/19/AI/dbhub-mcp-%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/index.html">
+<meta property="og:site_name" content="Zong&#39;s Blog">
+<meta property="og:description" content="DBHub MCP 使用教程 DBHub（github.com&#x2F;bytebase&#x2F;dbhub）是 Bytebase 开源的一个通用数据库 MCP 服务器，一个进程即可连接 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、ClickHouse、SQLite 等多…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T11:43:38.364Z">
+<meta property="article:author" content="Zong">
+<meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>DBHub MCP 使用教程 - Zong&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zkzong.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zong&#39;s Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="DBHub MCP 使用教程"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-19 00:00" pubdate>
+          2026-12-19
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          24 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">DBHub MCP 使用教程</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="DBHub-MCP-使用教程"><a href="#DBHub-MCP-使用教程" class="headerlink" title="DBHub MCP 使用教程"></a>DBHub MCP 使用教程</h1><blockquote>
+<p>DBHub（<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub">github.com/bytebase/dbhub</a>）是 Bytebase 开源的一个<strong>通用数据库 MCP 服务器</strong>，一个进程即可连接 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、ClickHouse、SQLite 等多种数据库，让 Claude Code、Claude Desktop、Cursor、VS Code、Codex 等 AI 客户端用自然语言查询和操作数据库。</p>
+<p>官网文档：<a target="_blank" rel="noopener" href="https://dbhub.ai/">https://dbhub.ai</a></p>
+</blockquote>
+<hr>
+<h2 id="1-为什么用-DBHub"><a href="#1-为什么用-DBHub" class="headerlink" title="1. 为什么用 DBHub"></a>1. 为什么用 DBHub</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>极简 / 省 token</strong></td>
+<td>默认只有 2 个工具（<code>execute_sql</code> + <code>search_objects</code>），工具定义合计仅约 261 token，最大限度节省上下文窗口</td>
+</tr>
+<tr>
+<td><strong>多数据库</strong></td>
+<td>一份配置同时接入 7 种数据库，替代 ”每个数据库一个 MCP server” 的碎片化方案</td>
+</tr>
+<tr>
+<td><strong>多连接</strong></td>
+<td>通过 TOML 配置可同时挂载多个数据源（本地 / 开发 / 生产）</td>
+</tr>
+<tr>
+<td><strong>护栏（Guardrails）</strong></td>
+<td>只读模式、行数上限（<code>max_rows</code>）、查询超时，防止 AI 跑飞</td>
+</tr>
+<tr>
+<td><strong>安全访问</strong></td>
+<td>支持 SSH 隧道（含多跳 ProxyJump）、SSL/TLS、AWS RDS IAM 认证</td>
+</tr>
+<tr>
+<td><strong>零依赖</strong></td>
+<td>基于 Node.js ≥ 22.5.0，<code>npx</code> 一行命令即可运行</td>
+</tr>
+<tr>
+<td><strong>附带 Web 工作台</strong></td>
+<td>内置 Workbench 网页界面，可直接执行 SQL、查看请求追踪</td>
+</tr>
+</tbody></table>
+<p>架构示意：</p>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Claude</span> <span class="hljs-title class_">Desktop</span> / <span class="hljs-title class_">Claude</span> <span class="hljs-title class_">Code</span> / <span class="hljs-title class_">Cursor</span> / VS <span class="hljs-title class_">Code</span> / <span class="hljs-title class_">Codex</span><br>                      │  (MCP 协议)<br>                      ▼<br>                   <span class="hljs-title class_">DBHub</span>  ──────────▶ <span class="hljs-title class_">PostgreSQL</span><br>                      │            ─▶ <span class="hljs-title class_">MySQL</span> / <span class="hljs-title class_">MariaDB</span><br>                      │            ─▶ SQL <span class="hljs-title class_">Server</span> / <span class="hljs-title class_">Oracle</span><br>                      │            ─▶ <span class="hljs-title class_">ClickHouse</span> / <span class="hljs-title class_">SQLite</span><br>                      └─ <span class="hljs-title class_">Workbench</span> (<span class="hljs-title class_">Web</span> UI)<br></code></pre></td></tr></tbody></table></figure>
+
+<hr>
+<h2 id="2-环境准备"><a href="#2-环境准备" class="headerlink" title="2. 环境准备"></a>2. 环境准备</h2><ul>
+<li><strong>Node.js ≥ 22.5.0</strong>（DBHub 使用内置 <code>node:sqlite</code> 模块，版本过低无法运行）</li>
+</ul>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">node <span class="hljs-attr">-v</span>   <span class="hljs-comment"># 需要 v22.5.0 以上</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>可选：</p>
+<ul>
+<li>Docker（如果你不想装 Node）</li>
+<li>一个可连接的数据库；没有数据库时可以用内置演示库体验</li>
+</ul>
+<p>验证安装（演示模式，自带一个员工示例数据库，无需配置）：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest <span class="hljs-attr">--demo</span><br></code></pre></td></tr></tbody></table></figure>
+
+<hr>
+<h2 id="3-快速开始：连接一个数据库"><a href="#3-快速开始：连接一个数据库" class="headerlink" title="3. 快速开始：连接一个数据库"></a>3. 快速开始：连接一个数据库</h2><h3 id="3-1-命令行直连（单数据库）"><a href="#3-1-命令行直连（单数据库）" class="headerlink" title="3.1 命令行直连（单数据库）"></a>3.1 命令行直连（单数据库）</h3><p>用 <code>--dsn</code> 传入连接串即可：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest \<br>  <span class="hljs-attr">--transport</span> stdio \<br>  <span class="hljs-attr">--dsn</span> <span class="hljs-string">"postgres://user:password@localhost:5432/dbname?sslmode=disable"</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>各数据库 DSN 格式速查：</p>
+<table>
+<thead>
+<tr>
+<th>数据库</th>
+<th>DSN 格式</th>
+<th>默认端口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PostgreSQL</td>
+<td><code>postgres://user:pass@host:5432/database?sslmode=require</code></td>
+<td>5432</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td><code>mysql://user:pass@host:3306/database</code></td>
+<td>3306</td>
+</tr>
+<tr>
+<td>MariaDB</td>
+<td><code>mariadb://user:pass@host:3306/database</code></td>
+<td>3306</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td><code>sqlserver://user:pass@host:1433/database</code></td>
+<td>1433</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td><code>oracle://user:pass@host:1521/service_name</code>（或 <code>?sid=ORCL</code>）</td>
+<td>1521</td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td><code>clickhouse://user:pass@host:8123/database</code>（HTTP 接口）</td>
+<td>8123</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>sqlite:///abs/path/file.db</code>、<code>sqlite:///./rel.db</code>、<code>sqlite:///:memory:</code></td>
+<td>-</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>提示：如果密码里含有 <code>@</code>、<code>:</code>、<code>/</code> 等特殊字符，建议改用 TOML 的分项参数写法（见第 4 节）。</p>
+</blockquote>
+<h3 id="3-2-传输方式"><a href="#3-2-传输方式" class="headerlink" title="3.2 传输方式"></a>3.2 传输方式</h3><ul>
+<li><code>--transport stdio</code>：默认，本地进程通信，绝大多数 MCP 客户端用这个</li>
+<li><code>--transport http --port 8080</code>：启动 HTTP 服务，可配合 Workbench 或远程接入</li>
+</ul>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest <span class="hljs-attr">--transport</span> http <span class="hljs-attr">--port</span> 8080 \<br>  <span class="hljs-attr">--dsn</span> <span class="hljs-string">"postgres://user:password@localhost:5432/dbname?sslmode=disable"</span><br></code></pre></td></tr></tbody></table></figure>
+
+<hr>
+<h2 id="4-多数据源配置（dbhub-toml）"><a href="#4-多数据源配置（dbhub-toml）" class="headerlink" title="4. 多数据源配置（dbhub.toml）"></a>4. 多数据源配置（dbhub.toml）</h2><p>单个数据库用 <code>--dsn</code> 就够了；需要<strong>同时连多个库</strong>时，写一个 <code>dbhub.toml</code> 并用 <code>--config</code> 指定（注意：只有传了 <code>--config</code> 才会加载该文件）。</p>
+<h3 id="4-1-示例"><a href="#4-1-示例" class="headerlink" title="4.1 示例"></a>4.1 示例</h3><figure class="highlight toml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs toml"><span class="hljs-comment"># dbhub.toml</span><br><br><span class="hljs-comment"># 本地开发 PostgreSQL</span><br><span class="hljs-section">[[sources]]</span><br><span class="hljs-attr">id</span> = <span class="hljs-string">"local_pg"</span><br><span class="hljs-attr">description</span> = <span class="hljs-string">"本地开发库"</span><br><span class="hljs-attr">dsn</span> = <span class="hljs-string">"postgres://postgres:postgres@localhost:5432/myapp"</span><br><br><span class="hljs-comment"># 密码含特殊字符时，用分项参数写法</span><br><span class="hljs-comment"># [[sources]]</span><br><span class="hljs-comment"># id = "local_pg"</span><br><span class="hljs-comment"># type = "postgres"</span><br><span class="hljs-comment"># host = "localhost"</span><br><span class="hljs-comment"># port = 5432</span><br><span class="hljs-comment"># database = "myapp"</span><br><span class="hljs-comment"># user = "postgres"</span><br><span class="hljs-comment"># password = "p@ss:word/123"</span><br><span class="hljs-comment"># sslmode = "disable"</span><br><br><span class="hljs-comment"># 生产库（走 SSH 堡垒机 + 懒连接）</span><br><span class="hljs-section">[[sources]]</span><br><span class="hljs-attr">id</span> = <span class="hljs-string">"prod_pg"</span><br><span class="hljs-attr">dsn</span> = <span class="hljs-string">"postgres://app_user:secure_password@10.0.1.100:5432/myapp_prod?sslmode=require"</span><br><span class="hljs-attr">lazy</span> = <span class="hljs-literal">true</span>                 <span class="hljs-comment"># 首次查询时才建立连接，避免启动开销</span><br><span class="hljs-attr">connection_timeout</span> = <span class="hljs-number">30</span><br><span class="hljs-attr">ssh_host</span> = <span class="hljs-string">"bastion.company.com"</span><br><span class="hljs-attr">ssh_port</span> = <span class="hljs-number">22</span><br><span class="hljs-attr">ssh_user</span> = <span class="hljs-string">"deploy"</span><br><span class="hljs-attr">ssh_key</span> = <span class="hljs-string">"~/.ssh/id_ed25519"</span><br><br><span class="hljs-comment"># MySQL</span><br><span class="hljs-section">[[sources]]</span><br><span class="hljs-attr">id</span> = <span class="hljs-string">"local_mysql"</span><br><span class="hljs-attr">dsn</span> = <span class="hljs-string">"mysql://root:mysql@localhost:3306/myapp"</span><br><br><span class="hljs-comment"># SQLite</span><br><span class="hljs-section">[[sources]]</span><br><span class="hljs-attr">id</span> = <span class="hljs-string">"project_sqlite"</span><br><span class="hljs-attr">dsn</span> = <span class="hljs-string">"sqlite:///./data/database.db"</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>运行：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest <span class="hljs-attr">--config</span> ./dbhub.toml<br></code></pre></td></tr></tbody></table></figure>
+
+<h3 id="4-2-常用-source-字段"><a href="#4-2-常用-source-字段" class="headerlink" title="4.2 常用 source 字段"></a>4.2 常用 source 字段</h3><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>必填，数据源唯一标识</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>可选，给 AI 看的描述，帮助它选对库</td>
+</tr>
+<tr>
+<td><code>dsn</code></td>
+<td>连接串</td>
+</tr>
+<tr>
+<td><code>lazy</code></td>
+<td><code>true</code> 时延迟到第一次查询才连接</td>
+</tr>
+<tr>
+<td><code>search_path</code></td>
+<td>仅 PostgreSQL，逗号分隔的 schema 列表</td>
+</tr>
+<tr>
+<td><code>timezone</code> / <code>charset</code> / <code>collation</code></td>
+<td>MySQL/MariaDB 专属</td>
+</tr>
+<tr>
+<td><code>ssh_host</code> / <code>ssh_user</code> / <code>ssh_key</code> …</td>
+<td>SSH 隧道；<code>ssh_proxy_jump</code> 支持多跳</td>
+</tr>
+<tr>
+<td><code>aws_iam_auth</code> / <code>aws_region</code></td>
+<td>AWS RDS IAM 认证（免密）</td>
+</tr>
+</tbody></table>
+<p>完整字段与更多示例见官方配置文件：<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub/blob/main/dbhub.toml.example"><code>dbhub.toml.example</code></a>。</p>
+<hr>
+<h2 id="5-接入-MCP-客户端"><a href="#5-接入-MCP-客户端" class="headerlink" title="5. 接入 MCP 客户端"></a>5. 接入 MCP 客户端</h2><h3 id="5-1-Claude-Code"><a href="#5-1-Claude-Code" class="headerlink" title="5.1 Claude Code"></a>5.1 Claude Code</h3><p>方式一：官方插件（推荐）</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">/plugin marketplace add bytebase/dbhub<br>/plugin install dbhub@dbhub<br></code></pre></td></tr></tbody></table></figure>
+
+<p>方式二：手动添加</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">claude mcp add dbhub <span class="hljs-attr">--</span> npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest <span class="hljs-attr">--dsn</span> <span class="hljs-string">"postgres://user:pass@localhost:5432/mydb"</span><br></code></pre></td></tr></tbody></table></figure>
+
+<h3 id="5-2-Claude-Desktop"><a href="#5-2-Claude-Desktop" class="headerlink" title="5.2 Claude Desktop"></a>5.2 Claude Desktop</h3><p>编辑配置文件（Windows：<code>%APPDATA%\Claude\claude_desktop_config.json</code>，macOS：<code>~/Library/Application Support/Claude/claude_desktop_config.json</code>）：</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"mcpServers"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>    <span class="hljs-attr">"dbhub"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"command"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"npx"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"args"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><br>        <span class="hljs-string">"-y"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"@bytebase/dbhub@latest"</span><span class="hljs-punctuation">,</span><br>        <span class="hljs-string">"--config"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"C:/path/to/dbhub.toml"</span><br>      <span class="hljs-punctuation">]</span><br>    <span class="hljs-punctuation">}</span><br>  <span class="hljs-punctuation">}</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+
+<blockquote>
+<p>也可以用单库写法：<code>"args": ["-y", "@bytebase/dbhub@latest", "--dsn", "postgresql://localhost/mydb"]</code></p>
+</blockquote>
+<p>保存后<strong>重启 Claude Desktop</strong>，左下角工具图标里应出现 <code>dbhub</code>。</p>
+<h3 id="5-3-Cursor"><a href="#5-3-Cursor" class="headerlink" title="5.3 Cursor"></a>5.3 Cursor</h3><p>编辑 <code>~/.cursor/mcp.json</code>（或项目内 <code>.cursor/mcp.json</code>）：</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"mcpServers"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>    <span class="hljs-attr">"dbhub"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"command"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"npx"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"args"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"-y"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"@bytebase/dbhub@latest"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"--config"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"./dbhub.toml"</span><span class="hljs-punctuation">]</span><br>    <span class="hljs-punctuation">}</span><br>  <span class="hljs-punctuation">}</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>然后在 Cursor 设置 → MCP 中确认已启用。</p>
+<h3 id="5-4-VS-Code（Copilot）"><a href="#5-4-VS-Code（Copilot）" class="headerlink" title="5.4 VS Code（Copilot）"></a>5.4 VS Code（Copilot）</h3><p>项目根目录 <code>.vscode/mcp.json</code>：</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"servers"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>    <span class="hljs-attr">"dbhub"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"stdio"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"command"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"npx"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"args"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"-y"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"@bytebase/dbhub@latest"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"--dsn"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"sqlite:///./demo.db"</span><span class="hljs-punctuation">]</span><br>    <span class="hljs-punctuation">}</span><br>  <span class="hljs-punctuation">}</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+
+<h3 id="5-5-通用规则"><a href="#5-5-通用规则" class="headerlink" title="5.5 通用规则"></a>5.5 通用规则</h3><p>所有客户端本质都是同一段配置：<strong>command + args</strong>。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"mcpServers"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>    <span class="hljs-attr">"dbhub"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"command"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"npx"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"args"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"-y"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"@bytebase/dbhub@latest"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"--dsn"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"&lt;你的连接串&gt;"</span><span class="hljs-punctuation">]</span><br>    <span class="hljs-punctuation">}</span><br>  <span class="hljs-punctuation">}</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>配置里也可以用环境变量，例如 <code>DBHUB_DSN</code>（Codex 插件默认读取它）。</p>
+<hr>
+<h2 id="6-MCP-工具详解"><a href="#6-MCP-工具详解" class="headerlink" title="6. MCP 工具详解"></a>6. MCP 工具详解</h2><h3 id="6-1-execute-sql-—-执行-SQL（默认开启）"><a href="#6-1-execute-sql-—-执行-SQL（默认开启）" class="headerlink" title="6.1 execute_sql — 执行 SQL（默认开启）"></a>6.1 <code>execute_sql</code> — 执行 SQL（默认开启）</h3><p>执行任意 SQL 语句，支持事务与安全控制。</p>
+<p>典型用法（对 AI 说）：</p>
+<ul>
+<li>“看看 users 表里有哪些数据”</li>
+<li>“统计每个渠道的订单数，按金额倒序”</li>
+<li>“把 id=3 的记录状态改成 disabled”</li>
+</ul>
+<p>可配置项：</p>
+<figure class="highlight toml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs toml"><span class="hljs-section">[[tools]]</span><br><span class="hljs-attr">name</span> = <span class="hljs-string">"execute_sql"</span><br><span class="hljs-attr">source</span> = <span class="hljs-string">"local_pg"</span><br><span class="hljs-attr">readonly</span> = <span class="hljs-literal">true</span>     <span class="hljs-comment"># 只允许只读语句</span><br><span class="hljs-attr">max_rows</span> = <span class="hljs-number">1000</span>     <span class="hljs-comment"># 结果行数上限</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>参数占位符（写自定义工具时用）：</p>
+<table>
+<thead>
+<tr>
+<th>数据库</th>
+<th>占位符</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PostgreSQL</td>
+<td><code>$1, $2, …</code></td>
+</tr>
+<tr>
+<td>MySQL / MariaDB / SQLite</td>
+<td><code>?, ?, …</code></td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td><code>@p1, @p2, …</code></td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td><code>:1, :2, …</code></td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td><code>{p1:String}, {p2:UInt32}</code></td>
+</tr>
+</tbody></table>
+<h3 id="6-2-search-objects-—-探索库结构（默认开启）"><a href="#6-2-search-objects-—-探索库结构（默认开启）" class="headerlink" title="6.2 search_objects — 探索库结构（默认开启）"></a>6.2 <code>search_objects</code> — 探索库结构（默认开启）</h3><p>渐进式检索数据库 schema：库、表、列、索引、存储过程等。这是推荐的<strong>第一步</strong>——先让 AI 摸清结构，再写查询，省 token 也更准。</p>
+<p>对 AI 说：</p>
+<ul>
+<li>“这个库里有哪些表？”</li>
+<li>“orders 表的字段结构和索引是什么？”</li>
+<li>“找一下和 customer 相关的对象”</li>
+</ul>
+<h3 id="6-3-explain-sql-—-查看执行计划（可选开启）"><a href="#6-3-explain-sql-—-查看执行计划（可选开启）" class="headerlink" title="6.3 explain_sql — 查看执行计划（可选开启）"></a>6.3 <code>explain_sql</code> — 查看执行计划（可选开启）</h3><p>只展示查询计划、<strong>从不真正执行</strong>语句，用于调优慢查询。</p>
+<figure class="highlight toml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs toml"><span class="hljs-section">[[tools]]</span><br><span class="hljs-attr">name</span> = <span class="hljs-string">"explain_sql"</span><br><span class="hljs-attr">source</span> = <span class="hljs-string">"local_pg"</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>对 AI 说：” EXPLAIN 一下这条慢查询，看看为什么走全表扫描”。</p>
+<h3 id="6-4-health-check-—-连接健康检查（可选开启）"><a href="#6-4-health-check-—-连接健康检查（可选开启）" class="headerlink" title="6.4 health_check — 连接健康检查（可选开启）"></a>6.4 <code>health_check</code> — 连接健康检查（可选开启）</h3><p>报告连接池状态、缓冲区缓存命中率等运维指标。支持 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle（SQLite 不支持）。</p>
+<figure class="highlight toml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs toml"><span class="hljs-section">[[tools]]</span><br><span class="hljs-attr">name</span> = <span class="hljs-string">"health_check"</span><br><span class="hljs-attr">source</span> = <span class="hljs-string">"local_pg"</span><br></code></pre></td></tr></tbody></table></figure>
+
+<h3 id="6-5-自定义工具（Custom-Tools）"><a href="#6-5-自定义工具（Custom-Tools）" class="headerlink" title="6.5 自定义工具（Custom Tools）"></a>6.5 自定义工具（Custom Tools）</h3><p>把常用的参数化 SQL 注册成独立 MCP 工具，AI 调用更稳定、语义更清晰：</p>
+<figure class="highlight toml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs toml"><span class="hljs-section">[[tools]]</span><br><span class="hljs-attr">name</span> = <span class="hljs-string">"salary_search"</span><br><span class="hljs-attr">description</span> = <span class="hljs-string">"按薪资区间查询员工"</span><br><span class="hljs-attr">source</span> = <span class="hljs-string">"local_pg"</span><br><span class="hljs-attr">readonly</span> = <span class="hljs-literal">true</span><br><span class="hljs-attr">max_rows</span> = <span class="hljs-number">100</span><br><span class="hljs-attr">statement</span> = <span class="hljs-string">"""</span><br><span class="hljs-string">  SELECT e.emp_no, e.first_name, e.last_name, s.amount AS salary</span><br><span class="hljs-string">  FROM employee e</span><br><span class="hljs-string">  JOIN salary s ON e.emp_no = s.emp_no</span><br><span class="hljs-string">  WHERE s.amount &gt;= $1</span><br><span class="hljs-string">    AND ($2::int IS NULL OR s.amount &lt;= $2)</span><br><span class="hljs-string">  ORDER BY s.amount DESC</span><br><span class="hljs-string">  LIMIT 100</span><br><span class="hljs-string">"""</span><br><br><span class="hljs-section">[[tools.parameters]]</span><br><span class="hljs-attr">name</span> = <span class="hljs-string">"min_salary"</span><br><span class="hljs-attr">type</span> = <span class="hljs-string">"integer"</span><br><span class="hljs-attr">description</span> = <span class="hljs-string">"最低薪资（必填）"</span><br><span class="hljs-attr">required</span> = <span class="hljs-literal">true</span><br><br><span class="hljs-section">[[tools.parameters]]</span><br><span class="hljs-attr">name</span> = <span class="hljs-string">"max_salary"</span><br><span class="hljs-attr">type</span> = <span class="hljs-string">"integer"</span><br><span class="hljs-attr">description</span> = <span class="hljs-string">"最高薪资（选填）"</span><br><span class="hljs-attr">required</span> = <span class="hljs-literal">false</span><br></code></pre></td></tr></tbody></table></figure>
+
+<hr>
+<h2 id="7-护栏与安全（重要）"><a href="#7-护栏与安全（重要）" class="headerlink" title="7. 护栏与安全（重要）"></a>7. 护栏与安全（重要）</h2><ol>
+<li><strong>只读模式</strong>：给 <code>execute_sql</code> 设 <code>readonly = true</code>，禁止写操作；支持按数据库设置允许语句白名单。</li>
+<li><strong>行数限制</strong>：<code>max_rows</code> 防止一次拉回百万行撑爆上下文。</li>
+<li><strong>查询超时</strong>：<code>query_timeout = 60</code>（秒，SQLite 除外）防止 runaway 查询。</li>
+<li><strong>连接池限制</strong>：<code>pool_max_connections = 5</code>（每个数据源默认 10）。</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>只读模式是护栏，不是权限边界。</strong> 真正的安全做法是：用<strong>最小权限的只读数据库账号</strong>连接生产库，而不是依赖 DBHub 的开关。</p>
+</blockquote>
+<p>其他安全建议：</p>
+<ul>
+<li>生产库走 SSH 隧道，并配置 <code>ssh_host_key_fingerprint</code> 校验堡垒机指纹</li>
+<li>用 <code>sslmode = "verify-ca"</code> / <code>verify-full</code> 做证书与主机名校验</li>
+<li>敏感密码优先用环境变量引用（如 <code>password = "${PG_PASSWORD}"</code>），不要明文提交到 git</li>
+<li>给非技术人员开放时，只暴露只读视图（view）对应的数据源</li>
+</ul>
+<hr>
+<h2 id="8-Workbench-网页工作台"><a href="#8-Workbench-网页工作台" class="headerlink" title="8. Workbench 网页工作台"></a>8. Workbench 网页工作台</h2><p>DBHub 内置 Web 界面，不依赖任何 MCP 客户端：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest <span class="hljs-attr">--transport</span> http <span class="hljs-attr">--port</span> 8080 \<br>  <span class="hljs-attr">--config</span> ./dbhub.toml<br></code></pre></td></tr></tbody></table></figure>
+
+<p>浏览器打开 <code>http://localhost:8080</code>，可以：</p>
+<ul>
+<li>可视化执行 SQL 并查看结果</li>
+<li>运行自定义工具</li>
+<li>查看请求追踪（Request Traces）：每条 SQL 的耗时、来源客户端</li>
+</ul>
+<p>适合调试连接串、验证配置是否正确。</p>
+<hr>
+<h2 id="9-实战示例"><a href="#9-实战示例" class="headerlink" title="9. 实战示例"></a>9. 实战示例</h2><p>以 Claude Code + 本地 PostgreSQL 为例：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 1. 注册 MCP</span><br>claude mcp add dbhub <span class="hljs-attr">--</span> npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest \<br>  <span class="hljs-attr">--dsn</span> <span class="hljs-string">"postgres://postgres:postgres@localhost:5432/myapp"</span><br><br><span class="hljs-comment"># 2. 进入 Claude Code</span><br>claude<br></code></pre></td></tr></tbody></table></figure>
+
+<p>在对话中：</p>
+<figure class="highlight makefile"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs makefile"><span class="hljs-section">你: 帮我看看这个数据库的表结构</span><br>    → AI 调用 search_objects<br><br><span class="hljs-section">你: orders 表里最近 7 天每天的订单金额是多少？</span><br>    → AI 调用 execute_sql 执行聚合查询<br><br><span class="hljs-section">你: 这条查询有点慢，帮我看下执行计划</span><br>    → AI 调用 explain_sql<br></code></pre></td></tr></tbody></table></figure>
+
+<p>也可以先用演示模式零成本体验完整流程：</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">npx <span class="hljs-attr">-y</span> @bytebase/dbhub@latest <span class="hljs-attr">--demo</span><br></code></pre></td></tr></tbody></table></figure>
+
+<hr>
+<h2 id="10-常见问题排查"><a href="#10-常见问题排查" class="headerlink" title="10. 常见问题排查"></a>10. 常见问题排查</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>排查方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>客户端里看不到 dbhub</td>
+<td>配置改完要<strong>重启客户端</strong>；确认 JSON 语法正确、<code>npx</code> 在 PATH 中</td>
+</tr>
+<tr>
+<td>启动报 Node 版本错误</td>
+<td>需要 Node ≥ 22.5.0：<code>node -v</code></td>
+</tr>
+<tr>
+<td>连接超时</td>
+<td>检查 host/port/防火墙；远程库可设 <code>lazy = true</code>、<code>connection_timeout = 30</code></td>
+</tr>
+<tr>
+<td>密码里的特殊字符导致连接失败</td>
+<td>改用 TOML 分项参数写法，或对 DSN 做 URL 编码</td>
+</tr>
+<tr>
+<td>写操作被拒绝</td>
+<td>源上配置了 <code>readonly = true</code>，这是预期行为；确认是否需要放开</td>
+</tr>
+<tr>
+<td>需要看到底发生了什么</td>
+<td>加 <code>--config</code> 用 Workbench 查看 Request Traces，或查看客户端 MCP 日志</td>
+</tr>
+<tr>
+<td>替换已废弃的 <code>@modelcontextprotocol/server-postgres</code></td>
+<td>把 package 换成 <code>@bytebase/dbhub@latest</code>，<code>--dsn</code> 直接沿用原 <code>postgresql://</code> 连接串即可；注意老服务默认只读，DBHub 需显式 <code>readonly = true</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="11-参考资料"><a href="#11-参考资料" class="headerlink" title="11. 参考资料"></a>11. 参考资料</h2><ul>
+<li>项目仓库：<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub">https://github.com/bytebase/dbhub</a></li>
+<li>官方文档站：<a target="_blank" rel="noopener" href="https://dbhub.ai/">https://dbhub.ai</a></li>
+<li>多数据库 TOML 配置：<a target="_blank" rel="noopener" href="https://dbhub.ai/config/toml">https://dbhub.ai/config/toml</a></li>
+<li>命令行参数：<a target="_blank" rel="noopener" href="https://dbhub.ai/config/command-line">https://dbhub.ai/config/command-line</a></li>
+<li>只读模式：<a target="_blank" rel="noopener" href="https://dbhub.ai/config/read-only-mode">https://dbhub.ai/config/read-only-mode</a></li>
+<li>完整配置示例：<a target="_blank" rel="noopener" href="https://github.com/bytebase/dbhub/blob/main/dbhub.toml.example"><code>dbhub.toml.example</code></a></li>
+<li>Docker 部署：<a target="_blank" rel="noopener" href="https://dbhub.ai/installation">https://dbhub.ai/installation</a></li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/AI/" class="category-chain-item">AI</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/18/AI/%E8%AE%A9%20AI%20%E7%9B%B4%E6%8E%A5%E6%9F%A5%E4%BD%A0%E7%9A%84%20MySQL%EF%BC%9A6%20%E6%AC%BE%E5%A5%BD%E7%94%A8%E7%9A%84%20MySQL%20MCP%20%E6%8E%A8%E8%8D%90/" title="让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐">
+                        <span class="hidden-mobile">让 AI 直接查你的 MySQL：6 款好用的 MySQL MCP 推荐</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"73066bdec38692537c94","clientSecret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","repo":"zkzong.github.io","owner":"zkzong","admin":["zkzong"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":true,"createIssueManually":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"},
+          {
+            id: '72f30bced3a4f850e7911ff8cd9f7006'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
