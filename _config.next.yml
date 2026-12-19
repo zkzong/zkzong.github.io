@@ -12,6 +12,25 @@ menu:
 
 social:
   GitHub: https://github.com/zkzong || fab fa-github
+  RSS: /atom.xml || fa fa-rss
+
+# Related posts (hexo-related-posts, TF/IDF)
+related_posts:
+  enable: true
+  icon: fa fa-signs-post
+
+# Image zoom on click (do not enable together with mediumzoom)
+fancybox: true
+
+# Reading progress bar at the top of the page
+reading_progress:
+  enable: true
+
+# Copy button on code blocks
+codeblock:
+  copy_button:
+    enable: true
+    style: default
 
 gitalk:
   enable: true

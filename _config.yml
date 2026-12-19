@@ -5,15 +5,15 @@
 # Site
 title: Zong's Blog
 subtitle: 技术博客
-description:
-keywords:
+description: Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。
+keywords: Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客
 author: Zong
 language: zh-CN
 timezone:
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: http://yoursite.com
+url: https://zkzong.github.io
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults: {}
@@ -45,7 +45,21 @@ highlight:
   line_number: true
   auto_detect: false
   tab_replace:
-  
+
+# Markdown renderer options (hexo-renderer-marked)
+marked:
+  lazyload: true # add loading="lazy" to images
+
+# Word count / reading time (hexo-word-counter)
+symbols_count_time:
+  symbols: true
+  time: true
+  total_symbols: true
+  total_time: true
+  exclude_codeblock: true
+  wpm: 300
+  suffix: 分钟
+
 # Home page setting
 # path: Root path for your blogs index page. (default = '')
 # per_page: Posts displayed per page. (0 = disable pagination)
@@ -82,6 +96,23 @@ search:
   field: post
   format: html
   limit: 10000
+
+# RSS feed (hexo-generator-feed)
+feed:
+  type: atom
+  limit: 20
+  content: true
+  content_limit: 140
+  order_by: -date
+  autodiscovery: true
+
+# robots.txt (hexo-robots)
+robots:
+  user_agent: "*"
+  allow:
+    - /
+  sitemaps:
+    - https://zkzong.github.io/sitemap.xml
 
 # Deployment
 ## Docs: https://hexo.io/docs/deployment.html
