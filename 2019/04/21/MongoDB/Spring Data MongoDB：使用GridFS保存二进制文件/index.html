@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+    <link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring Data MongoDB：使用GridFS保存二进制文件/"/>
+  
 
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Zong">
+  <meta name="keywords" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
+  
     <meta name="description" content="在 MongoDB 中，可以使用 GridFS 保存二进制文件。本文介绍如何使用GridFsTemplate保存和读取图片文件。 1. GridFS - 保存（使用 Spring 注解方式）123456789101112131415161718192021222324252627282930313…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Spring Data MongoDB：使用 GridFS 保存二进制文件">
@@ -32,425 +32,815 @@
 <meta property="article:modified_time" content="2022-02-19T14:21:30.827Z">
 <meta property="article:author" content="Zong">
 <meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>Spring Data MongoDB：使用 GridFS 保存二进制文件 - Zong&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
 
-<link rel="canonical" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/">
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/","path":"2019/04/21/MongoDB/Spring Data MongoDB：使用GridFS保存二进制文件/","title":"Spring Data MongoDB：使用 GridFS 保存二进制文件"}</script>
 
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Spring Data MongoDB：使用 GridFS 保存二进制文件 | Zong's Blog</title>
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
 
 
 
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zkzong.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
-
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
 
 
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js" defer></script>
-
-
-
-  
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
 
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
+<body>
+  
 
-  <div class="site-meta">
+  <header>
+    
 
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">Zong's Blog</p>
-      <i class="logo-line"></i>
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zong&#39;s Blog</strong>
     </a>
-      <p class="site-subtitle" itemprop="description">技术博客</p>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
   </div>
-
-  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
 </nav>
 
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜索..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
       </div>
     </div>
-  </div></template>
+  </div>
+</div>
 
-</header>
-        
   
-  <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-GridFS-%E4%BF%9D%E5%AD%98%EF%BC%88%E4%BD%BF%E7%94%A8Spring%E6%B3%A8%E8%A7%A3%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">1. GridFS - 保存（使用 Spring 注解方式）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-GridFS-%E8%AF%BB%E5%8F%96%EF%BC%88%E4%BD%BF%E7%94%A8xml%E6%96%B9%E5%BC%8F%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">2. GridFS - 读取（使用 xml 方式）</span></a></li></ol></div>
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Spring Data MongoDB：使用 GridFS 保存二进制文件"></span>
+          
         </div>
-        <!--/noindex-->
 
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">168</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2019-04-21 00:00" pubdate>
+          2019-04-21
+        </time>
       </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
+    
   </div>
 
-        </div>
-      </div>
-    </div>
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.8k 字
+        
+      </span>
+    
 
     
-        <div class="sidebar-inner sidebar-post-related">
-          <div class="animated">
-              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
-    相关文章
-  </div>
-  <ul class="popular-posts">
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E4%BF%9D%E5%AD%98%E5%9B%BE%E7%89%87/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      Java MongoDB 保存图片
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2022/02/19/hello-world/" rel="bookmark">
-        <time class="popular-posts-time">2022-02-19</time>
-        <br>
-      Hello World
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E6%9B%B4%E6%96%B0/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      Java MongoDB 更新
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%9C%A8Windows%E4%B8%8A%E5%AE%89%E8%A3%85MongoDB/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      在 Windows 上安装 MongoDB
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/MongoDB/Java%20MongoDB%E5%88%A0%E9%99%A4/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      Java MongoDB 删除
-      </a>
-    </li>
-  </ul>
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          16 分钟
+        
+      </span>
+    
 
-          </div>
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Spring Data MongoDB：使用 GridFS 保存二进制文件</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>在 MongoDB 中，可以使用 GridFS 保存二进制文件。本文介绍如何使用<code>GridFsTemplate</code>保存和读取图片文件。</p>
+<h2 id="1-GridFS-保存（使用Spring注解方式）"><a href="#1-GridFS-保存（使用Spring注解方式）" class="headerlink" title="1. GridFS - 保存（使用Spring注解方式）"></a>1. GridFS - 保存（使用 Spring 注解方式）</h2><figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-keyword">import</span> org.springframework.context.annotation.<span class="hljs-title class_">Bean</span>;<br><span class="hljs-keyword">import</span> org.springframework.context.annotation.<span class="hljs-title class_">Configuration</span>;<br><span class="hljs-keyword">import</span> org.springframework.data.mongodb.config.<span class="hljs-title class_">AbstractMongoConfiguration</span>;<br><span class="hljs-keyword">import</span> org.springframework.data.mongodb.gridfs.<span class="hljs-title class_">GridFsTemplate</span>;<br><br><span class="hljs-keyword">import</span> com.mongodb.<span class="hljs-title class_">Mongo</span>;<br><span class="hljs-keyword">import</span> com.mongodb.<span class="hljs-title class_">MongoClient</span>;<br><br><span class="hljs-comment"><span class="language-markdown">/**</span></span><br><span class="language-markdown"><span class="hljs-comment"><span class="hljs-bullet"> *</span> Spring MongoDB configuration file</span></span><br><span class="language-markdown"><span class="hljs-comment"><span class="hljs-bullet"> *</span></span></span><br><span class="language-markdown"><span class="hljs-comment"> <span class="hljs-emphasis">*/</span></span></span><br><span class="hljs-meta">@Configuration</span><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">SpringMongoConfig</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">AbstractMongoConfiguration</span></span>{<br><br>	<span class="hljs-meta">@Bean</span><br>	public <span class="hljs-title class_">GridFsTemplate</span> <span class="hljs-title function_">gridFsTemplate</span>() throws <span class="hljs-title class_">Exception</span> {<br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">GridFsTemplate</span>(<span class="hljs-title function_">mongoDbFactory</span>(), <span class="hljs-title function_">mappingMongoConverter</span>());<br>	}<br><br>	<span class="hljs-meta">@Override</span><br>	protected <span class="hljs-title class_">String</span> <span class="hljs-title function_">getDatabaseName</span>() {<br>		<span class="hljs-keyword">return</span> <span class="hljs-string">"yourdb"</span>;<br>	}<br><br>	<span class="hljs-meta">@Override</span><br>	<span class="hljs-meta">@Bean</span><br>	public <span class="hljs-title class_">Mongo</span> <span class="hljs-title function_">mongo</span>() throws <span class="hljs-title class_">Exception</span> {<br>		<span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MongoClient</span>(<span class="hljs-string">"127.0.0.1"</span>);<br>	}<br><br>}<br></code></pre></td></tr></tbody></table></figure>
+
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-keyword">import</span> java.io.<span class="hljs-title class_">FileInputStream</span>;<br><span class="hljs-keyword">import</span> java.io.<span class="hljs-title class_">FileNotFoundException</span>;<br><span class="hljs-keyword">import</span> java.io.<span class="hljs-title class_">IOException</span>;<br><span class="hljs-keyword">import</span> java.io.<span class="hljs-title class_">InputStream</span>;<br><br><span class="hljs-keyword">import</span> org.springframework.context.<span class="hljs-title class_">ApplicationContext</span>;<br><span class="hljs-keyword">import</span> org.springframework.context.annotation.<span class="hljs-title class_">AnnotationConfigApplicationContext</span>;<br><span class="hljs-keyword">import</span> org.springframework.data.mongodb.gridfs.<span class="hljs-title class_">GridFsOperations</span>;<br><br><span class="hljs-keyword">import</span> com.mkyong.config.<span class="hljs-title class_">SpringMongoConfig</span>;<br><span class="hljs-keyword">import</span> com.mongodb.<span class="hljs-title class_">BasicDBObject</span>;<br><span class="hljs-keyword">import</span> com.mongodb.<span class="hljs-title class_">DBObject</span>;<br><br><span class="hljs-comment"><span class="language-markdown">/**</span></span><br><span class="language-markdown"><span class="hljs-comment"><span class="hljs-bullet"> *</span> GridFs example</span></span><br><span class="language-markdown"><span class="hljs-comment"><span class="hljs-bullet"> *</span></span></span><br><span class="language-markdown"><span class="hljs-comment"> * @author zong</span></span><br><span class="language-markdown"><span class="hljs-comment"><span class="hljs-bullet"> *</span></span></span><br><span class="language-markdown"><span class="hljs-comment"> <span class="hljs-emphasis">*/</span></span></span><br><br>public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">GridFsAppStore</span> </span>{<br><br>    public <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span>(<span class="hljs-title class_">String</span>[] args) {<br><br>	<span class="hljs-title class_">ApplicationContext</span> ctx =<br>                     <span class="hljs-keyword">new</span> <span class="hljs-title class_">AnnotationConfigApplicationContext</span>(<span class="hljs-title class_">SpringMongoConfig</span>.<span class="hljs-keyword">class</span>);<br>	<span class="hljs-title class_">GridFsOperations</span> gridOperations =<br>                      (<span class="hljs-title class_">GridFsOperations</span>) ctx.<span class="hljs-title function_">getBean</span>(<span class="hljs-string">"gridFsTemplate"</span>);<br><br>	<span class="hljs-title class_">DBObject</span> metaData = <span class="hljs-keyword">new</span> <span class="hljs-title class_">BasicDBObject</span>();<br>	metaData.<span class="hljs-title function_">put</span>(<span class="hljs-string">"extra1"</span>, <span class="hljs-string">"anything 1"</span>);<br>	metaData.<span class="hljs-title function_">put</span>(<span class="hljs-string">"extra2"</span>, <span class="hljs-string">"anything 2"</span>);<br><br>	<span class="hljs-title class_">InputStream</span> inputStream = <span class="hljs-keyword">null</span>;<br>	<span class="hljs-keyword">try</span> {<br>		inputStream = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FileInputStream</span>(<span class="hljs-string">"/Users/mkyong/Downloads/testing.png"</span>);<br>		gridOperations.<span class="hljs-title function_">store</span>(inputStream, <span class="hljs-string">"testing.png"</span>, <span class="hljs-string">"image/png"</span>, metaData);<br><br>	} <span class="hljs-keyword">catch</span> (<span class="hljs-title class_">FileNotFoundException</span> e) {<br>		e.<span class="hljs-title function_">printStackTrace</span>();<br>	} <span class="hljs-keyword">finally</span> {<br>		<span class="hljs-keyword">if</span> (inputStream != <span class="hljs-keyword">null</span>) {<br>			<span class="hljs-keyword">try</span> {<br>				inputStream.<span class="hljs-title function_">close</span>();<br>			} <span class="hljs-keyword">catch</span> (<span class="hljs-title class_">IOException</span> e) {<br>				e.<span class="hljs-title function_">printStackTrace</span>();<br>			}<br>		}<br>	}<br><br>		<span class="hljs-title class_">System</span>.out.<span class="hljs-title function_">println</span>(<span class="hljs-string">"Done"</span>);<br>    }<br><br>}<br></code></pre></td></tr></tbody></table></figure>
+
+<p>使用 MongoDB 控制台查看保存的文件：</p>
+<figure class="highlight stylus"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs stylus">&gt; show dbs<br>yourdb	<span class="hljs-number">0.203125</span>GB<br><br>&gt; <span class="hljs-selector-tag">use</span> yourdb<br>switched to db yourdb<br><br>&gt; show collections<br>fs<span class="hljs-selector-class">.chunks</span><br>fs<span class="hljs-selector-class">.files</span><br>system<span class="hljs-selector-class">.indexes</span><br><br>&gt; db<span class="hljs-selector-class">.fs</span><span class="hljs-selector-class">.files</span><span class="hljs-selector-class">.find</span>()<br>{ <span class="hljs-string">"_id"</span> : <span class="hljs-built_in">ObjectId</span>(<span class="hljs-string">"51641c5630045c9b3db35afc"</span>), <span class="hljs-string">"chunkSize"</span> : <span class="hljs-built_in">NumberLong</span>(<span class="hljs-number">262144</span>),<br><span class="hljs-string">"length"</span> : <span class="hljs-built_in">NumberLong</span>(<span class="hljs-number">4238</span>), <span class="hljs-string">"md5"</span> : <span class="hljs-string">"9969527cd95a5a573f15e953f0036800"</span>, <span class="hljs-string">"filename"</span> : <span class="hljs-string">"testing.png"</span>,<br><span class="hljs-string">"contentType"</span> : <span class="hljs-string">"image/png"</span>, <span class="hljs-string">"uploadDate"</span> : <span class="hljs-built_in">ISODate</span>(<span class="hljs-string">"2013-04-09T13:49:10.104Z"</span>),<br><span class="hljs-string">"aliases"</span> : null, <span class="hljs-string">"metadata"</span> : { <span class="hljs-string">"extra1"</span> : <span class="hljs-string">"anything 1"</span>, <span class="hljs-string">"extra2"</span> : <span class="hljs-string">"anything 2"</span> } }<br>&gt;<br><br>&gt; db<span class="hljs-selector-class">.fs</span><span class="hljs-selector-class">.chunks</span><span class="hljs-selector-class">.find</span>()<br>{ <span class="hljs-string">"_id"</span> : <span class="hljs-built_in">ObjectId</span>(<span class="hljs-string">"51641c5630045c9b3db35afd"</span>),<br><span class="hljs-string">"files_id"</span> : <span class="hljs-built_in">ObjectId</span>(<span class="hljs-string">"51641c5630045c9b3db35afc"</span>), <span class="hljs-string">"n"</span> : <span class="hljs-number">0</span>,<br><span class="hljs-string">"data"</span> : <span class="hljs-built_in">BinData</span>(<span class="hljs-number">0</span>,<span class="hljs-string">"/9j/4AAQSkZJRgABAgAAZ......EQH/9k="</span>) }<br></code></pre></td></tr></tbody></table></figure>
+<p>图片信息保存在<code>fs.files</code>，图片的二进制流保存在<code>fs.chunks</code>，通过<code>_id</code>和<code>files_id</code>关联。</p>
+<h2 id="2-GridFS-读取（使用xml方式）"><a href="#2-GridFS-读取（使用xml方式）" class="headerlink" title="2. GridFS - 读取（使用xml方式）"></a>2. GridFS - 读取（使用 xml 方式）</h2><figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">"1.0"</span> encoding=<span class="hljs-string">"UTF-8"</span>?&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">beans</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">"http://www.springframework.org/schema/beans"</span></span><br><span class="hljs-tag">	<span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span></span><br><span class="hljs-tag">	<span class="hljs-attr">xmlns:mongo</span>=<span class="hljs-string">"http://www.springframework.org/schema/data/mongo"</span></span><br><span class="hljs-tag">	<span class="hljs-attr">xsi:schemaLocation</span>=<span class="hljs-string">"http://www.springframework.org/schema/data/mongo</span></span><br><span class="hljs-string"><span class="hljs-tag">       http://www.springframework.org/schema/data/mongo/spring-mongo.xsd</span></span><br><span class="hljs-string"><span class="hljs-tag">       http://www.springframework.org/schema/beans</span></span><br><span class="hljs-string"><span class="hljs-tag">       http://www.springframework.org/schema/beans/spring-beans.xsd"</span>&gt;</span><br><br>	<span class="hljs-tag">&lt;<span class="hljs-name">mongo:db-factory</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"mongoDbFactory"</span> <span class="hljs-attr">dbname</span>=<span class="hljs-string">"yourdb"</span> /&gt;</span><br>	<span class="hljs-tag">&lt;<span class="hljs-name">mongo:mapping-converter</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"converter"</span> /&gt;</span><br><br>	<span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"gridFsTemplate"</span></span><br><span class="hljs-tag">		<span class="hljs-attr">class</span>=<span class="hljs-string">"org.springframework.data.mongodb.gridfs.GridFsTemplate"</span>&gt;</span><br>		<span class="hljs-tag">&lt;<span class="hljs-name">constructor-arg</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">"mongoDbFactory"</span> /&gt;</span><br>		<span class="hljs-tag">&lt;<span class="hljs-name">constructor-arg</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">"converter"</span> /&gt;</span><br>	<span class="hljs-tag">&lt;/<span class="hljs-name">bean</span>&gt;</span><br><br><span class="hljs-tag">&lt;/<span class="hljs-name">beans</span>&gt;</span><br></code></pre></td></tr></tbody></table></figure>
+
+<figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><code class="hljs gml">import java.<span class="hljs-property">io</span>.<span class="hljs-property">IOException</span>;<br>import java.<span class="hljs-property">util</span>.<span class="hljs-property">List</span>;<br><br>import org.<span class="hljs-property">springframework</span>.<span class="hljs-property">context</span>.<span class="hljs-property">ApplicationContext</span>;<br>import org.<span class="hljs-property">springframework</span>.<span class="hljs-property">context</span>.<span class="hljs-property">support</span>.<span class="hljs-property">GenericXmlApplicationContext</span>;<br>import org.<span class="hljs-property">springframework</span>.<span class="hljs-property">data</span>.<span class="hljs-property">mongodb</span>.<span class="hljs-property">core</span>.<span class="hljs-property">query</span>.<span class="hljs-property">Criteria</span>;<br>import org.<span class="hljs-property">springframework</span>.<span class="hljs-property">data</span>.<span class="hljs-property">mongodb</span>.<span class="hljs-property">core</span>.<span class="hljs-property">query</span>.<span class="hljs-property">Query</span>;<br>import org.<span class="hljs-property">springframework</span>.<span class="hljs-property">data</span>.<span class="hljs-property">mongodb</span>.<span class="hljs-property">gridfs</span>.<span class="hljs-property">GridFsOperations</span>;<br><br>import com.<span class="hljs-property">mongodb</span>.<span class="hljs-property">BasicDBObject</span>;<br>import com.<span class="hljs-property">mongodb</span>.<span class="hljs-property">DBObject</span>;<br>import com.<span class="hljs-property">mongodb</span>.<span class="hljs-property">gridfs</span>.<span class="hljs-property">GridFSDBFile</span>;<br><br><span class="hljs-comment">/**</span><br><span class="hljs-comment"> * GridFs example</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> * @author zong</span><br><span class="hljs-comment"> *</span><br><span class="hljs-comment"> */</span><br><br>public class GridFsAppRead {<br><br>    public <span class="hljs-keyword">static</span> void <span class="hljs-title function_ invoke__">main</span>(String[] args) {<br><br>	ApplicationContext ctx =<br>              <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">GenericXmlApplicationContext</span>(<span class="hljs-string">"SpringConfig.xml"</span>);<br>	GridFsOperations gridOperations =<br>              (GridFsOperations) ctx.<span class="hljs-title function_ invoke__">getBean</span>(<span class="hljs-string">"gridFsTemplate"</span>);<br><br>	List&lt;GridFSDBFile&gt; result = gridOperations.<span class="hljs-title function_ invoke__">find</span>(<br>               <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">Query</span>().<span class="hljs-title function_ invoke__">addCriteria</span>(Criteria.<span class="hljs-title function_ invoke__">where</span>(<span class="hljs-string">"filename"</span>).<span class="hljs-title function_ invoke__">is</span>(<span class="hljs-string">"testing.png"</span>)));<br><br>	<span class="hljs-keyword">for</span> (GridFSDBFile <span class="hljs-variable">file</span> : result) {<br>		<span class="hljs-keyword">try</span> {<br>			System.<span class="hljs-property">out</span>.<span class="hljs-title function_ invoke__">println</span>(file.<span class="hljs-title function_ invoke__">getFilename</span>());<br>			System.<span class="hljs-property">out</span>.<span class="hljs-title function_ invoke__">println</span>(file.<span class="hljs-title function_ invoke__">getContentType</span>());<br><br>			<span class="hljs-comment">//save as another image</span><br>			file.<span class="hljs-title function_ invoke__">writeTo</span>(<span class="hljs-string">"/Users/mkyong/Downloads/new-testing.png"</span>);<br>		} <span class="hljs-keyword">catch</span> (IOException e) {<br>			e.<span class="hljs-title function_ invoke__">printStackTrace</span>();<br>		}<br>	}<br><br>	System.<span class="hljs-property">out</span>.<span class="hljs-title function_ invoke__">println</span>(<span class="hljs-string">"Done"</span>);<br><br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/MongoDB/" class="category-chain-item">MongoDB</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%8F%92%E5%85%A5/" title="Spring Data MongoDB 插入">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Spring Data MongoDB 插入</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" title="MongoDB 基本操作">
+                        <span class="hidden-mobile">MongoDB 基本操作</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"73066bdec38692537c94","clientSecret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","repo":"zkzong.github.io","owner":"zkzong","admin":["zkzong"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":true,"createIssueManually":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"},
+          {
+            id: '2590e06d2c4fd219f56235bdbf120c69'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
         </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
   </aside>
 
 
     </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/21/MongoDB/Spring%20Data%20MongoDB%EF%BC%9A%E4%BD%BF%E7%94%A8GridFS%E4%BF%9D%E5%AD%98%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Zong">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Spring Data MongoDB：使用 GridFS 保存二进制文件 | Zong's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          Spring Data MongoDB：使用 GridFS 保存二进制文件
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2019-04-21 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-21T00:00:00+08:00">2019-04-21</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/MongoDB/" itemprop="url" rel="index"><span itemprop="name">MongoDB</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
-      <span class="post-meta-item-icon">
-        <i class="far fa-eye"></i>
-      </span>
-      <span class="post-meta-item-text">阅读次数：</span>
-      <span id="busuanzi_value_page_pv"></span>
-    </span>
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>92</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>1 分钟</span>
-    </span>
+  </div>
 </div>
 
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
         </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><p>在 MongoDB 中，可以使用 GridFS 保存二进制文件。本文介绍如何使用<code>GridFsTemplate</code>保存和读取图片文件。</p>
-<h2 id="1-GridFS-保存（使用Spring注解方式）"><a href="#1-GridFS-保存（使用Spring注解方式）" class="headerlink" title="1. GridFS - 保存（使用Spring注解方式）"></a>1. GridFS - 保存（使用 Spring 注解方式）</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">import org.springframework.context.annotation.Bean;</span><br><span class="line">import org.springframework.context.annotation.Configuration;</span><br><span class="line">import org.springframework.data.mongodb.config.AbstractMongoConfiguration;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsTemplate;</span><br><span class="line"></span><br><span class="line">import com.mongodb.Mongo;</span><br><span class="line">import com.mongodb.MongoClient;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * Spring MongoDB configuration file</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line">@Configuration</span><br><span class="line">public class SpringMongoConfig extends AbstractMongoConfiguration{</span><br><span class="line"></span><br><span class="line">	@Bean</span><br><span class="line">	public GridFsTemplate gridFsTemplate() throws Exception {</span><br><span class="line">		return new GridFsTemplate(mongoDbFactory(), mappingMongoConverter());</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	@Override</span><br><span class="line">	protected String getDatabaseName() {</span><br><span class="line">		return "yourdb";</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	@Override</span><br><span class="line">	@Bean</span><br><span class="line">	public Mongo mongo() throws Exception {</span><br><span class="line">		return new MongoClient("127.0.0.1");</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br></pre></td><td class="code"><pre><span class="line">import java.io.FileInputStream;</span><br><span class="line">import java.io.FileNotFoundException;</span><br><span class="line">import java.io.IOException;</span><br><span class="line">import java.io.InputStream;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.annotation.AnnotationConfigApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsOperations;</span><br><span class="line"></span><br><span class="line">import com.mkyong.config.SpringMongoConfig;</span><br><span class="line">import com.mongodb.BasicDBObject;</span><br><span class="line">import com.mongodb.DBObject;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * GridFs example</span><br><span class="line"> *</span><br><span class="line"> * @author zong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class GridFsAppStore {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line"></span><br><span class="line">	ApplicationContext ctx =</span><br><span class="line">                     new AnnotationConfigApplicationContext(SpringMongoConfig.class);</span><br><span class="line">	GridFsOperations gridOperations =</span><br><span class="line">                      (GridFsOperations) ctx.getBean("gridFsTemplate");</span><br><span class="line"></span><br><span class="line">	DBObject metaData = new BasicDBObject();</span><br><span class="line">	metaData.put("extra1", "anything 1");</span><br><span class="line">	metaData.put("extra2", "anything 2");</span><br><span class="line"></span><br><span class="line">	InputStream inputStream = null;</span><br><span class="line">	try {</span><br><span class="line">		inputStream = new FileInputStream("/Users/mkyong/Downloads/testing.png");</span><br><span class="line">		gridOperations.store(inputStream, "testing.png", "image/png", metaData);</span><br><span class="line"></span><br><span class="line">	} catch (FileNotFoundException e) {</span><br><span class="line">		e.printStackTrace();</span><br><span class="line">	} finally {</span><br><span class="line">		if (inputStream != null) {</span><br><span class="line">			try {</span><br><span class="line">				inputStream.close();</span><br><span class="line">			} catch (IOException e) {</span><br><span class="line">				e.printStackTrace();</span><br><span class="line">			}</span><br><span class="line">		}</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">		System.out.println("Done");</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-
-<p>使用 MongoDB 控制台查看保存的文件：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">&gt; show dbs</span><br><span class="line">yourdb	0.203125GB</span><br><span class="line"></span><br><span class="line">&gt; use yourdb</span><br><span class="line">switched to db yourdb</span><br><span class="line"></span><br><span class="line">&gt; show collections</span><br><span class="line">fs.chunks</span><br><span class="line">fs.files</span><br><span class="line">system.indexes</span><br><span class="line"></span><br><span class="line">&gt; db.fs.files.find()</span><br><span class="line">{ "_id" : ObjectId("51641c5630045c9b3db35afc"), "chunkSize" : NumberLong(262144),</span><br><span class="line">"length" : NumberLong(4238), "md5" : "9969527cd95a5a573f15e953f0036800", "filename" : "testing.png",</span><br><span class="line">"contentType" : "image/png", "uploadDate" : ISODate("2013-04-09T13:49:10.104Z"),</span><br><span class="line">"aliases" : null, "metadata" : { "extra1" : "anything 1", "extra2" : "anything 2" } }</span><br><span class="line">&gt;</span><br><span class="line"></span><br><span class="line">&gt; db.fs.chunks.find()</span><br><span class="line">{ "_id" : ObjectId("51641c5630045c9b3db35afd"),</span><br><span class="line">"files_id" : ObjectId("51641c5630045c9b3db35afc"), "n" : 0,</span><br><span class="line">"data" : BinData(0,"/9j/4AAQSkZJRgABAgAAZ......EQH/9k=") }</span><br></pre></td></tr></tbody></table></figure>
-<p>图片信息保存在<code>fs.files</code>，图片的二进制流保存在<code>fs.chunks</code>，通过<code>_id</code>和<code>files_id</code>关联。</p>
-<h2 id="2-GridFS-读取（使用xml方式）"><a href="#2-GridFS-读取（使用xml方式）" class="headerlink" title="2. GridFS - 读取（使用xml方式）"></a>2. GridFS - 读取（使用 xml 方式）</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span><br><span class="line">&lt;beans xmlns="http://www.springframework.org/schema/beans"</span><br><span class="line">	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"</span><br><span class="line">	xmlns:mongo="http://www.springframework.org/schema/data/mongo"</span><br><span class="line">	xsi:schemaLocation="http://www.springframework.org/schema/data/mongo</span><br><span class="line">       http://www.springframework.org/schema/data/mongo/spring-mongo.xsd</span><br><span class="line">       http://www.springframework.org/schema/beans</span><br><span class="line">       http://www.springframework.org/schema/beans/spring-beans.xsd"&gt;</span><br><span class="line"></span><br><span class="line">	&lt;mongo:db-factory id="mongoDbFactory" dbname="yourdb" /&gt;</span><br><span class="line">	&lt;mongo:mapping-converter id="converter" /&gt;</span><br><span class="line"></span><br><span class="line">	&lt;bean name="gridFsTemplate"</span><br><span class="line">		class="org.springframework.data.mongodb.gridfs.GridFsTemplate"&gt;</span><br><span class="line">		&lt;constructor-arg ref="mongoDbFactory" /&gt;</span><br><span class="line">		&lt;constructor-arg ref="converter" /&gt;</span><br><span class="line">	&lt;/bean&gt;</span><br><span class="line"></span><br><span class="line">&lt;/beans&gt;</span><br></pre></td></tr></tbody></table></figure>
-
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line">import java.io.IOException;</span><br><span class="line">import java.util.List;</span><br><span class="line"></span><br><span class="line">import org.springframework.context.ApplicationContext;</span><br><span class="line">import org.springframework.context.support.GenericXmlApplicationContext;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Criteria;</span><br><span class="line">import org.springframework.data.mongodb.core.query.Query;</span><br><span class="line">import org.springframework.data.mongodb.gridfs.GridFsOperations;</span><br><span class="line"></span><br><span class="line">import com.mongodb.BasicDBObject;</span><br><span class="line">import com.mongodb.DBObject;</span><br><span class="line">import com.mongodb.gridfs.GridFSDBFile;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * GridFs example</span><br><span class="line"> *</span><br><span class="line"> * @author zong</span><br><span class="line"> *</span><br><span class="line"> */</span><br><span class="line"></span><br><span class="line">public class GridFsAppRead {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line"></span><br><span class="line">	ApplicationContext ctx =</span><br><span class="line">              new GenericXmlApplicationContext("SpringConfig.xml");</span><br><span class="line">	GridFsOperations gridOperations =</span><br><span class="line">              (GridFsOperations) ctx.getBean("gridFsTemplate");</span><br><span class="line"></span><br><span class="line">	List&lt;GridFSDBFile&gt; result = gridOperations.find(</span><br><span class="line">               new Query().addCriteria(Criteria.where("filename").is("testing.png")));</span><br><span class="line"></span><br><span class="line">	for (GridFSDBFile file : result) {</span><br><span class="line">		try {</span><br><span class="line">			System.out.println(file.getFilename());</span><br><span class="line">			System.out.println(file.getContentType());</span><br><span class="line"></span><br><span class="line">			//save as another image</span><br><span class="line">			file.writeTo("/Users/mkyong/Downloads/new-testing.png");</span><br><span class="line">		} catch (IOException e) {</span><br><span class="line">			e.printStackTrace();</span><br><span class="line">		}</span><br><span class="line">	}</span><br><span class="line"></span><br><span class="line">	System.out.println("Done");</span><br><span class="line"></span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
-
+        <div class="list-group" id="local-search-result"></div>
+      </div>
     </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-
-        
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/mongodb%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/" rel="prev" title="MongoDB 基本操作">
-                  <i class="fa fa-angle-left"></i> MongoDB 基本操作
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2019/04/21/MongoDB/Spring%20Data%20MongoDB%E6%9F%A5%E8%AF%A2/" rel="next" title="Spring Data MongoDB 查询">
-                  Spring Data MongoDB 查询 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
+  </div>
 </div>
 
+    
 
-
-
-
-
-    <div class="comments gitalk-container"></div>
-</div>
+    
   </main>
 
-  <footer class="footer">
+  <footer>
     <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Zong</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="站点总字数">139k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">7:42</span>
-  </span>
-</div>
-<div class="busuanzi-count">
-    <span class="post-meta-item" id="busuanzi_container_site_uv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
-  </div>
-
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
     </div>
-  </footer>
+  
+  
+    <div class="statistics">
+  
+  
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="back-to-top" role="button" aria-label="返回顶部">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.css" integrity="sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U=" crossorigin="anonymous">
+  
 
-<script class="next-config" data-name="gitalk" type="application/json">{"enable":true,"github_id":"zkzong","repo":"zkzong.github.io","client_id":"73066bdec38692537c94","client_secret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","admin_user":"zkzong","distraction_free_mode":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","language":null,"body":null,"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.min.js","integrity":"sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="},"path_md5":"a689a9e650a2e18ca00d4cac9c4c5597"}</script>
-<script src="/js/third-party/comments/gitalk.js" defer></script>
+</div>
 
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
 </body>
 </html>

@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+    <link rel="canonical" href="https://zkzong.github.io/2019/04/18/FastDFS/FastDFS集群部署/"/>
+  
 
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Zong">
+  <meta name="keywords" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
+  
     <meta name="description" content="之前介绍过关于 FastDFS 单机部署，详见博文：FastDFS 单节点部署 下面来看下 FastDFS 集群部署，实现高可用（HA）。 服务器规划跟踪服务器跟踪服务器 1【主机】（Tracker Server）：192.100.139.121跟踪服务器 2【备机】（Tracker Server…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FastDFS 集群部署">
@@ -28,296 +28,376 @@
 <meta property="og:site_name" content="Zong&#39;s Blog">
 <meta property="og:description" content="之前介绍过关于 FastDFS 单机部署，详见博文：FastDFS 单节点部署 下面来看下 FastDFS 集群部署，实现高可用（HA）。 服务器规划跟踪服务器跟踪服务器 1【主机】（Tracker Server）：192.100.139.121跟踪服务器 2【备机】（Tracker Server…">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-caf5fea892ba4587.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/292448-caf5fea892ba4587.webp">
 <meta property="article:published_time" content="2019-04-17T16:00:00.000Z">
-<meta property="article:modified_time" content="2022-02-19T14:21:30.814Z">
+<meta property="article:modified_time" content="2026-12-19T05:04:09.111Z">
 <meta property="article:author" content="Zong">
 <meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://upload-images.jianshu.io/upload_images/292448-caf5fea892ba4587.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zkzong.github.io/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/292448-caf5fea892ba4587.webp">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>FastDFS 集群部署 - Zong&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
 
-<link rel="canonical" href="https://zkzong.github.io/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/">
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/","path":"2019/04/18/FastDFS/FastDFS集群部署/","title":"FastDFS 集群部署"}</script>
 
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>FastDFS 集群部署 | Zong's Blog</title>
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
 
 
 
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zkzong.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
-
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
 
 
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js" defer></script>
-
-
-
-  
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
 
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
+<body>
+  
 
-  <div class="site-meta">
+  <header>
+    
 
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">Zong's Blog</p>
-      <i class="logo-line"></i>
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zong&#39;s Blog</strong>
     </a>
-      <p class="site-subtitle" itemprop="description">技术博客</p>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
   </div>
-
-  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
 </nav>
 
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜索..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
         
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%A7%84%E5%88%92"><span class="nav-number">1.</span> <span class="nav-text">服务器规划</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85%E5%8C%85%EF%BC%9A"><span class="nav-number">2.</span> <span class="nav-text">安装包：</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%89%80%E6%9C%89tracker%E5%92%8Cstorage%E8%8A%82%E7%82%B9%E9%83%BD%E6%89%A7%E8%A1%8C%E5%A6%82%E4%B8%8B%E6%93%8D%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">一、所有 tracker 和 storage 节点都执行如下操作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81%E5%AE%89%E8%A3%85%E6%89%80%E9%9C%80%E7%9A%84%E4%BE%9D%E8%B5%96%E5%8C%85"><span class="nav-number">3.1.</span> <span class="nav-text">1、安装所需的依赖包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%E3%80%81%E5%AE%89%E8%A3%85libfatscommon"><span class="nav-number">3.2.</span> <span class="nav-text">2、安装 libfatscommon</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E3%80%81%E5%AE%89%E8%A3%85FastDFS"><span class="nav-number">3.3.</span> <span class="nav-text">3、安装 FastDFS</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%85%8D%E7%BD%AEtracker%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">4.</span> <span class="nav-text">二、配置 tracker 服务器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81%E5%A4%8D%E5%88%B6tracker%E6%A0%B7%E4%BE%8B%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%EF%BC%8C%E5%B9%B6%E9%87%8D%E5%91%BD%E5%90%8D"><span class="nav-number">4.1.</span> <span class="nav-text">1、复制 tracker 样例配置文件，并重命名</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%E3%80%81%E4%BF%AE%E6%94%B9tracker%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">4.2.</span> <span class="nav-text">2、修改 tracker 配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E3%80%81%E5%88%9B%E5%BB%BAbase-path%E6%8C%87%E5%AE%9A%E7%9A%84%E7%9B%AE%E5%BD%95"><span class="nav-number">4.3.</span> <span class="nav-text">3、创建 base_path 指定的目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%E3%80%81%E9%98%B2%E7%81%AB%E5%A2%99%E4%B8%AD%E6%89%93%E5%BC%80tracker%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AB%AF%E5%8F%A3%EF%BC%88-%E9%BB%98%E8%AE%A4%E4%B8%BA-22122%EF%BC%89"><span class="nav-number">4.4.</span> <span class="nav-text">4、防火墙中打开 tracker 服务器端口（ 默认为 22122）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5%E3%80%81%E5%90%AF%E5%8A%A8tracker%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">4.5.</span> <span class="nav-text">5、启动 tracker 服务器</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%85%8D%E7%BD%AEstorage%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">5.</span> <span class="nav-text">三、配置 storage 服务器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81%E5%A4%8D%E5%88%B6storage%E6%A0%B7%E4%BE%8B%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%EF%BC%8C%E5%B9%B6%E9%87%8D%E5%91%BD%E5%90%8D"><span class="nav-number">5.1.</span> <span class="nav-text">1、复制 storage 样例配置文件，并重命名</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%E3%80%81%E7%BC%96%E8%BE%91%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">5.2.</span> <span class="nav-text">2、编辑配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E3%80%81%E5%88%9B%E5%BB%BA%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%9B%AE%E5%BD%95"><span class="nav-number">5.3.</span> <span class="nav-text">3、创建基础数据目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%E3%80%81%E9%98%B2%E7%81%AB%E5%A2%99%E4%B8%AD%E6%89%93%E5%BC%80storage%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AB%AF%E5%8F%A3%EF%BC%88-%E9%BB%98%E8%AE%A4%E4%B8%BA-23000%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">4、防火墙中打开 storage 服务器端口（ 默认为 23000）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5%E3%80%81%E5%90%AF%E5%8A%A8storage%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">5.5.</span> <span class="nav-text">5、启动 storage 服务器</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%B5%8B%E8%AF%95%EF%BC%88ip01%EF%BC%89"><span class="nav-number">6.</span> <span class="nav-text">四、文件上传测试（ip01）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81%E4%BF%AE%E6%94%B9Tracker%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">6.1.</span> <span class="nav-text">1、修改 Tracker 服务器客户端配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%E3%80%81%E6%89%A7%E8%A1%8C%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E5%91%BD%E4%BB%A4"><span class="nav-number">6.2.</span> <span class="nav-text">2、执行文件上传命令</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text"></span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%9C%A8%E6%89%80%E6%9C%89storage%E8%8A%82%E7%82%B9%E5%AE%89%E8%A3%85fastdfs-nginx-module"><span class="nav-number">7.1.</span> <span class="nav-text">五、在所有 storage 节点安装 fastdfs-nginx-module</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81fastdfs-nginx-module-%E4%BD%9C%E7%94%A8%E8%AF%B4%E6%98%8E"><span class="nav-number">7.1.1.</span> <span class="nav-text">1、fastdfs-nginx-module 作用说明</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%E3%80%81%E8%A7%A3%E5%8E%8B-fastdfs-nginx-module-v1-16-tar-gz"><span class="nav-number">7.1.2.</span> <span class="nav-text">2、解压 fastdfs-nginx-module_v1.16.tar.gz</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E3%80%81%E4%BF%AE%E6%94%B9-fastdfs-nginx-module-%E7%9A%84-config-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">7.1.3.</span> <span class="nav-text">3、修改 fastdfs-nginx-module 的 config 配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%E3%80%81%E5%AE%89%E8%A3%85%E7%BC%96%E8%AF%91-Nginx-%E6%89%80%E9%9C%80%E7%9A%84%E4%BE%9D%E8%B5%96%E5%8C%85"><span class="nav-number">7.1.4.</span> <span class="nav-text">4、安装编译 Nginx 所需的依赖包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5%E3%80%81%E4%B8%8A%E4%BC%A0%E5%BD%93%E5%89%8D%E7%9A%84%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC-Nginx-nginx-1-6-2-tar-gz-%E5%88%B0-usr-local-src-%E7%9B%AE%E5%BD%95"><span class="nav-number">7.1.5.</span> <span class="nav-text">5、上传当前的稳定版本 Nginx (nginx-1.6.2.tar.gz) 到 &#x2F;usr&#x2F;local&#x2F;src 目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6%E3%80%81%E7%BC%96%E8%AF%91%E5%AE%89%E8%A3%85-Nginx-%E6%B7%BB%E5%8A%A0-fastdfs-nginx-module-%E6%A8%A1%E5%9D%97"><span class="nav-number">7.1.6.</span> <span class="nav-text">6、编译安装 Nginx (添加 fastdfs-nginx-module 模块)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7%E3%80%81%E5%A4%8D%E5%88%B6-fastdfs-nginx-module-%E6%BA%90%E7%A0%81%E4%B8%AD%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E5%88%B0-etc-fdfs-%E7%9B%AE%E5%BD%95%EF%BC%8C%E5%B9%B6%E4%BF%AE%E6%94%B9"><span class="nav-number">7.1.7.</span> <span class="nav-text">7、复制 fastdfs-nginx-module 源码中的配置文件到 &#x2F;etc&#x2F;fdfs 目录，并修改</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8%E3%80%81%E5%A4%8D%E5%88%B6-FastDFS-%E7%9A%84%E9%83%A8%E5%88%86%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E5%88%B0-etc-fdfs-%E7%9B%AE%E5%BD%95"><span class="nav-number">7.1.8.</span> <span class="nav-text">8、复制 FastDFS 的部分配置文件到 &#x2F;etc&#x2F;fdfs 目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9%E3%80%81%E5%9C%A8-fastdfs-storage-%E6%96%87%E4%BB%B6%E5%AD%98%E5%82%A8%E7%9B%AE%E5%BD%95%E4%B8%8B%E5%88%9B%E5%BB%BA%E8%BD%AF%E8%BF%9E%E6%8E%A5%EF%BC%8C%E5%B0%86%E5%85%B6%E9%93%BE%E6%8E%A5%E5%88%B0%E5%AE%9E%E9%99%85%E5%AD%98%E6%94%BE%E6%95%B0%E6%8D%AE%E7%9A%84%E7%9B%AE%E5%BD%95"><span class="nav-number">7.1.9.</span> <span class="nav-text">9、在 &#x2F;fastdfs&#x2F;storage 文件存储目录下创建软连接，将其链接到实际存放数据的目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10%E3%80%81%E9%85%8D%E7%BD%AE-Nginx%EF%BC%88-usr-local-nginx-conf-nginx-conf%EF%BC%89"><span class="nav-number">7.1.10.</span> <span class="nav-text">10、配置 Nginx（&#x2F;usr&#x2F;local&#x2F;nginx&#x2F;conf&#x2F;nginx.conf）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#11%E3%80%81%E9%98%B2%E7%81%AB%E5%A2%99%E4%B8%AD%E6%89%93%E5%BC%80-Nginx-%E7%9A%84-8888-%E7%AB%AF%E5%8F%A3"><span class="nav-number">7.1.11.</span> <span class="nav-text">11、防火墙中打开 Nginx 的 8888 端口</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E9%AA%8C%E8%AF%81%EF%BC%9A%E9%80%9A%E8%BF%87%E6%B5%8F%E8%A7%88%E5%99%A8%E8%AE%BF%E9%97%AE%E6%B5%8B%E8%AF%95%E6%97%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E6%96%87%E4%BB%B6"><span class="nav-number">7.2.</span> <span class="nav-text">六、验证：通过浏览器访问测试时上传的文件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81tracker%E8%8A%82%E7%82%B9%E5%AE%89%E8%A3%85nginx"><span class="nav-number">7.3.</span> <span class="nav-text">七、tracker 节点安装 nginx</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81%E4%B8%8B%E8%BD%BD%E9%9C%80%E8%A6%81%E7%9A%84%E4%BE%9D%E8%B5%96%E5%BA%93%E6%96%87%E4%BB%B6"><span class="nav-number">7.3.1.</span> <span class="nav-text">1、下载需要的依赖库文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%E3%80%81%E8%A7%A3%E5%8E%8B%E5%B9%B6%E5%AE%89%E8%A3%85nginx%EF%BC%8C%E5%8A%A0%E5%85%A5ngx-cache-purge%EF%BC%88%E5%8A%A0%E5%85%A5%E7%BC%93%E5%AD%98%E6%A8%A1%E5%9D%97%EF%BC%89"><span class="nav-number">7.3.2.</span> <span class="nav-text">2、解压并安装 nginx，加入 ngx_cache_purge（加入缓存模块）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%E3%80%81%E9%85%8D%E7%BD%AEnginx%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E5%92%8C%E7%BC%93%E5%AD%98"><span class="nav-number">7.3.3.</span> <span class="nav-text">3、配置 nginx 负载均衡和缓存</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%E3%80%81%E9%98%B2%E7%81%AB%E5%A2%99%E8%AE%BE%E7%BD%AE"><span class="nav-number">7.3.4.</span> <span class="nav-text">4、防火墙设置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5%E3%80%81%E5%90%AF%E5%8A%A8nginx"><span class="nav-number">7.3.5.</span> <span class="nav-text">5、启动 nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6%E3%80%81%E4%B8%8A%E4%BC%A0%E6%96%87%E4%BB%B6"><span class="nav-number">7.3.6.</span> <span class="nav-text">6、上传文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7%E3%80%81%E9%80%9A%E8%BF%87tracker%E5%9C%B0%E5%9D%80%E8%AE%BF%E9%97%AE"><span class="nav-number">7.3.7.</span> <span class="nav-text">7、通过 tracker 地址访问</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81Java-API-%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%85%8D%E7%BD%AE"><span class="nav-number">7.4.</span> <span class="nav-text">八、Java API 客户端配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%E3%80%81%E5%89%8D%E5%BE%80GitHub%E4%B8%8B%E8%BD%BDJava-client%E4%BB%A3%E7%A0%81%E3%80%82https-github-com-fzmeng-fastdfs-client"><span class="nav-number">7.4.1.</span> <span class="nav-text">1、前往 GitHub 下载 Java_client 代码。https:&#x2F;&#x2F;github.com&#x2F;fzmeng&#x2F;fastdfs.client</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%9C%A8%E4%BD%A0%E7%9A%84%E9%A1%B9%E7%9B%AEsrc-java-resources-%E4%B8%8B%E5%8A%A0%E5%85%A5%E6%96%87%E4%BB%B6-fastdfs-client-conf"><span class="nav-number">7.4.2.</span> <span class="nav-text">2. 在你的项目 src&#x2F;java&#x2F;resources 下加入文件 fastdfs_client.conf</span></a></li></ol></li></ol></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">168</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
-    
-        <div class="sidebar-inner sidebar-post-related">
-          <div class="animated">
-              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
-    相关文章
-  </div>
-  <ul class="popular-posts">
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/18/FastDFS/FastDFS%E5%8D%95%E8%8A%82%E7%82%B9%E9%83%A8%E7%BD%B2/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-18</time>
-        <br>
-      FastDFS 单节点部署
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2021/02/02/IDE/eclipse/MyEclipse%20web%E9%A1%B9%E7%9B%AE%E5%AF%BC%E5%85%A5IntelliJ%E5%B9%B6%E9%83%A8%E7%BD%B2%E8%BF%90%E8%A1%8C/" rel="bookmark">
-        <time class="popular-posts-time">2021-02-02</time>
-        <br>
-      MyEclipse web 项目导入 IntelliJ 并部署运行
-      </a>
-    </li>
-  </ul>
-
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
           </div>
-        </div>
-  </aside>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="FastDFS 集群部署"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2019-04-18 00:00" pubdate>
+          2019-04-18
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          33 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
 
     </div>
 
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Zong">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="FastDFS 集群部署 | Zong's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          FastDFS 集群部署
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2019-04-18 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-18T00:00:00+08:00">2019-04-18</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/FastDFS/" itemprop="url" rel="index"><span itemprop="name">FastDFS</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
-      <span class="post-meta-item-icon">
-        <i class="far fa-eye"></i>
-      </span>
-      <span class="post-meta-item-text">阅读次数：</span>
-      <span id="busuanzi_value_page_pv"></span>
-    </span>
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>1.5k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>5 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><p>之前介绍过关于 FastDFS 单机部署，详见博文：<a target="_blank" rel="noopener" href="https://www.jianshu.com/p/a4fcba0ece9a">FastDFS 单节点部署</a></p>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">FastDFS 集群部署</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>之前介绍过关于 FastDFS 单机部署，详见博文：<a target="_blank" rel="noopener" href="https://www.jianshu.com/p/a4fcba0ece9a">FastDFS 单节点部署</a></p>
 <p>下面来看下 FastDFS 集群部署，实现高可用（HA）。</p>
 <h2 id="服务器规划"><a href="#服务器规划" class="headerlink" title="服务器规划"></a>服务器规划</h2><p><strong>跟踪服务器</strong><br>跟踪服务器 1【主机】（Tracker Server）：192.100.139.121<br>跟踪服务器 2【备机】（Tracker Server）：192.100.139.122<br><strong>group1 存储服务器</strong><br>存储服务器 1（Storage Server）：192.100.139.123<br>存储服务器 2（Storage Server）：192.100.139.124<br><strong>group2 存储服务器</strong><br>存储服务器 3（Storage Server）：192.100.139.125<br>存储服务器 4（Storage Server）：192.100.139.126</p>
 <p>操作系统：CentOS7&nbsp;<br>用户：root&nbsp;</p>
@@ -332,225 +412,556 @@
 <p>&nbsp;</p>
 <p><a target="_blank" rel="noopener" href="https://pan.baidu.com/s/1mVbUDICjR_SII5YTx31yRA">点击这里</a>下载所有安装包。</p>
 <p>下载完成后，将压缩包解压到 /usr/local/src 目录下。</p>
-<h2 id="一、所有tracker和storage节点都执行如下操作"><a href="#一、所有tracker和storage节点都执行如下操作" class="headerlink" title="一、所有tracker和storage节点都执行如下操作"></a>一、所有 tracker 和 storage 节点都执行如下操作</h2><h3 id="1、安装所需的依赖包"><a href="#1、安装所需的依赖包" class="headerlink" title="1、安装所需的依赖包"></a>1、安装所需的依赖包</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install make cmake gcc gcc-c++</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="一、所有tracker和storage节点都执行如下操作"><a href="#一、所有tracker和storage节点都执行如下操作" class="headerlink" title="一、所有tracker和storage节点都执行如下操作"></a>一、所有 tracker 和 storage 节点都执行如下操作</h2><h3 id="1、安装所需的依赖包"><a href="#1、安装所需的依赖包" class="headerlink" title="1、安装所需的依赖包"></a>1、安装所需的依赖包</h3><figure class="highlight brainfuck"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs brainfuck"><span class="hljs-comment">yum install make cmake gcc gcc</span><span class="hljs-literal">-</span><span class="hljs-comment">c</span><span class="hljs-literal">++</span><br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="2、安装libfatscommon"><a href="#2、安装libfatscommon" class="headerlink" title="2、安装libfatscommon"></a>2、安装 libfatscommon</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/src</span><br><span class="line">#安装unzip 命令： yum install -y unzip zip</span><br><span class="line">unzip libfastcommon-master.zip</span><br><span class="line">cd libfastcommon-master</span><br><span class="line">## 编译、安装</span><br><span class="line">./make.sh</span><br><span class="line">./make.sh install</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2、安装libfatscommon"><a href="#2、安装libfatscommon" class="headerlink" title="2、安装libfatscommon"></a>2、安装 libfatscommon</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /usr/local/src<br><span class="hljs-comment">#安装unzip 命令： yum install -y unzip zip</span><br>unzip libfastcommon-master.zip<br><span class="hljs-built_in">cd</span> libfastcommon-master<br><span class="hljs-comment">## 编译、安装</span><br>./make.sh<br>./make.sh install<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="3、安装FastDFS"><a href="#3、安装FastDFS" class="headerlink" title="3、安装FastDFS"></a>3、安装 FastDFS</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/src</span><br><span class="line">tar -xzvf FastDFS_v5.08.tar.gz</span><br><span class="line">cd FastDFS</span><br><span class="line">./make.sh</span><br><span class="line">./make.sh install</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3、安装FastDFS"><a href="#3、安装FastDFS" class="headerlink" title="3、安装FastDFS"></a>3、安装 FastDFS</h3><figure class="highlight stylus"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs stylus">cd /usr/local/<span class="hljs-attribute">src</span><br>tar -xzvf FastDFS_v5.<span class="hljs-number">08</span><span class="hljs-selector-class">.tar</span><span class="hljs-selector-class">.gz</span><br>cd FastDFS<br>./make<span class="hljs-selector-class">.sh</span><br>./make<span class="hljs-selector-class">.sh</span> install<br></code></pre></td></tr></tbody></table></figure>
 <p>&nbsp;<strong>采用默认安装方式，相应的文件与目录检查如下：</strong></p>
 <p><strong>1、服务脚本</strong></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/fdfs_storaged</span><br><span class="line">/etc/init.d/fdfs_trackerd</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-regexp">/etc/</span><span class="hljs-keyword">init</span>.<span class="hljs-property">d</span><span class="hljs-operator">/</span>fdfs_storaged<br><span class="hljs-regexp">/etc/</span><span class="hljs-keyword">init</span>.<span class="hljs-property">d</span><span class="hljs-operator">/</span>fdfs_trackerd<br></code></pre></td></tr></tbody></table></figure>
 <p><strong>2、配置文件（示例配置文件）</strong></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ll /etc/fdfs/</span><br><span class="line">-rw-r--r-- 1 root root  1461 1月   4 14:34 client.conf.sample</span><br><span class="line">-rw-r--r-- 1 root root  7927 1月   4 14:34 storage.conf.sample</span><br><span class="line">-rw-r--r-- 1 root root  7200 1月   4 14:34 tracker.conf.sample</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs gml">ll /etc/fdfs/<br>-rw-r--r-- <span class="hljs-number">1</span> root root  <span class="hljs-number">1461</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> client.<span class="hljs-property">conf</span>.<span class="hljs-property">sample</span><br>-rw-r--r-- <span class="hljs-number">1</span> root root  <span class="hljs-number">7927</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> storage.<span class="hljs-property">conf</span>.<span class="hljs-property">sample</span><br>-rw-r--r-- <span class="hljs-number">1</span> root root  <span class="hljs-number">7200</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> tracker.<span class="hljs-property">conf</span>.<span class="hljs-property">sample</span><br></code></pre></td></tr></tbody></table></figure>
 <p>&nbsp;<strong>3、命令行工具（<code>/usr/bin</code>目录下）</strong></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">ll /usr/bin/fdfs_*</span><br><span class="line">-rwxr-xr-x    1 root root     260584 1月   4 14:34 fdfs_appender_test</span><br><span class="line">-rwxr-xr-x    1 root root     260281 1月   4 14:34 fdfs_appender_test1</span><br><span class="line">-rwxr-xr-x    1 root root     250625 1月   4 14:34 fdfs_append_file</span><br><span class="line">-rwxr-xr-x    1 root root     250045 1月   4 14:34 fdfs_crc32</span><br><span class="line">-rwxr-xr-x    1 root root     250708 1月   4 14:34 fdfs_delete_file</span><br><span class="line">-rwxr-xr-x    1 root root     251515 1月   4 14:34 fdfs_download_file</span><br><span class="line">-rwxr-xr-x    1 root root     251273 1月   4 14:34 fdfs_file_info</span><br><span class="line">-rwxr-xr-x    1 root root     266401 1月   4 14:34 fdfs_monitor</span><br><span class="line">-rwxr-xr-x    1 root root     873233 1月   4 14:34 fdfs_storaged</span><br><span class="line">-rwxr-xr-x    1 root root     266952 1月   4 14:34 fdfs_test</span><br><span class="line">-rwxr-xr-x    1 root root     266153 1月   4 14:34 fdfs_test1</span><br><span class="line">-rwxr-xr-x    1 root root     371336 1月   4 14:34 fdfs_trackerd</span><br><span class="line">-rwxr-xr-x    1 root root     251651 1月   4 14:34 fdfs_upload_appender</span><br><span class="line">-rwxr-xr-x    1 root root     252781 1月   4 14:34 fdfs_upload_file</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs gml">ll /usr/bin/fdfs_*<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">260584</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_appender_test<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">260281</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_appender_test1<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">250625</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_append_file<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">250045</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_crc32<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">250708</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_delete_file<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">251515</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_download_file<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">251273</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_file_info<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">266401</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_monitor<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">873233</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_storaged<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">266952</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_test<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">266153</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_test1<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">371336</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_trackerd<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">251651</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_upload_appender<br>-rwxr-xr-<span class="hljs-variable language_">x</span>    <span class="hljs-number">1</span> root root     <span class="hljs-number">252781</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">34</span> fdfs_upload_file<br></code></pre></td></tr></tbody></table></figure>
 
-<h2 id="二、配置tracker服务器"><a href="#二、配置tracker服务器" class="headerlink" title="二、配置tracker服务器"></a>二、配置 tracker 服务器</h2><h3 id="1、复制tracker样例配置文件，并重命名"><a href="#1、复制tracker样例配置文件，并重命名" class="headerlink" title="1、复制tracker样例配置文件，并重命名"></a>1、复制 tracker 样例配置文件，并重命名</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp /etc/fdfs/tracker.conf.sample /etc/fdfs/tracker.conf</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="二、配置tracker服务器"><a href="#二、配置tracker服务器" class="headerlink" title="二、配置tracker服务器"></a>二、配置 tracker 服务器</h2><h3 id="1、复制tracker样例配置文件，并重命名"><a href="#1、复制tracker样例配置文件，并重命名" class="headerlink" title="1、复制tracker样例配置文件，并重命名"></a>1、复制 tracker 样例配置文件，并重命名</h3><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs swift">cp <span class="hljs-regexp">/etc/</span>fdfs<span class="hljs-regexp">/tracker.conf.sample /</span>etc<span class="hljs-regexp">/fdfs/</span>tracker.<span class="hljs-property">conf</span><br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="2、修改tracker配置文件"><a href="#2、修改tracker配置文件" class="headerlink" title="2、修改tracker配置文件"></a>2、修改 tracker 配置文件</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/fdfs/tracker.conf</span><br><span class="line"># 修改的内容如下：</span><br><span class="line">disabled=false # 启用配置文件</span><br><span class="line">port=22122 # tracker服务器端口（默认22122）</span><br><span class="line">base_path=/fastdfs/tracker  # 存储日志和数据的根目录</span><br><span class="line">store_lookup=0 # 轮询方式上传</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2、修改tracker配置文件"><a href="#2、修改tracker配置文件" class="headerlink" title="2、修改tracker配置文件"></a>2、修改 tracker 配置文件</h3><figure class="highlight freedesktop"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs freedesktop">vim /etc/fdfs/tracker.conf<br><span class="hljs-comment"># 修改的内容如下：</span><br><span class="hljs-attr">disabled</span><span class="hljs-operator">=</span><span class="hljs-literal">false</span> # 启用配置文件<br><span class="hljs-attr">port</span><span class="hljs-operator">=</span>22122 # tracker服务器端口（默认22122）<br><span class="hljs-attr">base_path</span><span class="hljs-operator">=</span>/fastdfs/tracker  # 存储日志和数据的根目录<br><span class="hljs-attr">store_lookup</span><span class="hljs-operator">=</span>0 # 轮询方式上传<br></code></pre></td></tr></tbody></table></figure>
 
 <p>其它参数保留默认配置， 具体配置解释可参考官方文档说明：<a target="_blank" rel="noopener" href="http://bbs.chinaunix.net/thread-1941456-1-1.html">http://bbs.chinaunix.net/thread-1941456-1-1.html</a></p>
-<h3 id="3、创建base-path指定的目录"><a href="#3、创建base-path指定的目录" class="headerlink" title="3、创建base_path指定的目录"></a>3、创建 base_path 指定的目录</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p /fastdfs/tracker</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3、创建base-path指定的目录"><a href="#3、创建base-path指定的目录" class="headerlink" title="3、创建base_path指定的目录"></a>3、创建 base_path 指定的目录</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /fastdfs/tracker<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="4、防火墙中打开tracker服务器端口（-默认为-22122）"><a href="#4、防火墙中打开tracker服务器端口（-默认为-22122）" class="headerlink" title="4、防火墙中打开tracker服务器端口（ 默认为 22122）"></a>4、防火墙中打开 tracker 服务器端口（ 默认为 22122）</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/sysconfig/iptables</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="4、防火墙中打开tracker服务器端口（-默认为-22122）"><a href="#4、防火墙中打开tracker服务器端口（-默认为-22122）" class="headerlink" title="4、防火墙中打开tracker服务器端口（ 默认为 22122）"></a>4、防火墙中打开 tracker 服务器端口（ 默认为 22122）</h3><figure class="highlight awk"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">vi <span class="hljs-regexp">/etc/</span>sysconfig/iptables<br></code></pre></td></tr></tbody></table></figure>
 <p>附加：若<code>/etc/sysconfig</code>目录下没有 iptables 文件可随便写一条 iptables 命令配置个防火墙规则，如：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iptables -P OUTPUT ACCEPT</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight tp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs tp">iptables -<span class="hljs-keyword">P</span> OUTPUT <span class="hljs-keyword">ACC</span>EPT<br></code></pre></td></tr></tbody></table></figure>
 <p>然后用命令：<code>service iptables save</code>进行保存，默认就保存到 <code>/etc/sysconfig/iptables</code>文件里。这时既有了这个文件，防火墙也可以启动了。接下来要写策略，也可以直接写在<code>/etc/sysconfig/iptables</code>里了。<br>添加如下端口行：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">-A INPUT -m state --state NEW -m tcp -p tcp --dport 22122 -j ACCEPT</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">-A INPUT <span class="hljs-attr">-m</span> state <span class="hljs-attr">--state</span> NEW <span class="hljs-attr">-m</span> tcp <span class="hljs-attr">-p</span> tcp <span class="hljs-attr">--dport</span> 22122 <span class="hljs-attr">-j</span> ACCEPT<br></code></pre></td></tr></tbody></table></figure>
 <p>重启防火墙</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">service iptables restart</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight ebnf"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ebnf"><span class="hljs-attribute">service iptables restart</span><br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="5、启动tracker服务器"><a href="#5、启动tracker服务器" class="headerlink" title="5、启动tracker服务器"></a>5、启动 tracker 服务器</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/fdfs_trackerd start</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="5、启动tracker服务器"><a href="#5、启动tracker服务器" class="headerlink" title="5、启动tracker服务器"></a>5、启动 tracker 服务器</h3><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-regexp">/etc/</span><span class="hljs-keyword">init</span>.<span class="hljs-property">d</span><span class="hljs-operator">/</span>fdfs_trackerd start<br></code></pre></td></tr></tbody></table></figure>
 
 <p>初次启动，会在/fastdfs/tracker 目录下生成 logs、data 两个目录。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">drwxr-xr-x 2 root root 4096 1月   4 15:00 data</span><br><span class="line">drwxr-xr-x 2 root root 4096 1月   4 14:38 logs</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight stylus"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs stylus">drwxr-xr-<span class="hljs-attribute">x</span> <span class="hljs-number">2</span> root root <span class="hljs-number">4096</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">15</span>:<span class="hljs-number">00</span> data<br>drwxr-xr-<span class="hljs-attribute">x</span> <span class="hljs-number">2</span> root root <span class="hljs-number">4096</span> <span class="hljs-number">1</span>月   <span class="hljs-number">4</span> <span class="hljs-number">14</span>:<span class="hljs-number">38</span> logs<br></code></pre></td></tr></tbody></table></figure>
 <p>检查 FastDFS Tracker Server 是否启动成功：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ps -ef | grep fdfs_trackerd</span><br></pre></td></tr></tbody></table></figure>
-<h2 id="三、配置storage服务器"><a href="#三、配置storage服务器" class="headerlink" title="三、配置storage服务器"></a>三、配置 storage 服务器</h2><h3 id="1、复制storage样例配置文件，并重命名"><a href="#1、复制storage样例配置文件，并重命名" class="headerlink" title="1、复制storage样例配置文件，并重命名"></a>1、复制 storage 样例配置文件，并重命名</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp /etc/fdfs/storage.conf.sample /etc/fdfs/storage.conf</span><br></pre></td></tr></tbody></table></figure>
-<h3 id="2、编辑配置文件"><a href="#2、编辑配置文件" class="headerlink" title="2、编辑配置文件"></a>2、编辑配置文件</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/fdfs/storage.conf</span><br><span class="line"># 修改的内容如下:</span><br><span class="line">disabled=false # 启用配置文件</span><br><span class="line">port=23000 # storage服务端口</span><br><span class="line">base_path=/fastdfs/storage          # 数据和日志文件存储根目录</span><br><span class="line">store_path0=/fastdfs/storage        # 第一个存储目录</span><br><span class="line">tracker_server=192.100.139.121:22122 # tracker服务器IP和端口</span><br><span class="line">tracker_server=192.100.139.122:22122 #tracker服务器IP2和端口</span><br><span class="line">http.server_port=8888 # http访问文件的端口</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight vim"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">ps</span> -ef | <span class="hljs-keyword">grep</span> fdfs_trackerd<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="三、配置storage服务器"><a href="#三、配置storage服务器" class="headerlink" title="三、配置storage服务器"></a>三、配置 storage 服务器</h2><h3 id="1、复制storage样例配置文件，并重命名"><a href="#1、复制storage样例配置文件，并重命名" class="headerlink" title="1、复制storage样例配置文件，并重命名"></a>1、复制 storage 样例配置文件，并重命名</h3><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs swift">cp <span class="hljs-regexp">/etc/</span>fdfs<span class="hljs-regexp">/storage.conf.sample /</span>etc<span class="hljs-regexp">/fdfs/</span>storage.<span class="hljs-property">conf</span><br></code></pre></td></tr></tbody></table></figure>
+<h3 id="2、编辑配置文件"><a href="#2、编辑配置文件" class="headerlink" title="2、编辑配置文件"></a>2、编辑配置文件</h3><figure class="highlight freedesktop"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs freedesktop">vi /etc/fdfs/storage.conf<br><span class="hljs-comment"># 修改的内容如下:</span><br><span class="hljs-attr">disabled</span><span class="hljs-operator">=</span><span class="hljs-literal">false</span> # 启用配置文件<br><span class="hljs-attr">port</span><span class="hljs-operator">=</span>23000 # storage服务端口<br><span class="hljs-attr">base_path</span><span class="hljs-operator">=</span>/fastdfs/storage          # 数据和日志文件存储根目录<br><span class="hljs-attr">store_path0</span><span class="hljs-operator">=</span>/fastdfs/storage        # 第一个存储目录<br><span class="hljs-attr">tracker_server</span><span class="hljs-operator">=</span>192.100.139.121:22122 # tracker服务器IP和端口<br><span class="hljs-attr">tracker_server</span><span class="hljs-operator">=</span>192.100.139.122:22122 #tracker服务器IP2和端口<br>http.server_port=8888 <span class="hljs-comment"># http访问文件的端口</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>配置 group_name</strong><br>不同分组配置不同 group_name</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">group_name=group1</span><br><span class="line">group_name=group2</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight freedesktop"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs freedesktop"><span class="hljs-attr">group_name</span><span class="hljs-operator">=</span>group1<br><span class="hljs-attr">group_name</span><span class="hljs-operator">=</span>group2<br></code></pre></td></tr></tbody></table></figure>
 
 <p>其它参数保留默认配置， 具体配置解释可参考官方文档说明：<a target="_blank" rel="noopener" href="http://bbs.chinaunix.net/thread-1941456-1-1.html">http://bbs.chinaunix.net/thread-1941456-1-1.html</a></p>
-<h3 id="3、创建基础数据目录"><a href="#3、创建基础数据目录" class="headerlink" title="3、创建基础数据目录"></a>3、创建基础数据目录</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p /fastdfs/storage</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3、创建基础数据目录"><a href="#3、创建基础数据目录" class="headerlink" title="3、创建基础数据目录"></a>3、创建基础数据目录</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /fastdfs/storage<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="4、防火墙中打开storage服务器端口（-默认为-23000）"><a href="#4、防火墙中打开storage服务器端口（-默认为-23000）" class="headerlink" title="4、防火墙中打开storage服务器端口（ 默认为 23000）"></a>4、防火墙中打开 storage 服务器端口（ 默认为 23000）</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/sysconfig/iptables</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="4、防火墙中打开storage服务器端口（-默认为-23000）"><a href="#4、防火墙中打开storage服务器端口（-默认为-23000）" class="headerlink" title="4、防火墙中打开storage服务器端口（ 默认为 23000）"></a>4、防火墙中打开 storage 服务器端口（ 默认为 23000）</h3><figure class="highlight awk"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">vi <span class="hljs-regexp">/etc/</span>sysconfig/iptables<br></code></pre></td></tr></tbody></table></figure>
 <p>添加如下端口行：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">-A INPUT -m state --state NEW -m tcp -p tcp --dport 23000 -j ACCEPT</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">-A INPUT <span class="hljs-attr">-m</span> state <span class="hljs-attr">--state</span> NEW <span class="hljs-attr">-m</span> tcp <span class="hljs-attr">-p</span> tcp <span class="hljs-attr">--dport</span> 23000 <span class="hljs-attr">-j</span> ACCEPT<br></code></pre></td></tr></tbody></table></figure>
 <p>重启防火墙</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">service iptables restart</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight ebnf"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ebnf"><span class="hljs-attribute">service iptables restart</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>可以通过<code>/fastdfs/storage/logs/storaged.log</code>查看启动日志。</strong></p>
-<h3 id="5、启动storage服务器"><a href="#5、启动storage服务器" class="headerlink" title="5、启动storage服务器"></a>5、启动 storage 服务器</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/fdfs_storaged start</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="5、启动storage服务器"><a href="#5、启动storage服务器" class="headerlink" title="5、启动storage服务器"></a>5、启动 storage 服务器</h3><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-regexp">/etc/</span><span class="hljs-keyword">init</span>.<span class="hljs-property">d</span><span class="hljs-operator">/</span>fdfs_storaged start<br></code></pre></td></tr></tbody></table></figure>
 <p>初次启动，会在/fastdfs/storage 目录下生成 logs、data 两个目录。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">drwxr-xr-x 259 root root 4096 Mar 31 06:22 data</span><br><span class="line">drwxr-xr-x   2 root root 4096 Mar 31 06:22 logs</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight stylus"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs stylus">drwxr-xr-<span class="hljs-attribute">x</span> <span class="hljs-number">259</span> root root <span class="hljs-number">4096</span> Mar <span class="hljs-number">31</span> <span class="hljs-number">06</span>:<span class="hljs-number">22</span> data<br>drwxr-xr-<span class="hljs-attribute">x</span>   <span class="hljs-number">2</span> root root <span class="hljs-number">4096</span> Mar <span class="hljs-number">31</span> <span class="hljs-number">06</span>:<span class="hljs-number">22</span> logs<br></code></pre></td></tr></tbody></table></figure>
 <p>检查 FastDFS Tracker Server 是否启动成功：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[root@gyl-test-t9 ~]# ps -ef | grep fdfs_storaged</span><br><span class="line">root 1336     1  3 06:22 ?        00:00:01 /usr/bin/fdfs_storaged /etc/fdfs/storage.conf</span><br><span class="line">root 1347   369  0 06:23 pts/0    00:00:00 grep fdfs_storaged</span><br></pre></td></tr></tbody></table></figure>
-<h2 id="四、文件上传测试（ip01）"><a href="#四、文件上传测试（ip01）" class="headerlink" title="四、文件上传测试（ip01）"></a>四、文件上传测试（ip01）</h2><h3 id="1、修改Tracker服务器客户端配置文件"><a href="#1、修改Tracker服务器客户端配置文件" class="headerlink" title="1、修改Tracker服务器客户端配置文件"></a>1、修改 Tracker 服务器客户端配置文件</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">cp /etc/fdfs/client.conf.sample /etc/fdfs/client.conf</span><br><span class="line">vim /etc/fdfs/client.conf</span><br><span class="line"># 修改以下配置，其它保持默认</span><br><span class="line">base_path=/fastdfs/tracker</span><br><span class="line">tracker_server=192.100.139.121:22122 # tracker服务器IP和端口</span><br><span class="line">tracker_server=192.100.139.122:22122  #tracker服务器IP2和端口</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs gml">[root@gyl-test-t9 ~]# ps -ef | grep fdfs_storaged<br>root <span class="hljs-number">1336</span>     <span class="hljs-number">1</span>  <span class="hljs-number">3</span> <span class="hljs-number">06</span>:<span class="hljs-number">22</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">01</span> /usr/bin/fdfs_storaged /etc/fdfs/storage.<span class="hljs-property">conf</span><br>root <span class="hljs-number">1347</span>   <span class="hljs-number">369</span>  <span class="hljs-number">0</span> <span class="hljs-number">06</span>:<span class="hljs-number">23</span> pts/<span class="hljs-number">0</span>    <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">00</span> grep fdfs_storaged<br></code></pre></td></tr></tbody></table></figure>
+<h2 id="四、文件上传测试（ip01）"><a href="#四、文件上传测试（ip01）" class="headerlink" title="四、文件上传测试（ip01）"></a>四、文件上传测试（ip01）</h2><h3 id="1、修改Tracker服务器客户端配置文件"><a href="#1、修改Tracker服务器客户端配置文件" class="headerlink" title="1、修改Tracker服务器客户端配置文件"></a>1、修改 Tracker 服务器客户端配置文件</h3><figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs gml">cp /etc/fdfs/client.<span class="hljs-property">conf</span>.<span class="hljs-property">sample</span> /etc/fdfs/client.<span class="hljs-property">conf</span><br>vim /etc/fdfs/client.<span class="hljs-property">conf</span><br># 修改以下配置，其它保持默认<br>base_path=/fastdfs/tracker<br>tracker_server=<span class="hljs-number">192.100</span>.<span class="hljs-number">139.121</span>:<span class="hljs-number">22122</span> # tracker服务器IP和端口<br>tracker_server=<span class="hljs-number">192.100</span>.<span class="hljs-number">139.122</span>:<span class="hljs-number">22122</span>  #tracker服务器IP2和端口<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="2、执行文件上传命令"><a href="#2、执行文件上传命令" class="headerlink" title="2、执行文件上传命令"></a>2、执行文件上传命令</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">#/usr/local/src/test.png 是需要上传文件路径 </span><br><span class="line">/usr/bin/fdfs_upload_file /etc/fdfs/client.conf /usr/local/src/test.png</span><br><span class="line">返回文件ID号：group1/M00/00/00/tlxkwlhttsGAU2ZXAAC07quU0oE095.png</span><br><span class="line">（能返回以上文件ID，说明文件已经上传成功）</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2、执行文件上传命令"><a href="#2、执行文件上传命令" class="headerlink" title="2、执行文件上传命令"></a>2、执行文件上传命令</h3><figure class="highlight gradle"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs gradle">#<span class="hljs-regexp">/usr/</span>local<span class="hljs-regexp">/src/</span>test.png 是需要上传文件路径 <br><span class="hljs-regexp">/usr/</span>bin<span class="hljs-regexp">/fdfs_upload_file /</span>etc<span class="hljs-regexp">/fdfs/</span>client.conf <span class="hljs-regexp">/usr/</span>local<span class="hljs-regexp">/src/</span>test.png<br>返回文件ID号：group1<span class="hljs-regexp">/M00/</span><span class="hljs-number">00</span><span class="hljs-regexp">/00/</span>tlxkwlhttsGAU2ZXAAC07quU0oE095.png<br>（能返回以上文件ID，说明文件已经上传成功）<br></code></pre></td></tr></tbody></table></figure>
 <p>或者</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/usr/bin/fdfs_test /etc/fdfs/client.conf upload client.conf</span><br></pre></td></tr></tbody></table></figure>
-<h1 id=""><a href="#" class="headerlink" title=""></a><img src="http://upload-images.jianshu.io/upload_images/292448-caf5fea892ba4587.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></h1><h2 id="五、在所有storage节点安装fastdfs-nginx-module"><a href="#五、在所有storage节点安装fastdfs-nginx-module" class="headerlink" title="五、在所有storage节点安装fastdfs-nginx-module"></a>五、在所有 storage 节点安装 fastdfs-nginx-module</h2><h3 id="1、fastdfs-nginx-module-作用说明"><a href="#1、fastdfs-nginx-module-作用说明" class="headerlink" title="1、fastdfs-nginx-module 作用说明"></a>1、fastdfs-nginx-module 作用说明</h3><p><strong>FastDFS 通过 Tracker 服务器，将文件放在 Storage 服务器存储，但是同组存储服务器之间需要进入文件复制，有同步延迟的问题。假设 Tracker 服务器将文件上传到了 ip01，上传成功后文件 ID 已经返回给客户端。此时 FastDFS 存储集群机制会将这个文件同步到同组存储 ip02，在文件还没有复制完成的情况下，客户端如果用这个文件 ID 在 ip02 上取文件，就会出现文件无法访问的错误。而 fastdfs-nginx-module 可以重定向文件连接到源服务器取文件，避免客户端由于复制延迟导致的文件无法访问错误。(解压后的 fastdfs-nginx-module 在 nginx 安装时使用)</strong></p>
-<h3 id="2、解压-fastdfs-nginx-module-v1-16-tar-gz"><a href="#2、解压-fastdfs-nginx-module-v1-16-tar-gz" class="headerlink" title="2、解压 fastdfs-nginx-module_v1.16.tar.gz"></a>2、解压&nbsp;fastdfs-nginx-module_v1.16.tar.gz</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/src</span><br><span class="line">tar -xzvf fastdfs-nginx-module_v1.16.tar.gz</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-regexp">/usr/</span>bin<span class="hljs-regexp">/fdfs_test /</span>etc<span class="hljs-regexp">/fdfs/</span>client.<span class="hljs-property">conf</span> upload client.<span class="hljs-property">conf</span><br></code></pre></td></tr></tbody></table></figure>
+<h1 id=""><a href="#" class="headerlink" title=""></a><img src="/2019/04/18/FastDFS/FastDFS%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2/292448-caf5fea892ba4587.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></h1><h2 id="五、在所有storage节点安装fastdfs-nginx-module"><a href="#五、在所有storage节点安装fastdfs-nginx-module" class="headerlink" title="五、在所有storage节点安装fastdfs-nginx-module"></a>五、在所有 storage 节点安装 fastdfs-nginx-module</h2><h3 id="1、fastdfs-nginx-module-作用说明"><a href="#1、fastdfs-nginx-module-作用说明" class="headerlink" title="1、fastdfs-nginx-module 作用说明"></a>1、fastdfs-nginx-module 作用说明</h3><p><strong>FastDFS 通过 Tracker 服务器，将文件放在 Storage 服务器存储，但是同组存储服务器之间需要进入文件复制，有同步延迟的问题。假设 Tracker 服务器将文件上传到了 ip01，上传成功后文件 ID 已经返回给客户端。此时 FastDFS 存储集群机制会将这个文件同步到同组存储 ip02，在文件还没有复制完成的情况下，客户端如果用这个文件 ID 在 ip02 上取文件，就会出现文件无法访问的错误。而 fastdfs-nginx-module 可以重定向文件连接到源服务器取文件，避免客户端由于复制延迟导致的文件无法访问错误。(解压后的 fastdfs-nginx-module 在 nginx 安装时使用)</strong></p>
+<h3 id="2、解压-fastdfs-nginx-module-v1-16-tar-gz"><a href="#2、解压-fastdfs-nginx-module-v1-16-tar-gz" class="headerlink" title="2、解压 fastdfs-nginx-module_v1.16.tar.gz"></a>2、解压&nbsp;fastdfs-nginx-module_v1.16.tar.gz</h3><figure class="highlight stylus"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs stylus">cd /usr/local/<span class="hljs-attribute">src</span><br>tar -xzvf fastdfs-nginx-module_v1.<span class="hljs-number">16</span><span class="hljs-selector-class">.tar</span>.gz<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="3、修改-fastdfs-nginx-module-的-config-配置文件"><a href="#3、修改-fastdfs-nginx-module-的-config-配置文件" class="headerlink" title="3、修改 fastdfs-nginx-module 的 config 配置文件"></a>3、修改 fastdfs-nginx-module 的 config 配置文件</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd fastdfs-nginx-module/src</span><br><span class="line">vim config</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3、修改-fastdfs-nginx-module-的-config-配置文件"><a href="#3、修改-fastdfs-nginx-module-的-config-配置文件" class="headerlink" title="3、修改 fastdfs-nginx-module 的 config 配置文件"></a>3、修改 fastdfs-nginx-module 的 config 配置文件</h3><figure class="highlight arduino"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs arduino">cd fastdfs-nginx-<span class="hljs-keyword">module</span>/src<br>vim config<br></code></pre></td></tr></tbody></table></figure>
 <p>将</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">CORE_INCS="$CORE_INCS /usr/local/include/fastdfs /usr/local/include/fastcommon/"</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight freedesktop"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs freedesktop"><span class="hljs-attr">CORE_INCS</span><span class="hljs-operator">=</span><span class="hljs-string">"$CORE_INCS /usr/local/include/fastdfs /usr/local/include/fastcommon/"</span><br></code></pre></td></tr></tbody></table></figure>
 <p>修改为：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">CORE_INCS="$CORE_INCS /usr/include/fastdfs /usr/include/fastcommon/"</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight freedesktop"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs freedesktop"><span class="hljs-attr">CORE_INCS</span><span class="hljs-operator">=</span><span class="hljs-string">"$CORE_INCS /usr/include/fastdfs /usr/include/fastcommon/"</span><br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="4、安装编译-Nginx-所需的依赖包"><a href="#4、安装编译-Nginx-所需的依赖包" class="headerlink" title="4、安装编译 Nginx 所需的依赖包"></a>4、安装编译 Nginx 所需的依赖包</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install gcc gcc-c++ make automake autoconf libtool pcre* zlib openssl openssl-devel</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="4、安装编译-Nginx-所需的依赖包"><a href="#4、安装编译-Nginx-所需的依赖包" class="headerlink" title="4、安装编译 Nginx 所需的依赖包"></a>4、安装编译 Nginx 所需的依赖包</h3><figure class="highlight angelscript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs angelscript">yum install gcc gcc-c++ make <span class="hljs-built_in">auto</span>make <span class="hljs-built_in">auto</span>conf libtool pcre* zlib openssl openssl-devel<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="5、上传当前的稳定版本-Nginx-nginx-1-6-2-tar-gz-到-usr-local-src-目录"><a href="#5、上传当前的稳定版本-Nginx-nginx-1-6-2-tar-gz-到-usr-local-src-目录" class="headerlink" title="5、上传当前的稳定版本 Nginx(nginx-1.6.2.tar.gz)到 /usr/local/src 目录"></a>5、上传当前的稳定版本 Nginx (nginx-1.6.2.tar.gz) 到 /usr/local/src 目录</h3><h3 id="6、编译安装-Nginx-添加-fastdfs-nginx-module-模块"><a href="#6、编译安装-Nginx-添加-fastdfs-nginx-module-模块" class="headerlink" title="6、编译安装 Nginx (添加 fastdfs-nginx-module 模块)"></a>6、编译安装 Nginx (添加 fastdfs-nginx-module 模块)</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/src/</span><br><span class="line">tar -zxvf nginx-1.10.0.tar.gz</span><br><span class="line">cd nginx-1.10.0</span><br><span class="line">./configure --prefix=/opt/nginx --add-module=/usr/local/src/fastdfs-nginx-module/src</span><br><span class="line">make &amp;&amp; make install</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="5、上传当前的稳定版本-Nginx-nginx-1-6-2-tar-gz-到-usr-local-src-目录"><a href="#5、上传当前的稳定版本-Nginx-nginx-1-6-2-tar-gz-到-usr-local-src-目录" class="headerlink" title="5、上传当前的稳定版本 Nginx(nginx-1.6.2.tar.gz)到 /usr/local/src 目录"></a>5、上传当前的稳定版本 Nginx (nginx-1.6.2.tar.gz) 到 /usr/local/src 目录</h3><h3 id="6、编译安装-Nginx-添加-fastdfs-nginx-module-模块"><a href="#6、编译安装-Nginx-添加-fastdfs-nginx-module-模块" class="headerlink" title="6、编译安装 Nginx (添加 fastdfs-nginx-module 模块)"></a>6、编译安装 Nginx (添加 fastdfs-nginx-module 模块)</h3><figure class="highlight stylus"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs stylus">cd /usr/local/<span class="hljs-attribute">src</span>/<br>tar -zxvf nginx-<span class="hljs-number">1.10</span>.<span class="hljs-number">0</span><span class="hljs-selector-class">.tar</span><span class="hljs-selector-class">.gz</span><br>cd nginx-<span class="hljs-number">1.10</span>.<span class="hljs-number">0</span><br>./configure <span class="hljs-attr">--prefix</span>=/opt/nginx <span class="hljs-attr">--add-module</span>=/usr/local/<span class="hljs-attribute">src</span>/fastdfs-nginx-module/src<br>make &amp;&amp; make install<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="7、复制-fastdfs-nginx-module-源码中的配置文件到-etc-fdfs-目录，并修改"><a href="#7、复制-fastdfs-nginx-module-源码中的配置文件到-etc-fdfs-目录，并修改" class="headerlink" title="7、复制 fastdfs-nginx-module 源码中的配置文件到 /etc/fdfs 目录，并修改"></a>7、复制 fastdfs-nginx-module 源码中的配置文件到 /etc/fdfs 目录，并修改</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cp /usr/local/src/fastdfs-nginx-module/src/mod_fastdfs.conf /etc/fdfs/</span><br><span class="line">vi /etc/fdfs/mod_fastdfs.conf</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="7、复制-fastdfs-nginx-module-源码中的配置文件到-etc-fdfs-目录，并修改"><a href="#7、复制-fastdfs-nginx-module-源码中的配置文件到-etc-fdfs-目录，并修改" class="headerlink" title="7、复制 fastdfs-nginx-module 源码中的配置文件到 /etc/fdfs 目录，并修改"></a>7、复制 fastdfs-nginx-module 源码中的配置文件到 /etc/fdfs 目录，并修改</h3><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs swift">cp <span class="hljs-regexp">/usr/</span>local<span class="hljs-regexp">/src/</span>fastdfs<span class="hljs-operator">-</span>nginx<span class="hljs-operator">-</span>module<span class="hljs-regexp">/src/</span>mod_fastdfs.<span class="hljs-property">conf</span> <span class="hljs-regexp">/etc/</span>fdfs<span class="hljs-operator">/</span><br>vi <span class="hljs-regexp">/etc/</span>fdfs<span class="hljs-operator">/</span>mod_fastdfs.<span class="hljs-property">conf</span><br></code></pre></td></tr></tbody></table></figure>
 <p>修改以下配置：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">connect_timeout=10</span><br><span class="line">base_path=/tmp</span><br><span class="line">tracker_server=192.100.139.121:22122 # tracker服务器IP和端口</span><br><span class="line">tracker_server=192.100.139.122:22122 #tracker服务器IP2和端口</span><br><span class="line">group_name=group1                 #当前服务器的group名</span><br><span class="line">url_have_group_name=true #url中包含group名称</span><br><span class="line">store_path0=/fastdfs/storage #存储路径</span><br><span class="line">group_count=2                   #设置组的个数</span><br><span class="line"></span><br><span class="line">#在最后添加 </span><br><span class="line">[group1]</span><br><span class="line">group_name=group1</span><br><span class="line">storage_server_port=23000</span><br><span class="line">store_path_count=1</span><br><span class="line">store_path0=/fastdfs/storage</span><br><span class="line"></span><br><span class="line">[group2]</span><br><span class="line">group_name=group2</span><br><span class="line">storage_server_port=23000</span><br><span class="line">store_path_count=1</span><br><span class="line">store_path0=/fastdfs/storage</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight ini"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">connect_timeout</span>=<span class="hljs-number">10</span><br><span class="hljs-attr">base_path</span>=/tmp<br><span class="hljs-attr">tracker_server</span>=192.100.139.121:<span class="hljs-number">22122</span> <span class="hljs-comment"># tracker服务器IP和端口</span><br><span class="hljs-attr">tracker_server</span>=192.100.139.122:<span class="hljs-number">22122</span> <span class="hljs-comment">#tracker服务器IP2和端口</span><br><span class="hljs-attr">group_name</span>=group1                 <span class="hljs-comment">#当前服务器的group名</span><br><span class="hljs-attr">url_have_group_name</span>=<span class="hljs-literal">true</span> <span class="hljs-comment">#url中包含group名称</span><br><span class="hljs-attr">store_path0</span>=/fastdfs/storage <span class="hljs-comment">#存储路径</span><br><span class="hljs-attr">group_count</span>=<span class="hljs-number">2</span>                   <span class="hljs-comment">#设置组的个数</span><br><br><span class="hljs-comment">#在最后添加 </span><br><span class="hljs-section">[group1]</span><br><span class="hljs-attr">group_name</span>=group1<br><span class="hljs-attr">storage_server_port</span>=<span class="hljs-number">23000</span><br><span class="hljs-attr">store_path_count</span>=<span class="hljs-number">1</span><br><span class="hljs-attr">store_path0</span>=/fastdfs/storage<br><br><span class="hljs-section">[group2]</span><br><span class="hljs-attr">group_name</span>=group2<br><span class="hljs-attr">storage_server_port</span>=<span class="hljs-number">23000</span><br><span class="hljs-attr">store_path_count</span>=<span class="hljs-number">1</span><br><span class="hljs-attr">store_path0</span>=/fastdfs/storage<br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>注意 group_name 的设置，如果是 group1 就设置为 group1，如果是 group2 就设置为 group2</strong></p>
-<h3 id="8、复制-FastDFS-的部分配置文件到-etc-fdfs-目录"><a href="#8、复制-FastDFS-的部分配置文件到-etc-fdfs-目录" class="headerlink" title="8、复制 FastDFS 的部分配置文件到 /etc/fdfs 目录"></a>8、复制 FastDFS 的部分配置文件到 /etc/fdfs 目录</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd /usr/local/src/FastDFS/conf</span><br><span class="line">cp http.conf mime.types /etc/fdfs/</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="8、复制-FastDFS-的部分配置文件到-etc-fdfs-目录"><a href="#8、复制-FastDFS-的部分配置文件到-etc-fdfs-目录" class="headerlink" title="8、复制 FastDFS 的部分配置文件到 /etc/fdfs 目录"></a>8、复制 FastDFS 的部分配置文件到 /etc/fdfs 目录</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /usr/local/src/FastDFS/conf<br><span class="hljs-built_in">cp</span> http.conf mime.types /etc/fdfs/<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="9、在-fastdfs-storage-文件存储目录下创建软连接，将其链接到实际存放数据的目录"><a href="#9、在-fastdfs-storage-文件存储目录下创建软连接，将其链接到实际存放数据的目录" class="headerlink" title="9、在 /fastdfs/storage 文件存储目录下创建软连接，将其链接到实际存放数据的目录"></a>9、在 /fastdfs/storage 文件存储目录下创建软连接，将其链接到实际存放数据的目录</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ln -s /fastdfs/storage/data/ /fastdfs/storage/data/M00</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="9、在-fastdfs-storage-文件存储目录下创建软连接，将其链接到实际存放数据的目录"><a href="#9、在-fastdfs-storage-文件存储目录下创建软连接，将其链接到实际存放数据的目录" class="headerlink" title="9、在 /fastdfs/storage 文件存储目录下创建软连接，将其链接到实际存放数据的目录"></a>9、在 /fastdfs/storage 文件存储目录下创建软连接，将其链接到实际存放数据的目录</h3><figure class="highlight awk"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">ln -s <span class="hljs-regexp">/fastdfs/</span>storage<span class="hljs-regexp">/data/</span> <span class="hljs-regexp">/fastdfs/</span>storage<span class="hljs-regexp">/data/</span>M00<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="10、配置-Nginx（-usr-local-nginx-conf-nginx-conf）"><a href="#10、配置-Nginx（-usr-local-nginx-conf-nginx-conf）" class="headerlink" title="10、配置 Nginx（/usr/local/nginx/conf/nginx.conf）"></a>10、配置 Nginx（/usr/local/nginx/conf/nginx.conf）</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">user nobody;</span><br><span class="line">worker_processes 1;</span><br><span class="line">events {</span><br><span class="line">    worker_connections 1024;</span><br><span class="line">}</span><br><span class="line">http {</span><br><span class="line">    include mime.types;</span><br><span class="line">    default_type application/octet-stream;</span><br><span class="line">    sendfile on;</span><br><span class="line">    keepalive_timeout 65;</span><br><span class="line">    server {</span><br><span class="line">        listen 8888;</span><br><span class="line">        server_name localhost;</span><br><span class="line">        location ~/group[1-2]/M00 {</span><br><span class="line">            ngx_fastdfs_module;</span><br><span class="line">        }</span><br><span class="line">        error_page 500 502 503 504 /50x.html;</span><br><span class="line">        location = /50x.html {</span><br><span class="line">            root html;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="10、配置-Nginx（-usr-local-nginx-conf-nginx-conf）"><a href="#10、配置-Nginx（-usr-local-nginx-conf-nginx-conf）" class="headerlink" title="10、配置 Nginx（/usr/local/nginx/conf/nginx.conf）"></a>10、配置 Nginx（/usr/local/nginx/conf/nginx.conf）</h3><figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs gml">user nobody;<br>worker_processes <span class="hljs-number">1</span>;<br>events {<br>    worker_connections <span class="hljs-number">1024</span>;<br>}<br>http {<br>    include mime.<span class="hljs-property">types</span>;<br>    default_type application/octet-stream;<br>    sendfile on;<br>    keepalive_timeout <span class="hljs-number">65</span>;<br>    server {<br>        listen <span class="hljs-number">8888</span>;<br>        server_name localhost;<br>        location ~/group[<span class="hljs-number">1</span>-<span class="hljs-number">2</span>]/M00 {<br>            ngx_fastdfs_module;<br>        }<br>        error_page <span class="hljs-number">500</span> <span class="hljs-number">502</span> <span class="hljs-number">503</span> <span class="hljs-number">504</span> /<span class="hljs-number">50</span><span class="hljs-variable language_">x</span>.<span class="hljs-property">html</span>;<br>        location = /<span class="hljs-number">50</span><span class="hljs-variable language_">x</span>.<span class="hljs-property">html</span> {<br>            root html;<br>        }<br>    }<br><br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>说明：</strong>&nbsp;</p>
 <p>&nbsp;A、8888 端口值是要与<code>/etc/fdfs/storage.conf</code>中的 <code>http.server_port=8888</code> 相对应，因为 <code>http.server_port</code> 默认为 8888，如果想改成 80，则要对应修改过来。<br>&nbsp;B、Storage 对应有多个 group 的情况下，访问路径带 group 名，如/group1/M00/00/00/xxx，对应的 Nginx 配置为：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">location ~/group([0-9])/M00 {</span><br><span class="line">       ngx_fastdfs_module;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight crmsh"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs crmsh"><span class="hljs-keyword">location</span> <span class="hljs-title">~/group</span>([<span class="hljs-number">0</span>-<span class="hljs-number">9</span>])/M00 {<br>       ngx_fastdfs_module;<br>}<br></code></pre></td></tr></tbody></table></figure>
 <p>C、如查下载时如发现老报 404, 将 nginx.conf 第一行 <code>user nobody</code> 修改为 <code>user root</code> 后重新启动。</p>
-<h3 id="11、防火墙中打开-Nginx-的-8888-端口"><a href="#11、防火墙中打开-Nginx-的-8888-端口" class="headerlink" title="11、防火墙中打开 Nginx 的 8888 端口"></a>11、防火墙中打开 Nginx 的 8888 端口</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/sysconfig/iptables</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="11、防火墙中打开-Nginx-的-8888-端口"><a href="#11、防火墙中打开-Nginx-的-8888-端口" class="headerlink" title="11、防火墙中打开 Nginx 的 8888 端口"></a>11、防火墙中打开 Nginx 的 8888 端口</h3><figure class="highlight awk"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">vi <span class="hljs-regexp">/etc/</span>sysconfig/iptables<br></code></pre></td></tr></tbody></table></figure>
 <p>添加：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">-A INPUT -m state --state NEW -m tcp -p tcp --dport 8888 -j ACCEPT</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">-A INPUT <span class="hljs-attr">-m</span> state <span class="hljs-attr">--state</span> NEW <span class="hljs-attr">-m</span> tcp <span class="hljs-attr">-p</span> tcp <span class="hljs-attr">--dport</span> 8888 <span class="hljs-attr">-j</span> ACCEPT<br></code></pre></td></tr></tbody></table></figure>
 <p>重启防火墙</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">service iptables restart</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight ebnf"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ebnf"><span class="hljs-attribute">service iptables restart</span><br></code></pre></td></tr></tbody></table></figure>
 <p>启动 nginx：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/usr/local/nginx/sbin/nginx</span><br><span class="line">(重启 Nginx 的命令为:/usr/local/nginx/sbin/nginx -s reload)</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight elixir"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs elixir">/usr/local/nginx/sbin/nginx<br>(重启 <span class="hljs-title class_">Nginx</span> 的命令为<span class="hljs-symbol">:/usr/local/nginx/sbin/nginx</span> -s reload)<br></code></pre></td></tr></tbody></table></figure>
 
 <h2 id="六、验证：通过浏览器访问测试时上传的文件"><a href="#六、验证：通过浏览器访问测试时上传的文件" class="headerlink" title="六、验证：通过浏览器访问测试时上传的文件"></a>六、验证：通过浏览器访问测试时上传的文件</h2><p>切换追踪服务器 IP 同样可以访问</p>
 <p><a target="_blank" rel="noopener" href="http://192.100.139.123:8888/group1/M00/00/00/CmSKtFj13gyAen4oAAH0yXi-HW8296.png">http://192.100.139.123:8888/group1/M00/00/00/CmSKtFj13gyAen4oAAH0yXi-HW8296.png</a></p>
 <p><a target="_blank" rel="noopener" href="http://192.100.139.124:8888/group1/M00/00/00/CmSKtFj13gyAen4oAAH0yXi-HW8296.png">http://192.100.139.124:8888/group1/M00/00/00/CmSKtFj13gyAen4oAAH0yXi-HW8296.png</a></p>
 <p><strong>因为缓存问题，125、126 两台机器也能通过 url 访问 group1 上的文件</strong></p>
-<h2 id="七、tracker节点安装nginx"><a href="#七、tracker节点安装nginx" class="headerlink" title="七、tracker节点安装nginx"></a>七、tracker 节点安装 nginx</h2><h3 id="1、下载需要的依赖库文件"><a href="#1、下载需要的依赖库文件" class="headerlink" title="1、下载需要的依赖库文件"></a>1、下载需要的依赖库文件</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum -y install pcre pcre-devel zlib zlib-devel</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="七、tracker节点安装nginx"><a href="#七、tracker节点安装nginx" class="headerlink" title="七、tracker节点安装nginx"></a>七、tracker 节点安装 nginx</h2><h3 id="1、下载需要的依赖库文件"><a href="#1、下载需要的依赖库文件" class="headerlink" title="1、下载需要的依赖库文件"></a>1、下载需要的依赖库文件</h3><figure class="highlight nsis"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs nsis">yum -y install pcre pcre-devel <span class="hljs-literal">zlib</span> <span class="hljs-literal">zlib</span>-devel<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="2、解压并安装nginx，加入ngx-cache-purge（加入缓存模块）"><a href="#2、解压并安装nginx，加入ngx-cache-purge（加入缓存模块）" class="headerlink" title="2、解压并安装nginx，加入ngx_cache_purge（加入缓存模块）"></a>2、解压并安装 nginx，加入 ngx_cache_purge（加入缓存模块）</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">tar -zxvf nginx-1.10.0.tar.gz</span><br><span class="line">tar -zxvf ngx_cache_purge-2.3.tar.gz</span><br><span class="line"></span><br><span class="line">cd nginx-1.10.0</span><br><span class="line">./configure --add-module=/usr/local/src/ngx_cache_purge-2.3</span><br><span class="line">make &amp;&amp; make install</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="2、解压并安装nginx，加入ngx-cache-purge（加入缓存模块）"><a href="#2、解压并安装nginx，加入ngx-cache-purge（加入缓存模块）" class="headerlink" title="2、解压并安装nginx，加入ngx_cache_purge（加入缓存模块）"></a>2、解压并安装 nginx，加入 ngx_cache_purge（加入缓存模块）</h3><figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs gml">tar -zxvf nginx-<span class="hljs-number">1.10</span>.<span class="hljs-number">0.</span>tar.<span class="hljs-property">gz</span><br>tar -zxvf ngx_cache_purge-<span class="hljs-number">2.3</span>.<span class="hljs-property">tar</span>.<span class="hljs-property">gz</span><br><br>cd nginx-<span class="hljs-number">1.10</span>.<span class="hljs-number">0</span><br>./configure --add-module=/usr/local/src/ngx_cache_purge-<span class="hljs-number">2.3</span><br>make &amp;&amp; make install<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="3、配置nginx负载均衡和缓存"><a href="#3、配置nginx负载均衡和缓存" class="headerlink" title="3、配置nginx负载均衡和缓存"></a>3、配置 nginx 负载均衡和缓存</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br></pre></td><td class="code"><pre><span class="line">#user  nobody;</span><br><span class="line">worker_processes  1;</span><br><span class="line"></span><br><span class="line">#error_log  logs/error.log;</span><br><span class="line">#error_log  logs/error.log  notice;</span><br><span class="line">#error_log  logs/error.log  info;</span><br><span class="line"></span><br><span class="line">#pid        logs/nginx.pid;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">events {</span><br><span class="line">    worker_connections  1024;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">http {</span><br><span class="line">    include       mime.types;</span><br><span class="line">    default_type  application/octet-stream;</span><br><span class="line"></span><br><span class="line">    #log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '</span><br><span class="line">    #                  '$status $body_bytes_sent "$http_referer" '</span><br><span class="line">    #                  '"$http_user_agent" "$http_x_forwarded_for"';</span><br><span class="line"></span><br><span class="line">    #access_log  logs/access.log  main;</span><br><span class="line"></span><br><span class="line">    sendfile        on;</span><br><span class="line">    #tcp_nopush     on;</span><br><span class="line"></span><br><span class="line">    #keepalive_timeout  0;</span><br><span class="line">    keepalive_timeout  65;</span><br><span class="line"></span><br><span class="line">    #gzip  on;</span><br><span class="line"></span><br><span class="line">    #设置group1的服务器</span><br><span class="line">    upstream fdfs_group1 {</span><br><span class="line">        server 192.100.139.123:8888 weight=1 max_fails=2 fail_timeout=30s;</span><br><span class="line">        server 192.100.139.124:8888 weight=1 max_fails=2 fail_timeout=30s;</span><br><span class="line">    }</span><br><span class="line">    #设置group2的服务器</span><br><span class="line">    upstream fdfs_group2 {</span><br><span class="line">        server 192.100.139.125:8888 weight=1 max_fails=2 fail_timeout=30s;</span><br><span class="line">        server 192.100.139.126:8888 weight=1 max_fails=2 fail_timeout=30s;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    server {</span><br><span class="line">        listen       8000;</span><br><span class="line">        server_name  localhost;</span><br><span class="line"></span><br><span class="line">        #charset koi8-r;</span><br><span class="line"></span><br><span class="line">        #access_log  logs/host.access.log  main;</span><br><span class="line"></span><br><span class="line">        location / {</span><br><span class="line">            root   html;</span><br><span class="line">            index  index.html index.htm;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        #设置group1的负载均衡参数</span><br><span class="line">        location /group1/M00 {</span><br><span class="line">            proxy_pass http://fdfs_group1;</span><br><span class="line">        }</span><br><span class="line">        #设置group2的负载均衡参数</span><br><span class="line">        location /group2/M00 {</span><br><span class="line">            proxy_pass http://fdfs_group2;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        #error_page  404              /404.html;</span><br><span class="line"></span><br><span class="line">        # redirect server error pages to the static page /50x.html</span><br><span class="line">        #</span><br><span class="line">        error_page   500 502 503 504  /50x.html;</span><br><span class="line">        location = /50x.html {</span><br><span class="line">            root   html;</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="3、配置nginx负载均衡和缓存"><a href="#3、配置nginx负载均衡和缓存" class="headerlink" title="3、配置nginx负载均衡和缓存"></a>3、配置 nginx 负载均衡和缓存</h3><figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br></pre></td><td class="code"><pre><code class="hljs gml">#user  nobody;<br>worker_processes  <span class="hljs-number">1</span>;<br><br>#error_log  logs/error.<span class="hljs-property">log</span>;<br>#error_log  logs/error.<span class="hljs-property">log</span>  notice;<br>#error_log  logs/error.<span class="hljs-property">log</span>  info;<br><br>#pid        logs/nginx.<span class="hljs-property">pid</span>;<br><br><br>events {<br>    worker_connections  <span class="hljs-number">1024</span>;<br>}<br><br><br>http {<br>    include       mime.<span class="hljs-property">types</span>;<br>    default_type  application/octet-stream;<br><br>    #log_format  main  '$remote_addr - $remote_user [$time_local] <span class="hljs-string">"$request"</span> '<br>    #                  '$status <span class="hljs-number">$b</span>ody_bytes_sent <span class="hljs-string">"$http_referer"</span> '<br>    #                  '<span class="hljs-string">"$http_user_agent"</span> <span class="hljs-string">"$http_x_forwarded_for"</span>';<br><br>    #access_log  logs/access.<span class="hljs-property">log</span>  main;<br><br>    sendfile        on;<br>    #tcp_nopush     on;<br><br>    #keepalive_timeout  <span class="hljs-number">0</span>;<br>    keepalive_timeout  <span class="hljs-number">65</span>;<br><br>    #gzip  on;<br><br>    #设置group1的服务器<br>    upstream fdfs_group1 {<br>        server <span class="hljs-number">192.100</span>.<span class="hljs-number">139.123</span>:<span class="hljs-number">8888</span> weight=<span class="hljs-number">1</span> max_fails=<span class="hljs-number">2</span> fail_timeout=<span class="hljs-number">30</span>s;<br>        server <span class="hljs-number">192.100</span>.<span class="hljs-number">139.124</span>:<span class="hljs-number">8888</span> weight=<span class="hljs-number">1</span> max_fails=<span class="hljs-number">2</span> fail_timeout=<span class="hljs-number">30</span>s;<br>    }<br>    #设置group2的服务器<br>    upstream fdfs_group2 {<br>        server <span class="hljs-number">192.100</span>.<span class="hljs-number">139.125</span>:<span class="hljs-number">8888</span> weight=<span class="hljs-number">1</span> max_fails=<span class="hljs-number">2</span> fail_timeout=<span class="hljs-number">30</span>s;<br>        server <span class="hljs-number">192.100</span>.<span class="hljs-number">139.126</span>:<span class="hljs-number">8888</span> weight=<span class="hljs-number">1</span> max_fails=<span class="hljs-number">2</span> fail_timeout=<span class="hljs-number">30</span>s;<br>    }<br><br>    server {<br>        listen       <span class="hljs-number">8000</span>;<br>        server_name  localhost;<br><br>        #charset koi8-r;<br><br>        #access_log  logs/host.<span class="hljs-property">access</span>.<span class="hljs-property">log</span>  main;<br><br>        location / {<br>            root   html;<br>            index  index.<span class="hljs-property">html</span> index.<span class="hljs-property">htm</span>;<br>        }<br><br>        #设置group1的负载均衡参数<br>        location /group1/M00 {<br>            proxy_pass <span class="hljs-variable">http</span>:<span class="hljs-comment">//fdfs_group1;</span><br>        }<br>        #设置group2的负载均衡参数<br>        location /group2/M00 {<br>            proxy_pass <span class="hljs-variable">http</span>:<span class="hljs-comment">//fdfs_group2;</span><br>        }<br><br>        #error_page  <span class="hljs-number">404</span>              /<span class="hljs-number">404.</span>html;<br><br>        # redirect server error pages to the <span class="hljs-keyword">static</span> page /<span class="hljs-number">50</span><span class="hljs-variable language_">x</span>.<span class="hljs-property">html</span><br>        #<br>        error_page   <span class="hljs-number">500</span> <span class="hljs-number">502</span> <span class="hljs-number">503</span> <span class="hljs-number">504</span>  /<span class="hljs-number">50</span><span class="hljs-variable language_">x</span>.<span class="hljs-property">html</span>;<br>        location = /<span class="hljs-number">50</span><span class="hljs-variable language_">x</span>.<span class="hljs-property">html</span> {<br>            root   html;<br>        }<br><br>    }<br><br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <h3 id="4、防火墙设置"><a href="#4、防火墙设置" class="headerlink" title="4、防火墙设置"></a>4、防火墙设置</h3><p>参考上面设置</p>
-<h3 id="5、启动nginx"><a href="#5、启动nginx" class="headerlink" title="5、启动nginx"></a>5、启动 nginx</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/usr/local/nginx/sbin/nginx</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="5、启动nginx"><a href="#5、启动nginx" class="headerlink" title="5、启动nginx"></a>5、启动 nginx</h3><figure class="highlight awk"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk"><span class="hljs-regexp">/usr/</span>local<span class="hljs-regexp">/nginx/</span>sbin/nginx<br></code></pre></td></tr></tbody></table></figure>
 
-<h3 id="6、上传文件"><a href="#6、上传文件" class="headerlink" title="6、上传文件"></a>6、上传文件</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/usr/bin/fdfs_upload_file /etc/fdfs/client.conf /usr/local/src/test.png</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="6、上传文件"><a href="#6、上传文件" class="headerlink" title="6、上传文件"></a>6、上传文件</h3><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-regexp">/usr/</span>bin<span class="hljs-regexp">/fdfs_upload_file /</span>etc<span class="hljs-regexp">/fdfs/</span>client.<span class="hljs-property">conf</span> <span class="hljs-regexp">/usr/</span>local<span class="hljs-regexp">/src/</span>test.<span class="hljs-property">png</span><br></code></pre></td></tr></tbody></table></figure>
 
 <h3 id="7、通过tracker地址访问"><a href="#7、通过tracker地址访问" class="headerlink" title="7、通过tracker地址访问"></a>7、通过 tracker 地址访问</h3><p><a target="_blank" rel="noopener" href="http://192.100.139.121:8000/group2/M00/00/00/wKhYdFtdrv-AdFphAAAexdAvMYY481.png">http://192.100.139.121:8000/group2/M00/00/00/wKhYdFtdrv-AdFphAAAexdAvMYY481.png</a></p>
 <p><a target="_blank" rel="noopener" href="http://192.100.139.121:8000/group2/M00/00/00/wKhYdFtdrv-AdFphAAAexdAvMYY481.png">http://192.100.139.121:8000/group2/M00/00/00/wKhYdFtdrv-AdFphAAAexdAvMYY481.png</a></p>
 <h2 id="八、Java-API-客户端配置"><a href="#八、Java-API-客户端配置" class="headerlink" title="八、Java API 客户端配置"></a>八、Java API 客户端配置</h2><h3 id="1、前往GitHub下载Java-client代码。https-github-com-fzmeng-fastdfs-client"><a href="#1、前往GitHub下载Java-client代码。https-github-com-fzmeng-fastdfs-client" class="headerlink" title="1、前往GitHub下载Java_client代码。https://github.com/fzmeng/fastdfs.client"></a>1、前往 GitHub 下载 Java_client 代码。<a target="_blank" rel="noopener" href="https://github.com/fzmeng/fastdfs.client">https://github.com/fzmeng/fastdfs.client</a></h3><h3 id="2-在你的项目src-java-resources-下加入文件-fastdfs-client-conf"><a href="#2-在你的项目src-java-resources-下加入文件-fastdfs-client-conf" class="headerlink" title="2.在你的项目src/java/resources 下加入文件 fastdfs_client.conf"></a>2. 在你的项目 src/java/resources 下加入文件 fastdfs_client.conf</h3><p>注意修改 tracker 服务器 Ip 地址</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">connect_timeout = 2</span><br><span class="line">network_timeout = 30</span><br><span class="line">charset = ISO8859-1</span><br><span class="line">http.tracker_http_port = 8888</span><br><span class="line">http.anti_steal_token = no</span><br><span class="line">tracker_server=192.100.139.121:22122</span><br><span class="line">tracker_server=192.100.139.122:22122</span><br><span class="line">default_group_name=group1</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight ini"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">connect_timeout</span> = <span class="hljs-number">2</span><br><span class="hljs-attr">network_timeout</span> = <span class="hljs-number">30</span><br><span class="hljs-attr">charset</span> = ISO8859-<span class="hljs-number">1</span><br><span class="hljs-attr">http.tracker_http_port</span> = <span class="hljs-number">8888</span><br><span class="hljs-attr">http.anti_steal_token</span> = <span class="hljs-literal">no</span><br><span class="hljs-attr">tracker_server</span>=192.100.139.121:<span class="hljs-number">22122</span><br><span class="hljs-attr">tracker_server</span>=192.100.139.122:<span class="hljs-number">22122</span><br><span class="hljs-attr">default_group_name</span>=group1<br></code></pre></td></tr></tbody></table></figure>
 
-    </div>
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
 
+<span class="category-chains">
+  
+  
     
-    
-    
-
-    <footer class="post-footer">
-
+      <span class="category-chain">
         
+  <a href="/categories/FastDFS/" class="category-chain-item">FastDFS</a>
+  
+  
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2019/04/18/Docker/Docker-Compose%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/" rel="prev" title="Docker-Compose 的安装与使用">
-                  <i class="fa fa-angle-left"></i> Docker-Compose 的安装与使用
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2019/04/18/FastDFS/FastDFS%E5%8D%95%E8%8A%82%E7%82%B9%E9%83%A8%E7%BD%B2/" rel="next" title="FastDFS 单节点部署">
-                  FastDFS 单节点部署 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
-</div>
-
-
-
-
-
-
-    <div class="comments gitalk-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Zong</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="站点总字数">139k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">7:42</span>
-  </span>
-</div>
-<div class="busuanzi-count">
-    <span class="post-meta-item" id="busuanzi_container_site_uv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
       </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
-  </div>
+    
+  
+</span>
 
     </div>
-  </footer>
+  
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2019/04/18/FastDFS/FastDFS%E5%8D%95%E8%8A%82%E7%82%B9%E9%83%A8%E7%BD%B2/" title="FastDFS 单节点部署">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">FastDFS 单节点部署</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2019/04/18/Git/Github%E4%B8%8A%E6%80%8E%E6%A0%B7%E6%8A%8A%E6%96%B0commits%E7%9A%84%E4%BB%A3%E7%A0%81%E5%90%88%E5%B9%B6%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84fork%E4%B8%8A/" title="Github 上怎样把新 commits 的代码合并到自己的 fork 上">
+                        <span class="hidden-mobile">Github 上怎样把新 commits 的代码合并到自己的 fork 上</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"73066bdec38692537c94","clientSecret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","repo":"zkzong.github.io","owner":"zkzong","admin":["zkzong"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":true,"createIssueManually":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"},
+          {
+            id: '5d0baad51801e56db01e5f088dcc7389'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
   </div>
-  <div class="back-to-top" role="button" aria-label="返回顶部">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.css" integrity="sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U=" crossorigin="anonymous">
+    
 
-<script class="next-config" data-name="gitalk" type="application/json">{"enable":true,"github_id":"zkzong","repo":"zkzong.github.io","client_id":"73066bdec38692537c94","client_secret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","admin_user":"zkzong","distraction_free_mode":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","language":null,"body":null,"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.min.js","integrity":"sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="},"path_md5":"4c4e7d7573080b8aa6e49cc3c31ba6cd"}</script>
-<script src="/js/third-party/comments/gitalk.js" defer></script>
+    
+  </main>
 
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
 </body>
 </html>

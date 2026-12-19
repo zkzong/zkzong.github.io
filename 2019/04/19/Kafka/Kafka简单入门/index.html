@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+    <link rel="canonical" href="https://zkzong.github.io/2019/04/19/Kafka/Kafka简单入门/"/>
+  
 
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Zong">
+  <meta name="keywords" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
+  
     <meta name="description" content="1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; kafka 介绍1.1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 主要功能根据官网的介绍，ApacheKafka® 是一个分布式流媒体平台，它主要有 3 种功能： 　　1：It lets …">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kafka 简单入门">
@@ -28,344 +28,403 @@
 <meta property="og:site_name" content="Zong&#39;s Blog">
 <meta property="og:description" content="1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; kafka 介绍1.1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 主要功能根据官网的介绍，ApacheKafka® 是一个分布式流媒体平台，它主要有 3 种功能： 　　1：It lets …">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-a31a171ae06d7305.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-0c284f0d2766bae6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-0ca2cb3bde6c18ea.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-6c727e5f47a7834f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-0b1c5f1f7f0c0fef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-4aaf71881e19ffe0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-e54704b4e6a97c1f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-543fa2f828e83cc8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-d67aee917834a3e6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-6a11a41d8dde042d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-e5e3ec636b3b9198.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-2280fd9c0ccd0c7e.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-af90e0eca11ae2fe.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-b679e022e8af0b8b.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-39a37d677f75eccb.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-9083c8cd0db98f77.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-64e676f3eddd38f3.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-3fe1dc17205ebd9a.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-603f22499deb4f87.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-cba97701860c6ab5.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-d33ca8712b521874.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-0e9da68de3327f1f.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-60fc6f38c0a66432.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-2b191c39b7242ed4.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-3166a5fb6b0b8d2c.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-5192b20868fe1c35.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-540f9545d687731c.gif?imageMogr2/auto-orient/strip">
-<meta property="og:image" content="http://upload-images.jianshu.io/upload_images/292448-843ac4cd7745182a.gif?imageMogr2/auto-orient/strip">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-a31a171ae06d7305.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0c284f0d2766bae6.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0ca2cb3bde6c18ea.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-6c727e5f47a7834f.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0b1c5f1f7f0c0fef.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-4aaf71881e19ffe0.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-e54704b4e6a97c1f.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-543fa2f828e83cc8.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-d67aee917834a3e6.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-6a11a41d8dde042d.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-e5e3ec636b3b9198.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-2280fd9c0ccd0c7e.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-af90e0eca11ae2fe.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-b679e022e8af0b8b.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-39a37d677f75eccb.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-9083c8cd0db98f77.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-64e676f3eddd38f3.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-3fe1dc17205ebd9a.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-603f22499deb4f87.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-cba97701860c6ab5.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-d33ca8712b521874.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0e9da68de3327f1f.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-60fc6f38c0a66432.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-2b191c39b7242ed4.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-3166a5fb6b0b8d2c.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-5192b20868fe1c35.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-540f9545d687731c.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-843ac4cd7745182a.webp">
 <meta property="article:published_time" content="2019-04-18T16:00:00.000Z">
-<meta property="article:modified_time" content="2022-02-19T14:21:30.824Z">
+<meta property="article:modified_time" content="2026-12-19T05:04:09.128Z">
 <meta property="article:author" content="Zong">
 <meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://upload-images.jianshu.io/upload_images/292448-a31a171ae06d7305.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-a31a171ae06d7305.webp">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>Kafka 简单入门 - Zong&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
 
-<link rel="canonical" href="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/">
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/","path":"2019/04/19/Kafka/Kafka简单入门/","title":"Kafka 简单入门"}</script>
 
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Kafka 简单入门 | Zong's Blog</title>
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
 
 
 
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zkzong.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
-
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
 
 
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js" defer></script>
-
-
-
-  
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
 
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
+<body>
+  
 
-  <div class="site-meta">
+  <header>
+    
 
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">Zong's Blog</p>
-      <i class="logo-line"></i>
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zong&#39;s Blog</strong>
     </a>
-      <p class="site-subtitle" itemprop="description">技术博客</p>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
   </div>
-
-  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
 </nav>
 
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜索..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
         
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-kafka%E4%BB%8B%E7%BB%8D"><span class="nav-number">1.</span> <span class="nav-text">1.       kafka 介绍</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E4%B8%BB%E8%A6%81%E5%8A%9F%E8%83%BD"><span class="nav-number">1.1.</span> <span class="nav-text">1.1.       主要功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="nav-number">1.2.</span> <span class="nav-text">1.2.       使用场景</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-3-%E8%AF%A6%E7%BB%86%E4%BB%8B%E7%BB%8D"><span class="nav-number">1.3.</span> <span class="nav-text">1.3.       详细介绍</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-Kafka%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8"><span class="nav-number">2.</span> <span class="nav-text">2.       Kafka 安装与使用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-%E4%B8%8B%E8%BD%BD"><span class="nav-number">2.1.</span> <span class="nav-text">2.1.       下载</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E5%AE%89%E8%A3%85"><span class="nav-number">2.2.</span> <span class="nav-text">2.2.       安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-%E9%85%8D%E7%BD%AE"><span class="nav-number">2.3.</span> <span class="nav-text">2.3.       配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-4-%E8%BF%90%E8%A1%8C"><span class="nav-number">2.4.</span> <span class="nav-text">2.4.       运行</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-5-%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%B6%88%E6%81%AF"><span class="nav-number">2.5.</span> <span class="nav-text">2.5.       创建第一个消息</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%9C%A8java%E7%A8%8B%E5%BA%8F%E4%B8%AD%E4%BD%BF%E7%94%A8kafka"><span class="nav-number">3.</span> <span class="nav-text">3.       在 java 程序中使用 kafka</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E4%BD%BF%E7%94%A8spring-kafka"><span class="nav-number">4.</span> <span class="nav-text">4.       使用 spring-kafka</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">168</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
-    
-        <div class="sidebar-inner sidebar-post-related">
-          <div class="animated">
-              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
-    相关文章
-  </div>
-  <ul class="popular-posts">
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/18/Java/String/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-18</time>
-        <br>
-      String
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/Spring/Spring%E5%86%B7%E9%97%A8%E7%9F%A5%E8%AF%86%E7%82%B9/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      Spring 冷门知识点
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/18/Hibernate/Hibernate/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-18</time>
-        <br>
-      Hibernate
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      删除集合中的_class 列
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2022/02/19/hello-world/" rel="bookmark">
-        <time class="popular-posts-time">2022-02-19</time>
-        <br>
-      Hello World
-      </a>
-    </li>
-  </ul>
-
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
           </div>
-        </div>
-  </aside>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Kafka 简单入门"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2019-04-19 00:00" pubdate>
+          2019-04-19
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          31 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
 
     </div>
 
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Zong">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Kafka 简单入门 | Zong's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          Kafka 简单入门
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2019-04-19 00:00:00" itemprop="dateCreated datePublished" datetime="2019-04-19T00:00:00+08:00">2019-04-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Kafka/" itemprop="url" rel="index"><span itemprop="name">Kafka</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
-      <span class="post-meta-item-icon">
-        <i class="far fa-eye"></i>
-      </span>
-      <span class="post-meta-item-text">阅读次数：</span>
-      <span id="busuanzi_value_page_pv"></span>
-    </span>
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>3.4k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>11 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><h2 id="1-kafka介绍"><a href="#1-kafka介绍" class="headerlink" title="1.       kafka介绍"></a>1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; kafka 介绍</h2><h3 id="1-1-主要功能"><a href="#1-1-主要功能" class="headerlink" title="1.1.       主要功能"></a>1.1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 主要功能</h3><p>根据官网的介绍，ApacheKafka® 是<em>一个分布式流媒体平台</em>，它主要有 3 种功能：</p>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Kafka 简单入门</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="1-kafka介绍"><a href="#1-kafka介绍" class="headerlink" title="1.       kafka介绍"></a>1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; kafka 介绍</h2><h3 id="1-1-主要功能"><a href="#1-1-主要功能" class="headerlink" title="1.1.       主要功能"></a>1.1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 主要功能</h3><p>根据官网的介绍，ApacheKafka® 是<em>一个分布式流媒体平台</em>，它主要有 3 种功能：</p>
 <p>　　1：It lets you publish and subscribe to streams of records. 发布和订阅消息流，这个功能类似于消息队列，这也是 kafka 归类为消息队列框架的原因</p>
 <p>　　2：It lets you store streams of records in a fault-tolerant way. 以容错的方式记录消息流，kafka 以文件的方式来存储消息流</p>
 <p>　　3：It lets you process streams of records as they occur. 可以再消息发布的时候进行处理</p>
@@ -373,23 +432,23 @@
 <p>2：Building real-time streaming applications that transform or react to the streams of data。构建实时的流数据处理程序来变换或处理数据流，数据处理功能</p>
 <h3 id="1-3-详细介绍"><a href="#1-3-详细介绍" class="headerlink" title="1.3.       详细介绍"></a>1.3.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 详细介绍</h3><p>Kafka 目前主要作为一个分布式的发布订阅式的消息系统使用，下面简单介绍一下 kafka 的基本机制</p>
 <p>**　　1.3.1 消息传输流程 **</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-a31a171ae06d7305.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-a31a171ae06d7305.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>　　　　<strong>Producer</strong> 即生产者，向 Kafka 集群发送消息，在发送消息之前，会对消息进行分类，即 Topic，上图展示了两个 producer 发送了分类为 topic1 的消息，另外一个发送了 topic2 的消息。</p>
 <p>　　　　<strong>Topic</strong> 即主题，通过对消息指定主题可以将消息分类，消费者可以只关注自己需要的 Topic 中的消息</p>
 <p>　　　　<strong>Consumer</strong> 即消费者，消费者通过与 kafka 集群建立长连接的方式，不断地从集群中拉取消息，然后可以对这些消息进行处理。</p>
 <p>　　　　从上图中就可以看出同一个 Topic 下的消费者和生产者的数量并不是对应的。</p>
 <p>**　　1.3.2 kafka**<strong> 服务器消息存储策略</strong></p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-0c284f0d2766bae6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0c284f0d2766bae6.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>　　　　谈到 kafka 的存储，就不得不提到分区，即 partitions，创建一个 topic 时，同时可以指定分区数目，分区数越多，其吞吐量也越大，但是需要的资源也越多，同时也会导致更高的不可用性，kafka 在接收到生产者发送的消息之后，会根据均衡策略将消息存储到不同的分区中。</p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-0ca2cb3bde6c18ea.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0ca2cb3bde6c18ea.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>　　在每个分区中，消息以顺序存储，最晚接收的的消息会最后被消费。</p>
 <p>**　　1.3.3 与生产者的交互 **</p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-6c727e5f47a7834f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-6c727e5f47a7834f.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>　　　　生产者在向 kafka 集群发送消息的时候，可以通过指定分区来发送到指定的分区中</p>
 <p>　　　　也可以通过指定均衡策略来将消息发送到不同的分区中</p>
 <p>　　　　如果不指定，就会采用默认的随机均衡策略，将消息随机的存储到不同的分区中</p>
 <p>**　　1.3.4&nbsp; 与消费者的交互 **</p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-0b1c5f1f7f0c0fef.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0b1c5f1f7f0c0fef.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>　　　　在消费者消费消息时，kafka 使用 offset 来记录当前消费的位置</p>
 <p>　　　　在 kafka 的设计中，可以有多个不同的 group 来同时消费同一个 topic 下的消息，如图，我们有两个不同的 group 同时消费，他们的的消费的记录位置 offset 各不相同，不互相干扰。</p>
 <p>　　　　对于一个 group 而言，消费者的数量不应该多余分区的数量，因为在一个 group 中，每个分区至多只能绑定到一个消费者上，即一个消费者可以消费多个分区，一个分区只能给一个消费者消费</p>
@@ -418,18 +477,18 @@
 <p>cd 进入 kafka 解压目录，输入</p>
 <p><code>bin/zookeeper-server-start.sh config/zookeeper.properties</code></p>
 <p><code>启动zookeeper成功后会看到如下的输出</code></p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-4aaf71881e19ffe0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-4aaf71881e19ffe0.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>　　　　2. 启动 kafka</p>
 <p>cd 进入 kafka 解压目录，输入</p>
 <p><code>bin/kafka-server-start.sh config/server.properties</code></p>
 <p><code>启动kafka成功后会看到如下的输出</code></p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-e54704b4e6a97c1f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-e54704b4e6a97c1f.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <h3 id="2-5-创建第一个消息"><a href="#2-5-创建第一个消息" class="headerlink" title="2.5.       创建第一个消息"></a>2.5.&nbsp; &nbsp; &nbsp; &nbsp;创建第一个消息</h3><p>　　　2.5.1&nbsp; &nbsp;创建一个 topic</p>
 <p>　　　　Kafka 通过 topic 对同一类的数据进行管理，同一类的数据使用同一个 topic 可以在处理数据时更加的便捷</p>
 <p>　　　　在 kafka 解压目录打开终端，输入</p>
 <p><code>　　　　bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic&nbsp;``test</code></p>
 <p><code>　　　　创建一个名为test的topic</code></p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-543fa2f828e83cc8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-543fa2f828e83cc8.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>&nbsp; &nbsp; &nbsp; &nbsp; 　在创建 topic 后可以通过输入</p>
 <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<code>bin/kafka-topics.sh --list --zookeeper localhost:2181</code></p>
 <p><code>来查看已经创建的topic</code></p>
@@ -437,7 +496,7 @@
 <p><code>　　　在kafka解压目录打开终端，输入</code></p>
 <p><code>　　　　bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic&nbsp;``test</code>&nbsp;<code>--from-beginning</code></p>
 <p><code>　　　可以创建一个用于消费topic为test的消费者</code></p>
-<p>&nbsp;<img src="http://upload-images.jianshu.io/upload_images/292448-d67aee917834a3e6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p>&nbsp;<img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-d67aee917834a3e6.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 消费者创建完成之后，因为还没有发送任何数据，因此这里在执行后没有打印出任何数据</p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 不过别着急，不要关闭这个终端，打开一个新的终端，接下来我们创建第一个消息生产者</p>
 <p>　　2.4.3&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;创建一个消息生产者</p>
@@ -446,10 +505,10 @@
 <p><code>　　　　在执行完毕后会进入的编辑器页面</code></p>
 <p><code>![image](http://upload-images.jianshu.io/upload_images/292448-7e555fcc4a48cd01.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)</code> </p>
 <p>在发送完消息之后，可以回到我们的消息消费者终端中，可以看到，终端中已经打印出了我们刚才发送的消息</p>
-<p><img src="http://upload-images.jianshu.io/upload_images/292448-6a11a41d8dde042d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image" loading="lazy"></p>
+<p><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-6a11a41d8dde042d.webp" srcset="/img/loading.gif" lazyload alt="image" loading="lazy"></p>
 <h2 id="3-在java程序中使用kafka"><a href="#3-在java程序中使用kafka" class="headerlink" title="3.       在java程序中使用kafka"></a>3.&nbsp; &nbsp; &nbsp; &nbsp;在 java 程序中使用 kafka</h2><p>　　　　跟上节中一样，我们现在在 java 程序中尝试使用 kafka</p>
 <p>　　　　<strong>3.1&nbsp; 创建 Topic</strong></p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-e5e3ec636b3b9198.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-e5e3ec636b3b9198.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public static void main(String[] args) { //创建topic
     Properties props = new Properties();
     props.put("bootstrap.servers", "192.168.180.128:9092");
@@ -466,13 +525,13 @@
     }
 }</newtopic></newtopic></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-2280fd9c0ccd0c7e.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-2280fd9c0ccd0c7e.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p>　　使用 AdminClient API 可以来控制对 kafka 服务器进行配置，我们这里使用</p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">NewTopic(String name, int numPartitions, short replicationFactor)</pre>
 
 <p>的构造方法来创建了一个名为 “topic-test”，分区数为 1，复制因子为 1 的 Topic.</p>
 <p><strong>3.2 &nbsp;Producer 生产者发送消息</strong></p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-af90e0eca11ae2fe.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-af90e0eca11ae2fe.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public static void main(String[] args){
     Properties props = new Properties();
     props.put("bootstrap.servers", "192.168.180.128:9092");
@@ -491,10 +550,10 @@
 
 }</string,></string,></string,></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-b679e022e8af0b8b.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-b679e022e8af0b8b.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p>使用 producer 发送完消息可以通过 2.5 中提到的服务器端消费者监听到消息。也可以使用接下来介绍的 java 消费者程序来消费消息</p>
 <p><strong>3.3 Consumer 消费者消费消息</strong></p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-39a37d677f75eccb.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-39a37d677f75eccb.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public static void main(String[] args){
     Properties props = new Properties();
     props.put("bootstrap.servers", "192.168.12.65:9092");
@@ -513,7 +572,7 @@
     }
 }</string,></string,></topicpartition></topicpartition></string,string></string,></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-9083c8cd0db98f77.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-9083c8cd0db98f77.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p>这里我们使用 Consume API 来创建了一个普通的 java 消费者程序来监听名为 “topic-test” 的 Topic，每当有生产者向 kafka 服务器发送消息，我们的消费者就能收到发送的消息。</p>
 <h2 id="4-使用spring-kafka"><a href="#4-使用spring-kafka" class="headerlink" title="4.       使用spring-kafka"></a>4.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 使用 spring-kafka</h2><p>Spring-kafka 是正处于孵化阶段的一个 spring 子项目，能够使用 spring 的特性来让我们更方便的使用 kafka</p>
 <p><strong>4.1&nbsp;&nbsp; 基本配置信息</strong></p>
@@ -521,7 +580,7 @@
 <ol>
 <li>引入 pom 文件</li>
 </ol>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-64e676f3eddd38f3.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-64e676f3eddd38f3.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;"><!--kafka start-->
 <dependency>
     <groupid>org.apache.kafka</groupid>
@@ -539,7 +598,7 @@
     <version>1.3.0.RELEASE</version>
 </dependency></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-3fe1dc17205ebd9a.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-3fe1dc17205ebd9a.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <ol>
 <li>创建配置类</li>
 </ol>
@@ -553,7 +612,7 @@
 <li>配置 Topic</li>
 </ol>
 <p>在 kafkaConfig 类中添加配置</p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-603f22499deb4f87.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-603f22499deb4f87.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">@Configuration
 @EnableKafka public class KafkaConfig { //topic config Topic的配置开始
  @Bean public KafkaAdmin admin() {
@@ -565,12 +624,12 @@
     } //topic的配置结束
  }</string,></string,></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-cba97701860c6ab5.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-cba97701860c6ab5.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <ol>
 <li>配置生产者 Factory 及 Template</li>
 </ol>
 <p>在上面的配置文件中追加</p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-d33ca8712b521874.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-d33ca8712b521874.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">//producer config start
  @Bean public ProducerFactory<integer, string=""> producerFactory() { return new DefaultKafkaProducerFactory<integer,string>(producerConfigs());
     }
@@ -588,10 +647,10 @@
     @Bean public KafkaTemplate<integer, string=""> kafkaTemplate() { return new KafkaTemplate<integer, string="">(producerFactory());
     } //producer config end</integer,></integer,></string,object></string,></string,></integer,string></integer,></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-0e9da68de3327f1f.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-0e9da68de3327f1f.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p>5. 配置 ConsumerFactory</p>
 <p>在上面的配置文件中追加</p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-60fc6f38c0a66432.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-60fc6f38c0a66432.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">//consumer config start
  @Bean public ConcurrentKafkaListenerContainerFactory<integer,string> kafkaListenerContainerFactory(){
         ConcurrentKafkaListenerContainerFactory<integer, string=""> factory = new ConcurrentKafkaListenerContainerFactory<integer, string="">();
@@ -611,9 +670,9 @@
         props.put("value.deserializer", "org.apache.kafka.common.serialization.StringDeserializer"); return props;
     } //consumer config end</string,></string,></string,object></integer,></integer,string></integer,></integer,></integer,string></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-2b191c39b7242ed4.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-2b191c39b7242ed4.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p><strong>4.2&nbsp; 创建消息生产者</strong></p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-3166a5fb6b0b8d2c.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-3166a5fb6b0b8d2c.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">//使用spring-kafka的template发送一条消息 发送多条消息只需要循环多次即可
 public static void main(String[] args) throws ExecutionException, InterruptedException {
     AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext(KafkaConfig.class);
@@ -628,10 +687,10 @@ public static void main(String[] args) throws ExecutionException, InterruptedExc
         });
 }</integer,></sendresult<integer,></sendresult<integer,></integer,></integer,></pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-5192b20868fe1c35.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-5192b20868fe1c35.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p><strong>4.3&nbsp;&nbsp;&nbsp; 创建消息消费者</strong></p>
 <p>我们首先创建一个一个用于消息监听的类，当名为 ”topic-test” 的 topic 接收到消息之后，我们的这个 listen 方法就会调用。</p>
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-540f9545d687731c.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-540f9545d687731c.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">public class SimpleConsumerListener { private final static Logger logger = LoggerFactory.getLogger(SimpleConsumerListener.class); private final CountDownLatch latch1 = new CountDownLatch(1);
 
     @KafkaListener(id = "foo", topics = "topic-test") public void listen(byte[] records) { //do something here
@@ -639,7 +698,7 @@ public static void main(String[] args) throws ExecutionException, InterruptedExc
     }
 }</pre>
 
-<p><a href="javascript:void(0);" title="复制代码"><img src="http://upload-images.jianshu.io/upload_images/292448-843ac4cd7745182a.gif?imageMogr2/auto-orient/strip" alt="复制代码" loading="lazy"></a> </p>
+<p><a href="javascript:void(0);" title="复制代码"><img src="/2019/04/19/Kafka/Kafka%E7%AE%80%E5%8D%95%E5%85%A5%E9%97%A8/292448-843ac4cd7745182a.webp" srcset="/img/loading.gif" lazyload alt="复制代码" loading="lazy"></a> </p>
 <p>&nbsp;我们同时也需要将这个类作为一个 Bean 配置到 KafkaConfig 中</p>
 <p>在配置文件中追加</p>
 <pre style="margin: 0px; padding: 0px; white-space: pre-wrap; overflow-wrap: break-word; font-family: &quot;Courier New&quot; !important; font-size: 12px !important;">@Bean public SimpleConsumerListener simpleConsumerListener(){ return new SimpleConsumerListener();
@@ -648,109 +707,440 @@ public static void main(String[] args) throws ExecutionException, InterruptedExc
 <p>默认 spring-kafka 会为每一个监听方法创建一个线程来向 kafka 服务器拉取消息</p>
 <p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/hei12138/p/7805475.html">https://www.cnblogs.com/hei12138/p/7805475.html</a></p>
 
-    </div>
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
 
+<span class="category-chains">
+  
+  
     
-    
-    
-
-    <footer class="post-footer">
-
+      <span class="category-chain">
         
+  <a href="/categories/Kafka/" class="category-chain-item">Kafka</a>
+  
+  
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2019/04/19/JVM/JVM%E7%B3%BB%E5%88%97(%E4%B8%80)-java%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6/" rel="prev" title="JVM 系列 (一)-java 类的加载机制">
-                  <i class="fa fa-angle-left"></i> JVM 系列 (一)-java 类的加载机制
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2019/04/19/Kafka/Kafka%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/" rel="next" title="Kafka 安装与使用">
-                  Kafka 安装与使用 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
-</div>
-
-
-
-
-
-
-    <div class="comments gitalk-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Zong</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="站点总字数">139k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">7:42</span>
-  </span>
-</div>
-<div class="busuanzi-count">
-    <span class="post-meta-item" id="busuanzi_container_site_uv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
       </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
-  </div>
+    
+  
+</span>
 
     </div>
-  </footer>
+  
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2019/04/19/JVM/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3Java%E8%99%9A%E6%8B%9F%E6%9C%BA/" title="深入理解 Java 虚拟机">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">深入理解 Java 虚拟机</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2019/04/19/Kafka/Kafka%E5%AE%89%E8%A3%85%E4%B8%8E%E4%BD%BF%E7%94%A8/" title="Kafka 安装与使用">
+                        <span class="hidden-mobile">Kafka 安装与使用</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"73066bdec38692537c94","clientSecret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","repo":"zkzong.github.io","owner":"zkzong","admin":["zkzong"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":true,"createIssueManually":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"},
+          {
+            id: '4a7a9b09a6cb0e4e18618ec08c4c482b'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
   </div>
-  <div class="back-to-top" role="button" aria-label="返回顶部">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.css" integrity="sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U=" crossorigin="anonymous">
+    
 
-<script class="next-config" data-name="gitalk" type="application/json">{"enable":true,"github_id":"zkzong","repo":"zkzong.github.io","client_id":"73066bdec38692537c94","client_secret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","admin_user":"zkzong","distraction_free_mode":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","language":null,"body":null,"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.min.js","integrity":"sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="},"path_md5":"7ded00dbc16a51bc58ff8b423d94394d"}</script>
-<script src="/js/third-party/comments/gitalk.js" defer></script>
+    
+  </main>
 
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
 </body>
 </html>

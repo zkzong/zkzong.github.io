@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
 <head>
   <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+    <link rel="canonical" href="https://zkzong.github.io/2019/07/11/JSON/全解史上最快的JOSN解析库 - alibaba Fastjson/"/>
+  
 
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"zkzong.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Zong">
+  <meta name="keywords" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
+  
     <meta name="description" content="JSON，全称：JavaScript Object Notation，作为一个常见的轻量级的数据交换格式，应该在一个程序员的开发生涯中是常接触的。简洁和清晰的层次结构使得 JSON 成为理想的数据交换语言。 易于阅读和编写，同时也易于机器解析和生成，并有效地提升网络传输效率。 Java 是面向对象…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="全解史上最快的 JOSN 解析库 - alibaba Fastjson">
@@ -28,315 +28,381 @@
 <meta property="og:site_name" content="Zong&#39;s Blog">
 <meta property="og:description" content="JSON，全称：JavaScript Object Notation，作为一个常见的轻量级的数据交换格式，应该在一个程序员的开发生涯中是常接触的。简洁和清晰的层次结构使得 JSON 成为理想的数据交换语言。 易于阅读和编写，同时也易于机器解析和生成，并有效地提升网络传输效率。 Java 是面向对象…">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-48ce594b6d973a5d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
-<meta property="og:image" content="https://upload-images.jianshu.io/upload_images/292448-c9bda211783e828c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
+<meta property="og:image" content="https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/292448-48ce594b6d973a5d.webp">
+<meta property="og:image" content="https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/292448-c9bda211783e828c.webp">
 <meta property="article:published_time" content="2019-07-10T16:00:00.000Z">
-<meta property="article:modified_time" content="2022-02-19T14:21:30.817Z">
+<meta property="article:modified_time" content="2026-12-19T05:04:09.120Z">
 <meta property="article:author" content="Zong">
 <meta property="article:tag" content="Java, JVM, Kafka, 集合框架, 设计模式, 后端开发, 技术博客">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://upload-images.jianshu.io/upload_images/292448-48ce594b6d973a5d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/292448-48ce594b6d973a5d.webp">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>全解史上最快的 JOSN 解析库 - alibaba Fastjson - Zong&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
 
-<link rel="canonical" href="https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/">
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/","path":"2019/07/11/JSON/全解史上最快的JOSN解析库 - alibaba Fastjson/","title":"全解史上最快的 JOSN 解析库 - alibaba Fastjson"}</script>
 
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>全解史上最快的 JOSN 解析库 - alibaba Fastjson | Zong's Blog</title>
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
 
 
 
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zkzong.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
 
-
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
 
 
   
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
-<script src="/js/third-party/search/local-search.js" defer></script>
-
-
-
-
-  <script src="/js/third-party/fancybox.js" defer></script>
-
-
-
-  
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-<link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Zong's Blog" type="application/atom+xml">
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
 
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
-      <i class="fa fa-search fa-fw fa-lg"></i>
-  </div>
+<body>
+  
 
-  <div class="site-meta">
+  <header>
+    
 
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">Zong's Blog</p>
-      <i class="logo-line"></i>
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zong&#39;s Blog</strong>
     </a>
-      <p class="site-subtitle" itemprop="description">技术博客</p>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
   </div>
-
-  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
-      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
 </nav>
 
-
-
-  
-  <template id="search-popup-template"><div class="search-pop-overlay">
-    <div class="popup search-popup">
-      <div class="search-header">
-        <span class="search-icon">
-          <i class="fa fa-search"></i>
-        </span>
-        <div class="search-input-container">
-          <input autocomplete="off" autocapitalize="off" maxlength="80"
-                placeholder="搜索..." spellcheck="false"
-                type="search" class="search-input">
-        </div>
-        <span class="popup-btn-close" role="button">
-          <i class="fa fa-times-circle"></i>
-        </span>
-      </div>
-      <div class="search-result-container">
-        <div class="search-result-icon">
-          <i class="fa fa-spinner fa-pulse fa-5x"></i>
-        </div>
-      </div>
-    </div>
-  </div></template>
-
-</header>
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
         
-  
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%BB%80%E4%B9%88%E6%98%AF-Fastjson"><span class="nav-number">1.</span> <span class="nav-text">1. 什么是 Fastjson?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-Fastjson-%E7%9A%84%E4%BC%98%E7%82%B9"><span class="nav-number">2.</span> <span class="nav-text">2. Fastjson 的优点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%80%8E%E4%B9%88%E8%8E%B7%E5%BE%97-Fastjson"><span class="nav-number">3.</span> <span class="nav-text">3. 怎么获得 Fastjson</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-Fastjson-%E4%B8%BB%E8%A6%81%E7%9A%84API"><span class="nav-number">4.</span> <span class="nav-text">4. Fastjson 主要的 API</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-Fastjson-%E7%9A%84%E6%80%A7%E8%83%BD"><span class="nav-number">5.</span> <span class="nav-text">5. Fastjson 的性能</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-Fastjson-%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B"><span class="nav-number">6.</span> <span class="nav-text">6. Fastjson 使用示例</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-%E5%B0%86%E5%AF%B9%E8%B1%A1%E4%B8%AD%E7%9A%84%E7%A9%BA%E5%80%BC%E8%BE%93%E5%87%BA"><span class="nav-number">7.</span> <span class="nav-text">7. 将对象中的空值输出</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#8-Fastjson-%E5%A4%84%E7%90%86%E6%97%A5%E6%9C%9F"><span class="nav-number">8.</span> <span class="nav-text">8. Fastjson 处理日期</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#9-Fastjson-%E5%AE%9A%E5%88%B6%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">9.</span> <span class="nav-text">9. Fastjson 定制序列化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#9-1-%E7%AE%80%E4%BB%8B"><span class="nav-number">9.1.</span> <span class="nav-text">9.1 简介</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-2-%E4%BD%BF%E7%94%A8-JSONField%E9%85%8D%E7%BD%AE"><span class="nav-number">9.2.</span> <span class="nav-text">9.2 使用 @JSONField 配置</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1%E3%80%81JSONField-%E6%B3%A8%E8%A7%A3%E4%BB%8B%E7%BB%8D"><span class="nav-number">9.2.1.</span> <span class="nav-text">1、JSONField 注解介绍</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2%E3%80%81JSONField%E9%85%8D%E7%BD%AE%E6%96%B9%E5%BC%8F"><span class="nav-number">9.2.2.</span> <span class="nav-text">2、JSONField 配置方式</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3%E3%80%81%E4%BD%BF%E7%94%A8format%E9%85%8D%E7%BD%AE%E6%97%A5%E6%9C%9F%E6%A0%BC%E5%BC%8F%E5%8C%96"><span class="nav-number">9.2.3.</span> <span class="nav-text">3、使用 format 配置日期格式化</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4%E3%80%81%E4%BD%BF%E7%94%A8serialize-deserialize%E6%8C%87%E5%AE%9A%E5%AD%97%E6%AE%B5%E4%B8%8D%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">9.2.4.</span> <span class="nav-text">4、使用 serialize&#x2F;deserialize 指定字段不序列化</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#5%E3%80%81%E4%BD%BF%E7%94%A8ordinal%E6%8C%87%E5%AE%9A%E5%AD%97%E6%AE%B5%E7%9A%84%E9%A1%BA%E5%BA%8F"><span class="nav-number">9.2.5.</span> <span class="nav-text">5、使用 ordinal 指定字段的顺序</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#6%E3%80%81%E4%BD%BF%E7%94%A8serializeUsing%E5%88%B6%E5%AE%9A%E5%B1%9E%E6%80%A7%E7%9A%84%E5%BA%8F%E5%88%97%E5%8C%96%E7%B1%BB"><span class="nav-number">9.2.6.</span> <span class="nav-text">6、使用 serializeUsing 制定属性的序列化类</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-3-%E4%BD%BF%E7%94%A8-JSONType%E9%85%8D%E7%BD%AE"><span class="nav-number">9.3.</span> <span class="nav-text">9.3 使用 @JSONType 配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-4%E9%80%9A%E8%BF%87SerializeFilter%E5%AE%9A%E5%88%B6%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">9.4.</span> <span class="nav-text">9.4 通过 SerializeFilter 定制序列化</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1%E3%80%81%E7%AE%80%E4%BB%8B"><span class="nav-number">9.4.1.</span> <span class="nav-text">1、简介</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2%E3%80%81PropertyFilter-%E6%A0%B9%E6%8D%AEPropertyName%E5%92%8CPropertyValue%E6%9D%A5%E5%88%A4%E6%96%AD%E6%98%AF%E5%90%A6%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">9.4.2.</span> <span class="nav-text">2、PropertyFilter 根据 PropertyName 和 PropertyValue 来判断是否序列化</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3%E3%80%81PropertyPreFilter-%E6%A0%B9%E6%8D%AEPropertyName%E5%88%A4%E6%96%AD%E6%98%AF%E5%90%A6%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">9.4.3.</span> <span class="nav-text">3、PropertyPreFilter 根据 PropertyName 判断是否序列化</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#4%E3%80%81NameFilter-%E5%BA%8F%E5%88%97%E5%8C%96%E6%97%B6%E4%BF%AE%E6%94%B9Key"><span class="nav-number">9.4.4.</span> <span class="nav-text">4、NameFilter 序列化时修改 Key</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#5%E3%80%81ValueFilter-%E5%BA%8F%E5%88%97%E5%8C%96%E6%97%B6%E4%BF%AE%E6%94%B9Value"><span class="nav-number">9.4.5.</span> <span class="nav-text">5、ValueFilter 序列化时修改 Value</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#6%E3%80%81BeforeFilter-%E5%BA%8F%E5%88%97%E5%8C%96%E6%97%B6%E5%9C%A8%E6%9C%80%E5%89%8D%E6%B7%BB%E5%8A%A0%E5%86%85%E5%AE%B9"><span class="nav-number">9.4.6.</span> <span class="nav-text">6、BeforeFilter 序列化时在最前添加内容</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#7%E3%80%81AfterFilter-%E5%BA%8F%E5%88%97%E5%8C%96%E6%97%B6%E5%9C%A8%E6%9C%80%E5%90%8E%E6%B7%BB%E5%8A%A0%E5%86%85%E5%AE%B9"><span class="nav-number">9.4.7.</span> <span class="nav-text">7、AfterFilter 序列化时在最后添加内容</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-5-%E9%80%9A%E8%BF%87ParseProcess%E5%AE%9A%E5%88%B6%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96"><span class="nav-number">9.5.</span> <span class="nav-text">9.5 通过 ParseProcess 定制反序列化</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1%E3%80%81%E7%AE%80%E4%BB%8B-1"><span class="nav-number">9.5.1.</span> <span class="nav-text">1、简介</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2%E3%80%81%E4%BD%BF%E7%94%A8ExtraProcessor-%E5%A4%84%E7%90%86%E5%A4%9A%E4%BD%99%E5%AD%97%E6%AE%B5"><span class="nav-number">9.5.2.</span> <span class="nav-text">2、使用 ExtraProcessor 处理多余字段</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#3%E3%80%81%E4%BD%BF%E7%94%A8ExtraTypeProvider-%E4%B8%BA%E5%A4%9A%E4%BD%99%E7%9A%84%E5%AD%97%E6%AE%B5%E6%8F%90%E4%BE%9B%E7%B1%BB%E5%9E%8B"><span class="nav-number">9.5.3.</span> <span class="nav-text">3、使用 ExtraTypeProvider 为多余的字段提供类型</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-%E5%9C%A8-Spring-MVC-%E4%B8%AD%E9%9B%86%E6%88%90-Fastjson"><span class="nav-number">10.</span> <span class="nav-text">10. 在 Spring MVC 中集成 Fastjson</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#11-%E5%9C%A8-Spring-Data-Redis-%E4%B8%AD%E9%9B%86%E6%88%90-Fastjson"><span class="nav-number">11.</span> <span class="nav-text">11. 在 Spring Data Redis 中集成 Fastjson</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">Zong</p>
-  <div class="site-description" itemprop="description">Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">168</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://github.com/zkzong" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;zkzong" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="/atom.xml" title="RSS → &#x2F;atom.xml" rel="noopener me"><i class="fa fa-rss fa-fw"></i>RSS</a>
-      </span>
-  </div>
-
-        </div>
-      </div>
-    </div>
-
-    
-        <div class="sidebar-inner sidebar-post-related">
-          <div class="animated">
-              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
-    相关文章
-  </div>
-  <ul class="popular-posts">
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/05/14/MyBatis/PageHelper/" rel="bookmark">
-        <time class="popular-posts-time">2019-05-14</time>
-        <br>
-      PageHelper
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/21/MongoDB/%E5%88%A0%E9%99%A4%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84_class%E5%88%97/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-21</time>
-        <br>
-      删除集合中的_class 列
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/19/Redis/Redis%E5%93%A8%E5%85%B5%E6%A8%A1%E5%BC%8F%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-19</time>
-        <br>
-      Redis 哨兵模式安装与配置
-      </a>
-    </li>
-    <li class="popular-posts-item">
-      <a class="popular-posts-link" href="/2019/04/18/Spring%20Boot/%E5%A6%82%E4%BD%95%E6%8A%8ASpring%20Boot%E9%A1%B9%E7%9B%AE%E7%9A%84war%E5%8C%85%E9%83%A8%E7%BD%B2%E5%88%B0tomcat/" rel="bookmark">
-        <time class="popular-posts-time">2019-04-18</time>
-        <br>
-      如何把 Spring Boot 项目的 war 包部署到 tomcat
-      </a>
-    </li>
-  </ul>
-
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
           </div>
-        </div>
-  </aside>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
 
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="全解史上最快的 JOSN 解析库 - alibaba Fastjson"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2019-07-11 00:00" pubdate>
+          2019-07-11
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          17k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          56 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
 
     </div>
 
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://zkzong.github.io/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Zong">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Zong's Blog">
-      <meta itemprop="description" content="Zong 的技术博客，分享 Java、JVM 调优、Kafka、集合框架、设计模式等后端技术的学习笔记与总结。">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="全解史上最快的 JOSN 解析库 - alibaba Fastjson | Zong's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          全解史上最快的 JOSN 解析库 - alibaba Fastjson
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2019-07-11 00:00:00" itemprop="dateCreated datePublished" datetime="2019-07-11T00:00:00+08:00">2019-07-11</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2022-02-19 22:21:30" itemprop="dateModified" datetime="2022-02-19T22:21:30+08:00">2022-02-19</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/JSON/" itemprop="url" rel="index"><span itemprop="name">JSON</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
-      <span class="post-meta-item-icon">
-        <i class="far fa-eye"></i>
-      </span>
-      <span class="post-meta-item-text">阅读次数：</span>
-      <span id="busuanzi_value_page_pv"></span>
-    </span>
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>2.5k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>8 分钟</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody"><p>JSON，全称：JavaScript Object Notation，作为一个常见的轻量级的数据交换格式，应该在一个程序员的开发生涯中是常接触的。简洁和清晰的层次结构使得 JSON 成为理想的数据交换语言。 易于阅读和编写，同时也易于机器解析和生成，并有效地提升网络传输效率。</p>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">全解史上最快的 JOSN 解析库 - alibaba Fastjson</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>JSON，全称：JavaScript Object Notation，作为一个常见的轻量级的数据交换格式，应该在一个程序员的开发生涯中是常接触的。简洁和清晰的层次结构使得 JSON 成为理想的数据交换语言。 易于阅读和编写，同时也易于机器解析和生成，并有效地提升网络传输效率。</p>
 <p>Java 是面向对象的语言，所以我们更多的在项目中是以对象的形式处理业务的，但是在传输的时候我们却要将对象转换为 JSON 格式便于传输，而且 JSON 格式一般能解析为大多数的对象格式，而不在乎编程语言。</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-48ce594b6d973a5d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="阿里巴巴Logo" loading="lazy"></p>
+<p><img src="/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/292448-48ce594b6d973a5d.webp" srcset="/img/loading.gif" lazyload alt="阿里巴巴Logo" loading="lazy"></p>
 <p>现在主流的对象与 JSON 互转的工具很多，我们主要介绍今天的主角，阿里巴巴的开源库 - Fastjson。Fastjson 是一个 Java 库，可用于将 Java 对象转换为其 JSON 表示。它还可用于将 JSON 字符串转换为等效的 Java 对象。Fastjson 可以处理任意 Java 对象，包括您没有源代码的预先存在的对象。</p>
-<p><img src="https://upload-images.jianshu.io/upload_images/292448-c9bda211783e828c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="fastjson" loading="lazy"></p>
+<p><img src="/2019/07/11/JSON/%E5%85%A8%E8%A7%A3%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BF%AB%E7%9A%84JOSN%E8%A7%A3%E6%9E%90%E5%BA%93%20-%20alibaba%20Fastjson/292448-c9bda211783e828c.webp" srcset="/img/loading.gif" lazyload alt="fastjson" loading="lazy"></p>
 <h2 id="1-什么是-Fastjson"><a href="#1-什么是-Fastjson" class="headerlink" title="1. 什么是 Fastjson?"></a>1. 什么是 Fastjson?</h2><p>阿里官方给的定义是， fastjson 是阿里巴巴的开源 JSON 解析库，它可以解析 JSON 格式的字符串，支持将 Java Bean 序列化为 JSON 字符串，也可以从 JSON 字符串反序列化到 JavaBean。</p>
 <h2 id="2-Fastjson-的优点"><a href="#2-Fastjson-的优点" class="headerlink" title="2. Fastjson 的优点"></a>2. Fastjson 的优点</h2><ul>
 <li><strong>速度快</strong><br>fastjson 相对其他 JSON 库的特点是快，从 2011 年 fastjson 发布 1.1.x 版本之后，其性能从未被其他 Java 实现的 JSON 库超越。</li>
@@ -352,44 +418,44 @@
 <li>在 maven 项目的 pom 文件中直接配置 fastjson 依赖</li>
 </ul>
 <p>fastjson 最新版本都会发布到 maven 中央仓库，你可以直接依赖。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">     &lt;groupId&gt;com.alibaba&lt;/groupId&gt;</span><br><span class="line">     &lt;artifactId&gt;fastjson&lt;/artifactId&gt;</span><br><span class="line">     &lt;version&gt;x.x.x&lt;/version&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>     <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>com.alibaba<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>     <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>fastjson<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>     <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>x.x.x<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p>其中 x.x.x 是版本号，根据需要使用特定版本，建议使用最新版本。</p>
 <h2 id="4-Fastjson-主要的API"><a href="#4-Fastjson-主要的API" class="headerlink" title="4. Fastjson 主要的API"></a>4. Fastjson 主要的 API</h2><p>Fastjson 入口类是 com.alibaba.fastjson.JSON，主要的 API 是 JSON.toJSONString 和 parseObject。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">package com.alibaba.fastjson;</span><br><span class="line">public abstract class JSON {</span><br><span class="line">      // Java对象转换为JSON字符串</span><br><span class="line">      public static final String toJSONString(Object object);</span><br><span class="line">      //JSON字符串转换为Java对象</span><br><span class="line">      public static final &lt;T&gt; T parseObject(String text, Class&lt;T&gt; clazz, Feature... features);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight processing"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs processing"><span class="hljs-keyword">package</span> com.<span class="hljs-property">alibaba</span>.<span class="hljs-property">fastjson</span>;<br><span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">JSON</span> {<br>      <span class="hljs-comment">// Java对象转换为JSON字符串</span><br>      <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-built_in">String</span> <span class="hljs-title function_">toJSONString</span>(<span class="hljs-built_in">Object</span> object);<br>      <span class="hljs-comment">//JSON字符串转换为Java对象</span><br>      <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> &lt;T&gt; T <span class="hljs-title function_">parseObject</span>(<span class="hljs-built_in">String</span> <span class="hljs-built_in">text</span>, Class&lt;T&gt; clazz, Feature... features);<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>序列化：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">String jsonString = JSON.toJSONString(obj);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight abnf"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs abnf">String jsonString <span class="hljs-operator">=</span> JSON.toJSONString(obj)<span class="hljs-comment">;</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p>反序列化：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">VO vo = JSON.parseObject("...", VO.class);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight arduino"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs arduino">VO vo = JSON.<span class="hljs-built_in">parseObject</span>(<span class="hljs-string">"..."</span>, VO.<span class="hljs-keyword">class</span>);<br></code></pre></td></tr></tbody></table></figure>
 
 <p>泛型反序列化：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import com.alibaba.fastjson.TypeReference;</span><br><span class="line"></span><br><span class="line">List&lt;VO&gt; list = JSON.parseObject("...", new TypeReference&lt;List&lt;VO&gt;&gt;() {});</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-keyword">import</span> com.alibaba.fastjson.<span class="hljs-title class_">TypeReference</span>;<br><br><span class="hljs-title class_">List</span>&lt;VO&gt; list = JSON.<span class="hljs-title function_">parseObject</span>(<span class="hljs-string">"..."</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">TypeReference</span>&lt;<span class="hljs-title class_">List</span>&lt;VO&gt;&gt;() {});<br></code></pre></td></tr></tbody></table></figure>
 
 <h2 id="5-Fastjson-的性能"><a href="#5-Fastjson-的性能" class="headerlink" title="5. Fastjson 的性能"></a>5. Fastjson 的性能</h2><p>fastjson 是目前 java 语言中最快的 json 库，比自称最快的 jackson 速度还要快，第三方独立测试结果看这里：<a target="_blank" rel="noopener" href="https://github.com/eishay/jvm-serializers/wiki">https://github.com/eishay/jvm-serializers/wiki</a>。</p>
 <p>自行做性能测试时，需关闭循环引用检测的功能。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">JSON.toJSONString(obj, SerializerFeature.DisableCircularReferenceDetect)</span><br><span class="line">VO vo = JSON.parseObject("...", VO.class, Feature.DisableCircularReferenceDetect)</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dart">JSON.<span class="hljs-title function_">toJSONString</span>(obj, <span class="hljs-title class_">SerializerFeature</span>.<span class="hljs-title class_">DisableCircularReferenceDetect</span>)<br>VO vo = JSON.<span class="hljs-title function_">parseObject</span>(<span class="hljs-string">"..."</span>, VO.<span class="hljs-keyword">class</span>, <span class="hljs-title class_">Feature</span>.<span class="hljs-title class_">DisableCircularReferenceDetect</span>)<br></code></pre></td></tr></tbody></table></figure>
 
 <p>另外，Fastjson 比 Gson 快大约 6 倍，测试结果可以看这里：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">Checking correctness…</span><br><span class="line">[done]</span><br><span class="line">Pre-warmup… java-built-in hessian kryo protostuff-runtime avro-generic msgpack json/jackson/databind json/jackson/databind-strings json/jackson/db-afterburner json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner smile/protostuff-runtime bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto</span><br><span class="line">[done]</span><br><span class="line">pre. create ser deser shal +deep total size +dfl</span><br><span class="line">java-built-in 63 5523 27765 28084 28162 33686 889 514</span><br><span class="line">hessian 64 3776 6459 6505 6690 10466 501 313</span><br><span class="line">kryo 63 809 962 937 1001 1810 214 133</span><br><span class="line">protostuff-runtime 62 671 903 920 957 1627 241 151</span><br><span class="line">avro-generic 436 1234 1122 1416 1760 2994 221 133</span><br><span class="line">msgpack 61 789 1369 1385 1449 2238 233 146</span><br><span class="line">json/jackson/databind 60 1772 3089 3113 3246 5018 485 261</span><br><span class="line">json/jackson/databind-strings 64 2346 3739 3791 3921 6267 485 261</span><br><span class="line">json/jackson/db-afterburner 64 1482 2220 2233 2323 3805 485 261</span><br><span class="line">json/google-gson/databind 64 7076 4894 4962 5000 12076 486 259</span><br><span class="line">json/svenson-databind 64 5422 12387 12569 12468 17890 495 266</span><br><span class="line">json/flexjson/databind 62 20923 26853 26873 27272 48195 503 273</span><br><span class="line">json/fastjson/databind 63 1250 1208 1206 1247 2497 486 262</span><br><span class="line">smile/jackson/databind 60 1697 2117 2290 2298 3996 338 241</span><br><span class="line">smile/jackson/db-afterburner 60 1300 1614 1648 1703 3003 352 252</span><br><span class="line">smile/protostuff-runtime 61 1275 1612 1638 1685 2961 335 235</span><br><span class="line">bson/jackson/databind 63 5151 6729 6977 6918 12069 506 286</span><br><span class="line">xml/xstreamc 62 6358 13208 13319 13516 19874 487 244</span><br><span class="line">xml/jackson/databind-aalto 62 2955 5332 5465 5584 8539 683 286</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight apache"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">Checking</span> correctness…<span class="hljs-meta"></span><br><span class="hljs-meta">[done]</span><br><span class="hljs-attribute">Pre</span>-warmup… java-built-in hessian kryo protostuff-runtime avro-generic msgpack json/jackson/databind json/jackson/databind-strings json/jackson/db-afterburner json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner smile/protostuff-runtime bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto<span class="hljs-meta"></span><br><span class="hljs-meta">[done]</span><br><span class="hljs-attribute">pre</span>. create ser deser shal +deep total size +dfl<br><span class="hljs-attribute">java</span>-built-in <span class="hljs-number">63</span> <span class="hljs-number">5523</span> <span class="hljs-number">27765</span> <span class="hljs-number">28084</span> <span class="hljs-number">28162</span> <span class="hljs-number">33686</span> <span class="hljs-number">889</span> <span class="hljs-number">514</span><br><span class="hljs-attribute">hessian</span> <span class="hljs-number">64</span> <span class="hljs-number">3776</span> <span class="hljs-number">6459</span> <span class="hljs-number">6505</span> <span class="hljs-number">6690</span> <span class="hljs-number">10466</span> <span class="hljs-number">501</span> <span class="hljs-number">313</span><br><span class="hljs-attribute">kryo</span> <span class="hljs-number">63</span> <span class="hljs-number">809</span> <span class="hljs-number">962</span> <span class="hljs-number">937</span> <span class="hljs-number">1001</span> <span class="hljs-number">1810</span> <span class="hljs-number">214</span> <span class="hljs-number">133</span><br><span class="hljs-attribute">protostuff</span>-runtime <span class="hljs-number">62</span> <span class="hljs-number">671</span> <span class="hljs-number">903</span> <span class="hljs-number">920</span> <span class="hljs-number">957</span> <span class="hljs-number">1627</span> <span class="hljs-number">241</span> <span class="hljs-number">151</span><br><span class="hljs-attribute">avro</span>-generic <span class="hljs-number">436</span> <span class="hljs-number">1234</span> <span class="hljs-number">1122</span> <span class="hljs-number">1416</span> <span class="hljs-number">1760</span> <span class="hljs-number">2994</span> <span class="hljs-number">221</span> <span class="hljs-number">133</span><br><span class="hljs-attribute">msgpack</span> <span class="hljs-number">61</span> <span class="hljs-number">789</span> <span class="hljs-number">1369</span> <span class="hljs-number">1385</span> <span class="hljs-number">1449</span> <span class="hljs-number">2238</span> <span class="hljs-number">233</span> <span class="hljs-number">146</span><br><span class="hljs-attribute">json</span>/jackson/databind <span class="hljs-number">60</span> <span class="hljs-number">1772</span> <span class="hljs-number">3089</span> <span class="hljs-number">3113</span> <span class="hljs-number">3246</span> <span class="hljs-number">5018</span> <span class="hljs-number">485</span> <span class="hljs-number">261</span><br><span class="hljs-attribute">json</span>/jackson/databind-strings <span class="hljs-number">64</span> <span class="hljs-number">2346</span> <span class="hljs-number">3739</span> <span class="hljs-number">3791</span> <span class="hljs-number">3921</span> <span class="hljs-number">6267</span> <span class="hljs-number">485</span> <span class="hljs-number">261</span><br><span class="hljs-attribute">json</span>/jackson/db-afterburner <span class="hljs-number">64</span> <span class="hljs-number">1482</span> <span class="hljs-number">2220</span> <span class="hljs-number">2233</span> <span class="hljs-number">2323</span> <span class="hljs-number">3805</span> <span class="hljs-number">485</span> <span class="hljs-number">261</span><br><span class="hljs-attribute">json</span>/google-gson/databind <span class="hljs-number">64</span> <span class="hljs-number">7076</span> <span class="hljs-number">4894</span> <span class="hljs-number">4962</span> <span class="hljs-number">5000</span> <span class="hljs-number">12076</span> <span class="hljs-number">486</span> <span class="hljs-number">259</span><br><span class="hljs-attribute">json</span>/svenson-databind <span class="hljs-number">64</span> <span class="hljs-number">5422</span> <span class="hljs-number">12387</span> <span class="hljs-number">12569</span> <span class="hljs-number">12468</span> <span class="hljs-number">17890</span> <span class="hljs-number">495</span> <span class="hljs-number">266</span><br><span class="hljs-attribute">json</span>/flexjson/databind <span class="hljs-number">62</span> <span class="hljs-number">20923</span> <span class="hljs-number">26853</span> <span class="hljs-number">26873</span> <span class="hljs-number">27272</span> <span class="hljs-number">48195</span> <span class="hljs-number">503</span> <span class="hljs-number">273</span><br><span class="hljs-attribute">json</span>/fastjson/databind <span class="hljs-number">63</span> <span class="hljs-number">1250</span> <span class="hljs-number">1208</span> <span class="hljs-number">1206</span> <span class="hljs-number">1247</span> <span class="hljs-number">2497</span> <span class="hljs-number">486</span> <span class="hljs-number">262</span><br><span class="hljs-attribute">smile</span>/jackson/databind <span class="hljs-number">60</span> <span class="hljs-number">1697</span> <span class="hljs-number">2117</span> <span class="hljs-number">2290</span> <span class="hljs-number">2298</span> <span class="hljs-number">3996</span> <span class="hljs-number">338</span> <span class="hljs-number">241</span><br><span class="hljs-attribute">smile</span>/jackson/db-afterburner <span class="hljs-number">60</span> <span class="hljs-number">1300</span> <span class="hljs-number">1614</span> <span class="hljs-number">1648</span> <span class="hljs-number">1703</span> <span class="hljs-number">3003</span> <span class="hljs-number">352</span> <span class="hljs-number">252</span><br><span class="hljs-attribute">smile</span>/protostuff-runtime <span class="hljs-number">61</span> <span class="hljs-number">1275</span> <span class="hljs-number">1612</span> <span class="hljs-number">1638</span> <span class="hljs-number">1685</span> <span class="hljs-number">2961</span> <span class="hljs-number">335</span> <span class="hljs-number">235</span><br><span class="hljs-attribute">bson</span>/jackson/databind <span class="hljs-number">63</span> <span class="hljs-number">5151</span> <span class="hljs-number">6729</span> <span class="hljs-number">6977</span> <span class="hljs-number">6918</span> <span class="hljs-number">12069</span> <span class="hljs-number">506</span> <span class="hljs-number">286</span><br><span class="hljs-attribute">xml</span>/xstreamc <span class="hljs-number">62</span> <span class="hljs-number">6358</span> <span class="hljs-number">13208</span> <span class="hljs-number">13319</span> <span class="hljs-number">13516</span> <span class="hljs-number">19874</span> <span class="hljs-number">487</span> <span class="hljs-number">244</span><br><span class="hljs-attribute">xml</span>/jackson/databind-aalto <span class="hljs-number">62</span> <span class="hljs-number">2955</span> <span class="hljs-number">5332</span> <span class="hljs-number">5465</span> <span class="hljs-number">5584</span> <span class="hljs-number">8539</span> <span class="hljs-number">683</span> <span class="hljs-number">286</span><br></code></pre></td></tr></tbody></table></figure>
 
 <h2 id="6-Fastjson-使用示例"><a href="#6-Fastjson-使用示例" class="headerlink" title="6. Fastjson 使用示例"></a>6. Fastjson 使用示例</h2><p>我们创建一个班级的对象，和一个学生对象如下：</p>
 <p>班级对象</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">public class Grade {</span><br><span class="line"></span><br><span class="line">    private Long id;</span><br><span class="line">    private String name;</span><br><span class="line">    private List&lt;Student&gt; users = new ArrayList&lt;Student&gt;();</span><br><span class="line"></span><br><span class="line">    // 省略 setter、getter</span><br><span class="line"></span><br><span class="line">    public void addStudent(Student student) {</span><br><span class="line">        users.add(student);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public String toString() {</span><br><span class="line">        return "Grade{" +</span><br><span class="line">                "id=" + id +</span><br><span class="line">                ", name='" + name + '\'' +</span><br><span class="line">                ", users=" + users +</span><br><span class="line">                '}';</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Grade</span> {<br><br>    <span class="hljs-keyword">private</span> <span class="hljs-title class_">Long</span> id;<br>    <span class="hljs-keyword">private</span> <span class="hljs-title class_">String</span> name;<br>    <span class="hljs-keyword">private</span> <span class="hljs-title class_">List</span>&lt;<span class="hljs-title class_">Student</span>&gt; users = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;<span class="hljs-title class_">Student</span>&gt;();<br><br>    <span class="hljs-comment">// 省略 setter、getter</span><br><br>    <span class="hljs-keyword">public</span> <span class="hljs-built_in">void</span> <span class="hljs-title function_">addStudent</span>(<span class="hljs-params"><span class="hljs-title class_">Student</span> student</span>) {<br>        users.<span class="hljs-title function_">add</span>(student);<br>    }<br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-title class_">String</span> <span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {<br>        <span class="hljs-keyword">return</span> <span class="hljs-string">"Grade{"</span> +<br>                <span class="hljs-string">"id="</span> + id +<br>                <span class="hljs-string">", name='"</span> + name + <span class="hljs-string">'\''</span> +<br>                <span class="hljs-string">", users="</span> + users +<br>                <span class="hljs-string">'}'</span>;<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>学生对象</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">public class Student {</span><br><span class="line"></span><br><span class="line">    private Long   id;</span><br><span class="line">    private String name;</span><br><span class="line"></span><br><span class="line">    // 省略 setter、getter</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public String toString() {</span><br><span class="line">        return "Student{" +</span><br><span class="line">                "id=" + id +</span><br><span class="line">                ", name='" + name + '\'' +</span><br><span class="line">                '}';</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Student</span> {<br><br>    <span class="hljs-keyword">private</span> <span class="hljs-title class_">Long</span>   id;<br>    <span class="hljs-keyword">private</span> <span class="hljs-title class_">String</span> name;<br><br>    <span class="hljs-comment">// 省略 setter、getter</span><br><br>    <span class="hljs-meta">@Override</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-title class_">String</span> <span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {<br>        <span class="hljs-keyword">return</span> <span class="hljs-string">"Student{"</span> +<br>                <span class="hljs-string">"id="</span> + id +<br>                <span class="hljs-string">", name='"</span> + name + <span class="hljs-string">'\''</span> +<br>                <span class="hljs-string">'}'</span>;<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>运行的 Main 函数</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">public class MainTest {</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) {</span><br><span class="line">        Grade group = new Grade();</span><br><span class="line">        group.setId(0L);</span><br><span class="line">        group.setName("admin");</span><br><span class="line"></span><br><span class="line">        Student student = new Student();</span><br><span class="line">        student.setId(2L);</span><br><span class="line">        student.setName("guest");</span><br><span class="line"></span><br><span class="line">        Student rootUser = new Student();</span><br><span class="line">        rootUser.setId(3L);</span><br><span class="line">        rootUser.setName("root");</span><br><span class="line"></span><br><span class="line">        group.addStudent(student);</span><br><span class="line">        group.addStudent(rootUser);</span><br><span class="line"></span><br><span class="line">        // 转换为 JSON</span><br><span class="line">        String jsonString = JSON.toJSONString(group);</span><br><span class="line">        System.out.println("JSON字符串：" + jsonString);</span><br><span class="line"></span><br><span class="line">        // 转换为 对象BEAN</span><br><span class="line">        Grade grade = JSON.parseObject(jsonString, Grade.class);</span><br><span class="line">        System.out.println("JavaBean对象：" + grade);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><code class="hljs dart">public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MainTest</span> </span>{<br><br>    public <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span>(<span class="hljs-title class_">String</span>[] args) {<br>        <span class="hljs-title class_">Grade</span> group = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Grade</span>();<br>        group.<span class="hljs-title function_">setId</span>(0L);<br>        group.<span class="hljs-title function_">setName</span>(<span class="hljs-string">"admin"</span>);<br><br>        <span class="hljs-title class_">Student</span> student = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Student</span>();<br>        student.<span class="hljs-title function_">setId</span>(2L);<br>        student.<span class="hljs-title function_">setName</span>(<span class="hljs-string">"guest"</span>);<br><br>        <span class="hljs-title class_">Student</span> rootUser = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Student</span>();<br>        rootUser.<span class="hljs-title function_">setId</span>(3L);<br>        rootUser.<span class="hljs-title function_">setName</span>(<span class="hljs-string">"root"</span>);<br><br>        group.<span class="hljs-title function_">addStudent</span>(student);<br>        group.<span class="hljs-title function_">addStudent</span>(rootUser);<br><br>        <span class="hljs-comment">// 转换为 JSON</span><br>        <span class="hljs-title class_">String</span> jsonString = JSON.<span class="hljs-title function_">toJSONString</span>(group);<br>        <span class="hljs-title class_">System</span>.out.<span class="hljs-title function_">println</span>(<span class="hljs-string">"JSON字符串："</span> + jsonString);<br><br>        <span class="hljs-comment">// 转换为 对象BEAN</span><br>        <span class="hljs-title class_">Grade</span> grade = JSON.<span class="hljs-title function_">parseObject</span>(jsonString, <span class="hljs-title class_">Grade</span>.<span class="hljs-keyword">class</span>);<br>        <span class="hljs-title class_">System</span>.out.<span class="hljs-title function_">println</span>(<span class="hljs-string">"JavaBean对象："</span> + grade);<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>最后的运行结果如下：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">JSON字符串：</span><br><span class="line">{"id":0,"name":"admin","users":[{"id":2,"name":"guest"},{"id":3,"name":"root"}]}</span><br><span class="line"></span><br><span class="line">JavaBean对象：</span><br><span class="line">Grade{id=0, name='admin', users=[Student{id=2, name='guest'}, Student{id=3, name='root'}]}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight routeros"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs routeros">JSON字符串：<br>{<span class="hljs-string">"id"</span>:0,<span class="hljs-string">"name"</span>:<span class="hljs-string">"admin"</span>,<span class="hljs-string">"users"</span>:[{<span class="hljs-string">"id"</span>:2,<span class="hljs-string">"name"</span>:<span class="hljs-string">"guest"</span>},{<span class="hljs-string">"id"</span>:3,<span class="hljs-string">"name"</span>:<span class="hljs-string">"root"</span>}]}<br><br>JavaBean对象：<br>Grade{<span class="hljs-attribute">id</span>=0, <span class="hljs-attribute">name</span>=<span class="hljs-string">'admin'</span>, users=[Student{<span class="hljs-attribute">id</span>=2, <span class="hljs-attribute">name</span>=<span class="hljs-string">'guest'</span>}, Student{<span class="hljs-attribute">id</span>=3, <span class="hljs-attribute">name</span>=<span class="hljs-string">'root'</span>}]}<br></code></pre></td></tr></tbody></table></figure>
 
 <h2 id="7-将对象中的空值输出"><a href="#7-将对象中的空值输出" class="headerlink" title="7. 将对象中的空值输出"></a>7. 将对象中的空值输出</h2><p>在 fastjson 中，缺省是不输出空值的。无论 Map 中的 null 和对象属性中的 null，序列化的时候都会被忽略不输出，这样会减少产生文本的大小。但如果需要输出空值怎么做呢？</p>
 <p>如果你需要输出空值，需要使用&nbsp;<code>SerializerFeature.WriteMapNullValue</code></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Model obj = ...;</span><br><span class="line">JSON.toJSONString(obj, SerializerFeature.WriteMapNullValue);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Model</span> obj = ...;<br>JSON.<span class="hljs-title function_">toJSONString</span>(obj, <span class="hljs-title class_">SerializerFeature</span>.<span class="hljs-title class_">WriteMapNullValue</span>);<br></code></pre></td></tr></tbody></table></figure>
 
 <p>几种空值特别处理方式：</p>
 <table>
@@ -417,16 +483,16 @@
 </tr>
 </tbody></table>
 <p>具体的示例参考如下，可以同时选择多个：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">class Model {</span><br><span class="line">      public List&lt;Objec&gt; items;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">Model obj = ....;</span><br><span class="line"></span><br><span class="line">String text = JSON.toJSONString(obj, SerializerFeature.WriteMapNullValue, SerializerFeature.WriteNullListAsEmpty);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Model</span> </span>{<br>      public <span class="hljs-title class_">List</span>&lt;<span class="hljs-title class_">Objec</span>&gt; items;<br>}<br><br><span class="hljs-title class_">Model</span> obj = ....;<br><br><span class="hljs-title class_">String</span> text = JSON.<span class="hljs-title function_">toJSONString</span>(obj, <span class="hljs-title class_">SerializerFeature</span>.<span class="hljs-title class_">WriteMapNullValue</span>, <span class="hljs-title class_">SerializerFeature</span>.<span class="hljs-title class_">WriteNullListAsEmpty</span>);<br></code></pre></td></tr></tbody></table></figure>
 
 <h2 id="8-Fastjson-处理日期"><a href="#8-Fastjson-处理日期" class="headerlink" title="8. Fastjson 处理日期"></a>8. Fastjson 处理日期</h2><p>Fastjson 处理日期的 API 很简单，例如：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">JSON.toJSONStringWithDateFormat(date, "yyyy-MM-dd HH:mm:ss.SSS")</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dns"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dns">JSON.toJSONStringWithDateFormat<span class="hljs-punctuation">(</span>date, <span class="hljs-string">"yyyy-MM-dd HH:mm:ss.SSS"</span><span class="hljs-punctuation">)</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p>使用 ISO-8601 日期格式</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">JSON.toJSONString(obj, SerializerFeature.UseISO8601DateFormat);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dart">JSON.<span class="hljs-title function_">toJSONString</span>(obj, <span class="hljs-title class_">SerializerFeature</span>.<span class="hljs-title class_">UseISO8601DateFormat</span>);<br></code></pre></td></tr></tbody></table></figure>
 
 <p>全局修改日期格式</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">JSON.DEFFAULT_DATE_FORMAT = "yyyy-MM-dd";</span><br><span class="line">JSON.toJSONString(obj, SerializerFeature.WriteDateUseDateFormat);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dart">JSON.DEFFAULT_DATE_FORMAT = <span class="hljs-string">"yyyy-MM-dd"</span>;<br>JSON.<span class="hljs-title function_">toJSONString</span>(obj, <span class="hljs-title class_">SerializerFeature</span>.<span class="hljs-title class_">WriteDateUseDateFormat</span>);<br></code></pre></td></tr></tbody></table></figure>
 
 <p>反序列化能够自动识别如下日期格式：</p>
 <ul>
@@ -447,31 +513,31 @@
 <li>通过 SerializeFilter 定制序列化</li>
 <li>通过 ParseProcess 定制反序列化</li>
 </ul>
-<h3 id="9-2-使用-JSONField配置"><a href="#9-2-使用-JSONField配置" class="headerlink" title="9.2 使用@JSONField配置"></a>9.2 使用 @JSONField 配置</h3><h4 id="1、JSONField-注解介绍"><a href="#1、JSONField-注解介绍" class="headerlink" title="1、JSONField 注解介绍"></a>1、JSONField 注解介绍</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">package com.alibaba.fastjson.annotation;</span><br><span class="line"></span><br><span class="line">public @interface JSONField {</span><br><span class="line">    // 配置序列化和反序列化的顺序，1.1.42版本之后才支持</span><br><span class="line">    int ordinal() default 0;</span><br><span class="line"></span><br><span class="line">     // 指定字段的名称</span><br><span class="line">    String name() default "";</span><br><span class="line"></span><br><span class="line">    // 指定字段的格式，对日期格式有用</span><br><span class="line">    String format() default "";</span><br><span class="line"></span><br><span class="line">    // 是否序列化</span><br><span class="line">    boolean serialize() default true;</span><br><span class="line"></span><br><span class="line">    // 是否反序列化</span><br><span class="line">    boolean deserialize() default true;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="9-2-使用-JSONField配置"><a href="#9-2-使用-JSONField配置" class="headerlink" title="9.2 使用@JSONField配置"></a>9.2 使用 @JSONField 配置</h3><h4 id="1、JSONField-注解介绍"><a href="#1、JSONField-注解介绍" class="headerlink" title="1、JSONField 注解介绍"></a>1、JSONField 注解介绍</h4><figure class="highlight swift"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs swift"><span class="hljs-keyword">package</span> com.<span class="hljs-property">alibaba</span>.<span class="hljs-property">fastjson</span>.<span class="hljs-property">annotation</span>;<br><br><span class="hljs-keyword">public</span> <span class="hljs-meta">@interface</span> <span class="hljs-type">JSONField</span> {<br>    <span class="hljs-comment">// 配置序列化和反序列化的顺序，1.1.42版本之后才支持</span><br>    int <span class="hljs-title function_ invoke__">ordinal</span>() <span class="hljs-keyword">default</span> <span class="hljs-number">0</span>;<br><br>     <span class="hljs-comment">// 指定字段的名称</span><br>    <span class="hljs-type">String</span> <span class="hljs-title function_ invoke__">name</span>() <span class="hljs-keyword">default</span> <span class="hljs-string">""</span>;<br><br>    <span class="hljs-comment">// 指定字段的格式，对日期格式有用</span><br>    <span class="hljs-type">String</span> <span class="hljs-title function_ invoke__">format</span>() <span class="hljs-keyword">default</span> <span class="hljs-string">""</span>;<br><br>    <span class="hljs-comment">// 是否序列化</span><br>    boolean <span class="hljs-title function_ invoke__">serialize</span>() <span class="hljs-keyword">default</span> <span class="hljs-literal">true</span>;<br><br>    <span class="hljs-comment">// 是否反序列化</span><br>    boolean <span class="hljs-title function_ invoke__">deserialize</span>() <span class="hljs-keyword">default</span> <span class="hljs-literal">true</span>;<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="2、JSONField配置方式"><a href="#2、JSONField配置方式" class="headerlink" title="2、JSONField配置方式"></a>2、JSONField 配置方式</h4><p>可以把 @JSONField 配置在字段或者 getter/setter 方法上，例如：</p>
 <p><strong>配置在字段上</strong></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">public class VO {</span><br><span class="line">     @JSONField(name="ID")</span><br><span class="line">     private int id;</span><br><span class="line"></span><br><span class="line">     @JSONField(name="birthday",format="yyyy-MM-dd")</span><br><span class="line">     public Date date;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight perl"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs perl">public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">VO</span> </span>{<br>     <span class="hljs-variable">@JSONField</span>(name=<span class="hljs-string">"ID"</span>)<br>     private <span class="hljs-keyword">int</span> id;<br><br>     <span class="hljs-variable">@JSONField</span>(name=<span class="hljs-string">"birthday"</span>,<span class="hljs-keyword">format</span>=<span class="hljs-string">"yyyy-MM-dd"</span>)<br>     public Date date;<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>配置在 Getter/Setter 上</strong></p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">public class VO {</span><br><span class="line">    private int id;</span><br><span class="line"></span><br><span class="line">    @JSONField(name="ID")</span><br><span class="line">    public int getId() { return id;}</span><br><span class="line"></span><br><span class="line">    @JSONField(name="ID")</span><br><span class="line">    public void setId(int id) {this.id = id;}</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight arduino"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">VO</span> {<br>    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> id;<br><br>    @<span class="hljs-built_in">JSONField</span>(name=<span class="hljs-string">"ID"</span>)<br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-type">int</span> <span class="hljs-title">getId</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> id;}<br><br>    @<span class="hljs-built_in">JSONField</span>(name=<span class="hljs-string">"ID"</span>)<br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-type">void</span> <span class="hljs-title">setId</span><span class="hljs-params">(<span class="hljs-type">int</span> id)</span> </span>{<span class="hljs-keyword">this</span>.id = id;}<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <blockquote>
 <p>注意：若属性是私有的，必须有 set * 方法。否则无法反序列化。</p>
 </blockquote>
 <h4 id="3、使用format配置日期格式化"><a href="#3、使用format配置日期格式化" class="headerlink" title="3、使用format配置日期格式化"></a>3、使用 format 配置日期格式化</h4><p>可以定制化配置各个日期字段的格式化</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">public class A {</span><br><span class="line">     // 配置date序列化和反序列使用yyyyMMdd日期格式</span><br><span class="line">     @JSONField(format="yyyyMMdd")</span><br><span class="line">     public Date date;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight perl"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs perl">public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">A</span> </span>{<br>     // 配置date序列化和反序列使用yyyyMMdd日期格式<br>     <span class="hljs-variable">@JSONField</span>(<span class="hljs-keyword">format</span>=<span class="hljs-string">"yyyyMMdd"</span>)<br>     public Date date;<br>}<br></code></pre></td></tr></tbody></table></figure>
 
-<h4 id="4、使用serialize-deserialize指定字段不序列化"><a href="#4、使用serialize-deserialize指定字段不序列化" class="headerlink" title="4、使用serialize/deserialize指定字段不序列化"></a>4、使用 serialize/deserialize 指定字段不序列化</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">public class A {</span><br><span class="line">      @JSONField(serialize=false)</span><br><span class="line">      public Date date;</span><br><span class="line"> }</span><br><span class="line"></span><br><span class="line"> public class A {</span><br><span class="line">      @JSONField(deserialize=false)</span><br><span class="line">      public Date date;</span><br><span class="line"> }</span><br></pre></td></tr></tbody></table></figure>
+<h4 id="4、使用serialize-deserialize指定字段不序列化"><a href="#4、使用serialize-deserialize指定字段不序列化" class="headerlink" title="4、使用serialize/deserialize指定字段不序列化"></a>4、使用 serialize/deserialize 指定字段不序列化</h4><figure class="highlight perl"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs perl">public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">A</span> </span>{<br>      <span class="hljs-variable">@JSONField</span>(serialize=false)<br>      public Date date;<br> }<br><br> public <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">A</span> </span>{<br>      <span class="hljs-variable">@JSONField</span>(deserialize=false)<br>      public Date date;<br> }<br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="5、使用ordinal指定字段的顺序"><a href="#5、使用ordinal指定字段的顺序" class="headerlink" title="5、使用ordinal指定字段的顺序"></a>5、使用 ordinal 指定字段的顺序</h4><p>缺省 Fastjson 序列化一个 java bean，是根据 fieldName 的字母序进行序列化的，你可以通过 ordinal 指定字段的顺序。这个特性需要 1.1.42 以上版本。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">public static class VO {</span><br><span class="line">    @JSONField(ordinal = 3)</span><br><span class="line">    private int f0;</span><br><span class="line"></span><br><span class="line">    @JSONField(ordinal = 2)</span><br><span class="line">    private int f1;</span><br><span class="line"></span><br><span class="line">    @JSONField(ordinal = 1)</span><br><span class="line">    private int f2;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">VO</span> {<br>    <span class="hljs-meta">@JSONField(ordinal = 3)</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> f0;<br><br>    <span class="hljs-meta">@JSONField(ordinal = 2)</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> f1;<br><br>    <span class="hljs-meta">@JSONField(ordinal = 1)</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> f2;<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="6、使用serializeUsing制定属性的序列化类"><a href="#6、使用serializeUsing制定属性的序列化类" class="headerlink" title="6、使用serializeUsing制定属性的序列化类"></a>6、使用 serializeUsing 制定属性的序列化类</h4><p>在 fastjson 1.2.16 版本之后，JSONField 支持新的定制化配置 serializeUsing，可以单独对某一个类的某个属性定制序列化，比如：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">public static class Model {</span><br><span class="line">    @JSONField(serializeUsing = ModelValueSerializer.class)</span><br><span class="line">    public int value;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">public static class ModelValueSerializer implements ObjectSerializer {</span><br><span class="line">    @Override</span><br><span class="line">    public void write(JSONSerializer serializer, Object object, Object fieldName, Type fieldType,</span><br><span class="line">                      int features) throws IOException {</span><br><span class="line">        Integer value = (Integer) object;</span><br><span class="line">        String text = value + "元";</span><br><span class="line">        serializer.write(text);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs dart">public <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Model</span> </span>{<br>    <span class="hljs-meta">@JSONField</span>(serializeUsing = <span class="hljs-title class_">ModelValueSerializer</span>.<span class="hljs-keyword">class</span>)<br>    public <span class="hljs-built_in">int</span> value;<br>}<br><br>public <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">ModelValueSerializer</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">ObjectSerializer</span> </span>{<br>    <span class="hljs-meta">@Override</span><br>    public <span class="hljs-keyword">void</span> <span class="hljs-title function_">write</span>(<span class="hljs-title class_">JSONSerializer</span> serializer, <span class="hljs-title class_">Object</span> object, <span class="hljs-title class_">Object</span> fieldName, <span class="hljs-title class_">Type</span> fieldType,<br>                      <span class="hljs-built_in">int</span> features) throws <span class="hljs-title class_">IOException</span> {<br>        <span class="hljs-title class_">Integer</span> value = (<span class="hljs-title class_">Integer</span>) object;<br>        <span class="hljs-title class_">String</span> text = value + <span class="hljs-string">"元"</span>;<br>        serializer.<span class="hljs-title function_">write</span>(text);<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>测试代码</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Model model = new Model();</span><br><span class="line">model.value = 100;</span><br><span class="line">String json = JSON.toJSONString(model);</span><br><span class="line">Assert.assertEquals("{\"value\":\"100元\"}", json);</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dns"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dns">Model model = new Model<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>model.value = <span class="hljs-number">100</span><span class="hljs-comment">;</span><br>String json = JSON.toJSONString<span class="hljs-punctuation">(</span>model<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>Assert.assertEquals<span class="hljs-punctuation">(</span><span class="hljs-string">"{<span class="hljs-char escape_">\"</span>value<span class="hljs-char escape_">\"</span>:<span class="hljs-char escape_">\"</span>100元<span class="hljs-char escape_">\"</span>}"</span>, json<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br></code></pre></td></tr></tbody></table></figure>
 
 <h3 id="9-3-使用-JSONType配置"><a href="#9-3-使用-JSONType配置" class="headerlink" title="9.3 使用@JSONType配置"></a>9.3 使用 @JSONType 配置</h3><p>和 JSONField 类似，但 JSONType 配置在类上，而不是 field 或者 getter/setter 方法上。</p>
 <h3 id="9-4通过SerializeFilter定制序列化"><a href="#9-4通过SerializeFilter定制序列化" class="headerlink" title="9.4通过SerializeFilter定制序列化"></a>9.4 通过 SerializeFilter 定制序列化</h3><h4 id="1、简介"><a href="#1、简介" class="headerlink" title="1、简介"></a>1、简介</h4><p>SerializeFilter 是通过编程扩展的方式定制序列化。fastjson 支持 6 种 SerializeFilter，用于不同场景的定制序列化。</p>
@@ -483,46 +549,46 @@
 <li>BeforeFilter 序列化时在最前添加内容</li>
 <li>AfterFilter 序列化时在最后添加内容</li>
 </ul>
-<h4 id="2、PropertyFilter-根据PropertyName和PropertyValue来判断是否序列化"><a href="#2、PropertyFilter-根据PropertyName和PropertyValue来判断是否序列化" class="headerlink" title="2、PropertyFilter 根据PropertyName和PropertyValue来判断是否序列化"></a>2、PropertyFilter 根据 PropertyName 和 PropertyValue 来判断是否序列化</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public interface PropertyFilter extends SerializeFilter {</span><br><span class="line">   boolean apply(Object object, String propertyName, Object propertyValue);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h4 id="2、PropertyFilter-根据PropertyName和PropertyValue来判断是否序列化"><a href="#2、PropertyFilter-根据PropertyName和PropertyValue来判断是否序列化" class="headerlink" title="2、PropertyFilter 根据PropertyName和PropertyValue来判断是否序列化"></a>2、PropertyFilter 根据 PropertyName 和 PropertyValue 来判断是否序列化</h4><figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">PropertyFilter</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">SerializeFilter</span> {<br>   <span class="hljs-built_in">boolean</span> <span class="hljs-title function_">apply</span>(<span class="hljs-title class_">Object</span> <span class="hljs-built_in">object</span>, <span class="hljs-title class_">String</span> propertyName, <span class="hljs-title class_">Object</span> propertyValue);<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>可以通过扩展实现根据 object 或者属性名称或者属性值进行判断是否需要序列化。例如：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">PropertyFilter filter = new PropertyFilter() {</span><br><span class="line"></span><br><span class="line">    public boolean apply(Object source, String name, Object value) {</span><br><span class="line">        if ("id".equals(name)) {</span><br><span class="line">            int id = ((Integer) value).intValue();</span><br><span class="line">            return id &gt;= 100;</span><br><span class="line">        }</span><br><span class="line">        return false;</span><br><span class="line">    }</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line">JSON.toJSONString(obj, filter); // 序列化的时候传入filter</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">PropertyFilter</span> filter = <span class="hljs-keyword">new</span> <span class="hljs-title class_">PropertyFilter</span>() {<br><br>    public boolean <span class="hljs-title function_">apply</span>(<span class="hljs-title class_">Object</span> source, <span class="hljs-title class_">String</span> name, <span class="hljs-title class_">Object</span> value) {<br>        <span class="hljs-keyword">if</span> (<span class="hljs-string">"id"</span>.<span class="hljs-title function_">equals</span>(name)) {<br>            <span class="hljs-built_in">int</span> id = ((<span class="hljs-title class_">Integer</span>) value).<span class="hljs-title function_">intValue</span>();<br>            <span class="hljs-keyword">return</span> id &gt;= <span class="hljs-number">100</span>;<br>        }<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">false</span>;<br>    }<br>};<br><br>JSON.<span class="hljs-title function_">toJSONString</span>(obj, filter); <span class="hljs-comment">// 序列化的时候传入filter</span><br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="3、PropertyPreFilter-根据PropertyName判断是否序列化"><a href="#3、PropertyPreFilter-根据PropertyName判断是否序列化" class="headerlink" title="3、PropertyPreFilter 根据PropertyName判断是否序列化"></a>3、PropertyPreFilter 根据 PropertyName 判断是否序列化</h4><p>和 PropertyFilter 不同只根据 object 和 name 进行判断，在调用 getter 之前，这样避免了 getter 调用可能存在的异常。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public interface PropertyPreFilter extends SerializeFilter {</span><br><span class="line">     boolean apply(JSONSerializer serializer, Object object, String name);</span><br><span class="line"> }</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">PropertyPreFilter</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">SerializeFilter</span> {<br>     <span class="hljs-built_in">boolean</span> <span class="hljs-title function_">apply</span>(<span class="hljs-title class_">JSON</span>Serializer serializer, <span class="hljs-title class_">Object</span> <span class="hljs-built_in">object</span>, <span class="hljs-title class_">String</span> name);<br> }<br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="4、NameFilter-序列化时修改Key"><a href="#4、NameFilter-序列化时修改Key" class="headerlink" title="4、NameFilter 序列化时修改Key"></a>4、NameFilter 序列化时修改 Key</h4><p>如果需要修改 Key,process 返回值则可</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public interface NameFilter extends SerializeFilter {</span><br><span class="line">    String process(Object object, String propertyName, Object propertyValue);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">NameFilter</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">SerializeFilter</span> {<br>    <span class="hljs-title class_">String</span> <span class="hljs-title function_">process</span>(<span class="hljs-title class_">Object</span> <span class="hljs-built_in">object</span>, <span class="hljs-title class_">String</span> propertyName, <span class="hljs-title class_">Object</span> propertyValue);<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>fastjson 内置一个 PascalNameFilter，用于输出将首字符大写的 Pascal 风格。 例如：</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">import com.alibaba.fastjson.serializer.PascalNameFilter;</span><br><span class="line"></span><br><span class="line">Object obj = ...;</span><br><span class="line">String jsonStr = JSON.toJSONString(obj, new PascalNameFilter());</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-keyword">import</span> com.alibaba.fastjson.serializer.<span class="hljs-title class_">PascalNameFilter</span>;<br><br><span class="hljs-title class_">Object</span> obj = ...;<br><span class="hljs-title class_">String</span> jsonStr = JSON.<span class="hljs-title function_">toJSONString</span>(obj, <span class="hljs-keyword">new</span> <span class="hljs-title class_">PascalNameFilter</span>());<br></code></pre></td></tr></tbody></table></figure>
 
-<h4 id="5、ValueFilter-序列化时修改Value"><a href="#5、ValueFilter-序列化时修改Value" class="headerlink" title="5、ValueFilter 序列化时修改Value"></a>5、ValueFilter 序列化时修改 Value</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">public interface ValueFilter extends SerializeFilter {</span><br><span class="line">  Object process(Object object, String propertyName, Object propertyValue);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h4 id="5、ValueFilter-序列化时修改Value"><a href="#5、ValueFilter-序列化时修改Value" class="headerlink" title="5、ValueFilter 序列化时修改Value"></a>5、ValueFilter 序列化时修改 Value</h4><figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">ValueFilter</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">SerializeFilter</span> {<br>  <span class="hljs-title class_">Object</span> <span class="hljs-title function_">process</span>(<span class="hljs-title class_">Object</span> <span class="hljs-built_in">object</span>, <span class="hljs-title class_">String</span> propertyName, <span class="hljs-title class_">Object</span> propertyValue);<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="6、BeforeFilter-序列化时在最前添加内容"><a href="#6、BeforeFilter-序列化时在最前添加内容" class="headerlink" title="6、BeforeFilter 序列化时在最前添加内容"></a>6、BeforeFilter 序列化时在最前添加内容</h4><p>在序列化对象的所有属性之前执行某些操作，例如调用 writeKeyValue 添加内容</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">public abstract class BeforeFilter implements SerializeFilter {</span><br><span class="line">   protected final void writeKeyValue(String key, Object value) { ... }</span><br><span class="line">    // 需要实现的抽象方法，在实现中调用writeKeyValue添加内容</span><br><span class="line">    public abstract void writeBefore(Object object);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs typescript"><span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">BeforeFilter</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">SerializeFilter</span> {<br>   <span class="hljs-keyword">protected</span> final <span class="hljs-built_in">void</span> <span class="hljs-title function_">writeKeyValue</span>(<span class="hljs-params"><span class="hljs-title class_">String</span> key, <span class="hljs-title class_">Object</span> value</span>) { ... }<br>    <span class="hljs-comment">// 需要实现的抽象方法，在实现中调用writeKeyValue添加内容</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-built_in">void</span> <span class="hljs-title function_">writeBefore</span>(<span class="hljs-title class_">Object</span> <span class="hljs-built_in">object</span>);<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <h4 id="7、AfterFilter-序列化时在最后添加内容"><a href="#7、AfterFilter-序列化时在最后添加内容" class="headerlink" title="7、AfterFilter 序列化时在最后添加内容"></a>7、AfterFilter 序列化时在最后添加内容</h4><p>在序列化对象的所有属性之后执行某些操作，例如调用 writeKeyValue 添加内容</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"> public abstract class AfterFilter implements SerializeFilter {</span><br><span class="line">  protected final void writeKeyValue(String key, Object value) { ... }</span><br><span class="line">    // 需要实现的抽象方法，在实现中调用writeKeyValue添加内容</span><br><span class="line">    public abstract void writeAfter(Object object);</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight typescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs typescript"> <span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AfterFilter</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">SerializeFilter</span> {<br>  <span class="hljs-keyword">protected</span> final <span class="hljs-built_in">void</span> <span class="hljs-title function_">writeKeyValue</span>(<span class="hljs-params"><span class="hljs-title class_">String</span> key, <span class="hljs-title class_">Object</span> value</span>) { ... }<br>    <span class="hljs-comment">// 需要实现的抽象方法，在实现中调用writeKeyValue添加内容</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">abstract</span> <span class="hljs-built_in">void</span> <span class="hljs-title function_">writeAfter</span>(<span class="hljs-title class_">Object</span> <span class="hljs-built_in">object</span>);<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <h3 id="9-5-通过ParseProcess定制反序列化"><a href="#9-5-通过ParseProcess定制反序列化" class="headerlink" title="9.5 通过ParseProcess定制反序列化"></a>9.5 通过 ParseProcess 定制反序列化</h3><h4 id="1、简介-1"><a href="#1、简介-1" class="headerlink" title="1、简介"></a>1、简介</h4><p>ParseProcess 是编程扩展定制反序列化的接口。fastjson 支持如下 ParseProcess：</p>
 <ul>
 <li>ExtraProcessor 用于处理多余的字段</li>
 <li>ExtraTypeProvider 用于处理多余字段时提供类型信息</li>
 </ul>
-<h4 id="2、使用ExtraProcessor-处理多余字段"><a href="#2、使用ExtraProcessor-处理多余字段" class="headerlink" title="2、使用ExtraProcessor 处理多余字段"></a>2、使用 ExtraProcessor 处理多余字段</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">public static class VO {</span><br><span class="line">    private int id;</span><br><span class="line">    private Map&lt;String, Object&gt; attributes = new HashMap&lt;String, Object&gt;();</span><br><span class="line">    public int getId() { return id; }</span><br><span class="line">    public void setId(int id) { this.id = id;}</span><br><span class="line">    public Map&lt;String, Object&gt; getAttributes() { return attributes;}</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">ExtraProcessor processor = new ExtraProcessor() {</span><br><span class="line">    public void processExtra(Object object, String key, Object value) {</span><br><span class="line">        VO vo = (VO) object;</span><br><span class="line">        vo.getAttributes().put(key, value);</span><br><span class="line">    }</span><br><span class="line">};</span><br><span class="line"></span><br><span class="line">VO vo = JSON.parseObject("{\"id\":123,\"name\":\"abc\"}", VO.class, processor);</span><br><span class="line">Assert.assertEquals(123, vo.getId());</span><br><span class="line">Assert.assertEquals("abc", vo.getAttributes().get("name"));</span><br></pre></td></tr></tbody></table></figure>
+<h4 id="2、使用ExtraProcessor-处理多余字段"><a href="#2、使用ExtraProcessor-处理多余字段" class="headerlink" title="2、使用ExtraProcessor 处理多余字段"></a>2、使用 ExtraProcessor 处理多余字段</h4><figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs dart">public <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">VO</span> </span>{<br>    private <span class="hljs-built_in">int</span> id;<br>    private <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">String</span>, <span class="hljs-title class_">Object</span>&gt; attributes = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;<span class="hljs-title class_">String</span>, <span class="hljs-title class_">Object</span>&gt;();<br>    public <span class="hljs-built_in">int</span> <span class="hljs-title function_">getId</span>() { <span class="hljs-keyword">return</span> id; }<br>    public <span class="hljs-keyword">void</span> <span class="hljs-title function_">setId</span>(<span class="hljs-built_in">int</span> id) { <span class="hljs-keyword">this</span>.id = id;}<br>    public <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">String</span>, <span class="hljs-title class_">Object</span>&gt; <span class="hljs-title function_">getAttributes</span>() { <span class="hljs-keyword">return</span> attributes;}<br>}<br><br><span class="hljs-title class_">ExtraProcessor</span> processor = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ExtraProcessor</span>() {<br>    public <span class="hljs-keyword">void</span> <span class="hljs-title function_">processExtra</span>(<span class="hljs-title class_">Object</span> object, <span class="hljs-title class_">String</span> key, <span class="hljs-title class_">Object</span> value) {<br>        VO vo = (VO) object;<br>        vo.<span class="hljs-title function_">getAttributes</span>().<span class="hljs-title function_">put</span>(key, value);<br>    }<br>};<br><br>VO vo = JSON.<span class="hljs-title function_">parseObject</span>(<span class="hljs-string">"{\"id\":123,\"name\":\"abc\"}"</span>, VO.<span class="hljs-keyword">class</span>, processor);<br><span class="hljs-title class_">Assert</span>.<span class="hljs-title function_">assertEquals</span>(<span class="hljs-number">123</span>, vo.<span class="hljs-title function_">getId</span>());<br><span class="hljs-title class_">Assert</span>.<span class="hljs-title function_">assertEquals</span>(<span class="hljs-string">"abc"</span>, vo.<span class="hljs-title function_">getAttributes</span>().<span class="hljs-title function_">get</span>(<span class="hljs-string">"name"</span>));<br></code></pre></td></tr></tbody></table></figure>
 
-<h4 id="3、使用ExtraTypeProvider-为多余的字段提供类型"><a href="#3、使用ExtraTypeProvider-为多余的字段提供类型" class="headerlink" title="3、使用ExtraTypeProvider 为多余的字段提供类型"></a>3、使用 ExtraTypeProvider 为多余的字段提供类型</h4><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line">public static class VO {</span><br><span class="line">    private int id;</span><br><span class="line">    private Map&lt;String, Object&gt; attributes = new HashMap&lt;String, Object&gt;();</span><br><span class="line">    public int getId() { return id; }</span><br><span class="line">    public void setId(int id) { this.id = id;}</span><br><span class="line">    public Map&lt;String, Object&gt; getAttributes() { return attributes;}</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line">class MyExtraProcessor implements ExtraProcessor, ExtraTypeProvider {</span><br><span class="line">    public void processExtra(Object object, String key, Object value) {</span><br><span class="line">        VO vo = (VO) object;</span><br><span class="line">        vo.getAttributes().put(key, value);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    public Type getExtraType(Object object, String key) {</span><br><span class="line">        if ("value".equals(key)) {</span><br><span class="line">            return int.class;</span><br><span class="line">        }</span><br><span class="line">        return null;</span><br><span class="line">    }</span><br><span class="line">};</span><br><span class="line">ExtraProcessor processor = new MyExtraProcessor();</span><br><span class="line"></span><br><span class="line">VO vo = JSON.parseObject("{\"id\":123,\"value\":\"123456\"}", VO.class, processor);</span><br><span class="line">Assert.assertEquals(123, vo.getId());</span><br><span class="line">Assert.assertEquals(123456, vo.getAttributes().get("value")); // value本应该是字符串类型的，通过getExtraType的处理变成Integer类型了。</span><br></pre></td></tr></tbody></table></figure>
+<h4 id="3、使用ExtraTypeProvider-为多余的字段提供类型"><a href="#3、使用ExtraTypeProvider-为多余的字段提供类型" class="headerlink" title="3、使用ExtraTypeProvider 为多余的字段提供类型"></a>3、使用 ExtraTypeProvider 为多余的字段提供类型</h4><figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs dart">public <span class="hljs-keyword">static</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">VO</span> </span>{<br>    private <span class="hljs-built_in">int</span> id;<br>    private <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">String</span>, <span class="hljs-title class_">Object</span>&gt; attributes = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;<span class="hljs-title class_">String</span>, <span class="hljs-title class_">Object</span>&gt;();<br>    public <span class="hljs-built_in">int</span> <span class="hljs-title function_">getId</span>() { <span class="hljs-keyword">return</span> id; }<br>    public <span class="hljs-keyword">void</span> <span class="hljs-title function_">setId</span>(<span class="hljs-built_in">int</span> id) { <span class="hljs-keyword">this</span>.id = id;}<br>    public <span class="hljs-title class_">Map</span>&lt;<span class="hljs-title class_">String</span>, <span class="hljs-title class_">Object</span>&gt; <span class="hljs-title function_">getAttributes</span>() { <span class="hljs-keyword">return</span> attributes;}<br>}<br><br><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MyExtraProcessor</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">ExtraProcessor</span>, <span class="hljs-title">ExtraTypeProvider</span> </span>{<br>    public <span class="hljs-keyword">void</span> <span class="hljs-title function_">processExtra</span>(<span class="hljs-title class_">Object</span> object, <span class="hljs-title class_">String</span> key, <span class="hljs-title class_">Object</span> value) {<br>        VO vo = (VO) object;<br>        vo.<span class="hljs-title function_">getAttributes</span>().<span class="hljs-title function_">put</span>(key, value);<br>    }<br><br>    public <span class="hljs-title class_">Type</span> <span class="hljs-title function_">getExtraType</span>(<span class="hljs-title class_">Object</span> object, <span class="hljs-title class_">String</span> key) {<br>        <span class="hljs-keyword">if</span> (<span class="hljs-string">"value"</span>.<span class="hljs-title function_">equals</span>(key)) {<br>            <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>.<span class="hljs-keyword">class</span>;<br>        }<br>        <span class="hljs-keyword">return</span> <span class="hljs-keyword">null</span>;<br>    }<br>};<br><span class="hljs-title class_">ExtraProcessor</span> processor = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MyExtraProcessor</span>();<br><br>VO vo = JSON.<span class="hljs-title function_">parseObject</span>(<span class="hljs-string">"{\"id\":123,\"value\":\"123456\"}"</span>, VO.<span class="hljs-keyword">class</span>, processor);<br><span class="hljs-title class_">Assert</span>.<span class="hljs-title function_">assertEquals</span>(<span class="hljs-number">123</span>, vo.<span class="hljs-title function_">getId</span>());<br><span class="hljs-title class_">Assert</span>.<span class="hljs-title function_">assertEquals</span>(<span class="hljs-number">123456</span>, vo.<span class="hljs-title function_">getAttributes</span>().<span class="hljs-title function_">get</span>(<span class="hljs-string">"value"</span>)); <span class="hljs-comment">// value本应该是字符串类型的，通过getExtraType的处理变成Integer类型了。</span><br></code></pre></td></tr></tbody></table></figure>
 
 <h2 id="10-在-Spring-MVC-中集成-Fastjson"><a href="#10-在-Spring-MVC-中集成-Fastjson" class="headerlink" title="10. 在 Spring MVC 中集成 Fastjson"></a>10. 在 Spring MVC 中集成 Fastjson</h2><p>如果你使用 Spring MVC 来构建 Web 应用并对性能有较高的要求的话，可以使用 Fastjson 提供的 FastJsonHttpMessageConverter 来替换 Spring MVC 默认的 HttpMessageConverter 以提高 @RestController @ResponseBody @RequestBody 注解的 JSON 序列化速度。下面是配置方式，非常简单。</p>
 <p><strong>XML 式</strong><br>如果是使用 XML 的方式配置 Spring MVC 的话，只需在 Spring MVC 的 XML 配置文件中加入下面配置即可</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&lt;mvc:annotation-driven&gt;</span><br><span class="line">    &lt;mvc:message-converters&gt;</span><br><span class="line">        &lt;bean class="com.alibaba.fastjson.support.spring.FastJsonHttpMessageConverter"/&gt;      </span><br><span class="line">    &lt;/mvc:message-converters&gt;</span><br><span class="line">&lt;/mvc:annotation-driven&gt;</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">mvc:annotation-driven</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">mvc:message-converters</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.spring.FastJsonHttpMessageConverter"</span>/&gt;</span>      <br>    <span class="hljs-tag">&lt;/<span class="hljs-name">mvc:message-converters</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">mvc:annotation-driven</span>&gt;</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p>通常默认配置已经可以满足大部分使用场景，如果你想对它进行自定义配置的话，你可以添加 FastJsonConfig Bean。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&lt;mvc:annotation-driven&gt;</span><br><span class="line">    &lt;mvc:message-converters&gt;</span><br><span class="line">        &lt;bean class="com.alibaba.fastjson.support.spring.FastJsonHttpMessageConverter"&gt;</span><br><span class="line">            &lt;property name="fastJsonConfig" ref="fastJsonConfig"/&gt;</span><br><span class="line">        &lt;/bean&gt;</span><br><span class="line">    &lt;/mvc:message-converters&gt;</span><br><span class="line">&lt;/mvc:annotation-driven&gt;</span><br><span class="line"></span><br><span class="line">&lt;bean id="fastJsonConfig" class="com.alibaba.fastjson.support.config.FastJsonConfig"&gt;</span><br><span class="line">    &lt;!--   自定义配置...   --&gt;</span><br><span class="line">&lt;/bean&gt;</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">mvc:annotation-driven</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">mvc:message-converters</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.spring.FastJsonHttpMessageConverter"</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"fastJsonConfig"</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">"fastJsonConfig"</span>/&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">bean</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">mvc:message-converters</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">mvc:annotation-driven</span>&gt;</span><br><br><span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"fastJsonConfig"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.config.FastJsonConfig"</span>&gt;</span><br>    <span class="hljs-comment">&lt;!--   自定义配置...   --&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">bean</span>&gt;</span><br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>编程式</strong><br>如果是使用编程的方式（通常是基于 Spring Boot 项目）配置 Spring MVC 的话只需继承&nbsp;<code>WebMvcConfigurerAdapter</code>覆写<code>configureMessageConverters</code>方法即可，就像下面这样。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">@Configuration</span><br><span class="line">public class WebMvcConfigurer extends WebMvcConfigurerAdapter {</span><br><span class="line">    @Override</span><br><span class="line">    public void configureMessageConverters(List&lt;HttpMessageConverter&lt;?&gt;&gt; converters) {</span><br><span class="line">        FastJsonHttpMessageConverter converter = new FastJsonHttpMessageConverter();</span><br><span class="line">        //自定义配置...</span><br><span class="line">        //FastJsonConfig config = new FastJsonConfig();</span><br><span class="line">        //config.set ...</span><br><span class="line">        //converter.setFastJsonConfig(config);</span><br><span class="line">        converters.add(0, converter);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight gml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs gml">@Configuration<br>public class WebMvcConfigurer extends WebMvcConfigurerAdapter {<br>    @Override<br>    public void <span class="hljs-title function_ invoke__">configureMessageConverters</span>(List&lt;HttpMessageConverter&lt;?&gt;&gt; converters) {<br>        FastJsonHttpMessageConverter converter = <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">FastJsonHttpMessageConverter</span>();<br>        //自定义配置...<br>        //FastJsonConfig config = <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">FastJsonConfig</span>();<br>        //config.<span class="hljs-property">set</span> ...<br>        //converter.<span class="hljs-title function_ invoke__">setFastJsonConfig</span>(config);<br>        converters.<span class="hljs-title function_ invoke__">add</span>(<span class="hljs-number">0</span>, converter);<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <blockquote>
 <p><strong>注意</strong>：<br>**1、** 如果你使用的 Fastjson 版本小于 1.2.36 的话 (强烈建议使用最新版本)，在与 Spring MVC 4.X 版本集成时需使用 FastJsonHttpMessageConverter4。</p>
@@ -530,121 +596,452 @@
 </blockquote>
 <h2 id="11-在-Spring-Data-Redis-中集成-Fastjson"><a href="#11-在-Spring-Data-Redis-中集成-Fastjson" class="headerlink" title="11. 在 Spring Data Redis 中集成 Fastjson"></a>11. 在 Spring Data Redis 中集成 Fastjson</h2><p>通常我们在 Spring 中使用 Redis 是通过 Spring Data Redis 提供的 RedisTemplate 来进行的，如果你准备使用 JSON 作为对象序列 / 反序列化的方式并对序列化速度有较高的要求的话，建议使用 Fastjson 提供的&nbsp;<code>GenericFastJsonRedisSerializer</code>&nbsp;或&nbsp;<code>FastJsonRedisSerializer</code>&nbsp;作为 RedisTemplate 的 RedisSerializer。下面是配置方式，非常简单。</p>
 <p><strong>XML 式</strong><br>如果是使用 XML 的方式配置 Spring Data Redis 的话，只需将 RedisTemplate 中的 Serializer 替换为 GenericFastJsonRedisSerializer 即可。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;bean id="redisTemplate" class="org.springframework.data.redis.core.RedisTemplate"&gt;</span><br><span class="line">    &lt;property name="connectionFactory" ref="jedisConnectionFactory"/&gt;</span><br><span class="line">    &lt;property name="defaultSerializer"&gt;</span><br><span class="line">        &lt;bean class="com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"/&gt;</span><br><span class="line">    &lt;/property&gt;</span><br><span class="line">&lt;/bean&gt;</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight applescript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs applescript">&lt;bean <span class="hljs-built_in">id</span>=<span class="hljs-string">"redisTemplate"</span> <span class="hljs-built_in">class</span>=<span class="hljs-string">"org.springframework.data.redis.core.RedisTemplate"</span>&gt;<br>    &lt;<span class="hljs-keyword">property</span> <span class="hljs-built_in">name</span>=<span class="hljs-string">"connectionFactory"</span> <span class="hljs-keyword">ref</span>=<span class="hljs-string">"jedisConnectionFactory"</span>/&gt;<br>    &lt;<span class="hljs-keyword">property</span> <span class="hljs-built_in">name</span>=<span class="hljs-string">"defaultSerializer"</span>&gt;<br>        &lt;bean <span class="hljs-built_in">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"</span>/&gt;<br>    &lt;/<span class="hljs-keyword">property</span>&gt;<br>&lt;/bean&gt;<br></code></pre></td></tr></tbody></table></figure>
 
 <p>下面是完整的 Spring 集成 Redis 配置供参考。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">&lt;!-- Redis 连接池配置(可选) --&gt;</span><br><span class="line">&lt;bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig"&gt;</span><br><span class="line">    &lt;property name="maxTotal" value="${redis.pool.maxActive}"/&gt;</span><br><span class="line">    &lt;property name="maxIdle" value="${redis.pool.maxIdle}"/&gt;</span><br><span class="line">    &lt;property name="maxWaitMillis" value="${redis.pool.maxWait}"/&gt;</span><br><span class="line">    &lt;property name="testOnBorrow" value="${redis.pool.testOnBorrow}"/&gt;</span><br><span class="line">     &lt;!-- 更多连接池配置...--&gt;</span><br><span class="line">&lt;/bean&gt;</span><br><span class="line">&lt;!-- Redis 连接工厂配置 --&gt;</span><br><span class="line">&lt;bean id="jedisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory"&gt;</span><br><span class="line">    &lt;!--设置连接池配置，不设置的话会使用默认的连接池配置，若想禁用连接池可设置 usePool = false --&gt;   </span><br><span class="line">    &lt;property name="poolConfig" ref="jedisPoolConfig" /&gt;  </span><br><span class="line">    &lt;property name="hostName" value="${host}"/&gt;</span><br><span class="line">    &lt;property name="port" value="${port}"/&gt;</span><br><span class="line">    &lt;property name="password" value="${password}"/&gt;</span><br><span class="line">    &lt;property name="database" value="${database}"/&gt;</span><br><span class="line">    &lt;!-- 更多连接工厂配置...--&gt;</span><br><span class="line">&lt;/bean&gt;</span><br><span class="line">&lt;!-- RedisTemplate 配置 --&gt;</span><br><span class="line">&lt;bean id="redisTemplate" class="org.springframework.data.redis.core.RedisTemplate"&gt;</span><br><span class="line">    &lt;!-- 设置 Redis 连接工厂--&gt;</span><br><span class="line">    &lt;property name="connectionFactory" ref="jedisConnectionFactory"/&gt;</span><br><span class="line">    &lt;!-- 设置默认 Serializer ，包含 keySerializer &amp; valueSerializer --&gt;</span><br><span class="line">    &lt;property name="defaultSerializer"&gt;</span><br><span class="line">        &lt;bean class="com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"/&gt;</span><br><span class="line">    &lt;/property&gt;</span><br><span class="line">    &lt;!-- 单独设置 keySerializer --&gt;</span><br><span class="line">    &lt;property name="keySerializer"&gt;</span><br><span class="line">        &lt;bean class="com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"/&gt;</span><br><span class="line">    &lt;/property&gt;</span><br><span class="line">    &lt;!-- 单独设置 valueSerializer --&gt;</span><br><span class="line">    &lt;property name="valueSerializer"&gt;</span><br><span class="line">        &lt;bean class="com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"/&gt;</span><br><span class="line">    &lt;/property&gt;</span><br><span class="line">&lt;/bean&gt;</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dust"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><code class="hljs dust"><span class="language-xml"><span class="hljs-comment">&lt;!-- Redis 连接池配置(可选) --&gt;</span></span><br><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"jedisPoolConfig"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"redis.clients.jedis.JedisPoolConfig"</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"maxTotal"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{redis.pool.maxActive}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"maxIdle"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{redis.pool.maxIdle}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"maxWaitMillis"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{redis.pool.maxWait}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"testOnBorrow"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{redis.pool.testOnBorrow}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">     <span class="hljs-comment">&lt;!-- 更多连接池配置...--&gt;</span></span><br><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">bean</span>&gt;</span></span><br><span class="language-xml"><span class="hljs-comment">&lt;!-- Redis 连接工厂配置 --&gt;</span></span><br><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"jedisConnectionFactory"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"org.springframework.data.redis.connection.jedis.JedisConnectionFactory"</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-comment">&lt;!--设置连接池配置，不设置的话会使用默认的连接池配置，若想禁用连接池可设置 usePool = false --&gt;</span>   </span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"poolConfig"</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">"jedisPoolConfig"</span> /&gt;</span>  </span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"hostName"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{host}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"port"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{port}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"password"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{password}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"database"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"$</span></span></span><span class="hljs-template-variable">{database}</span><span class="language-xml"><span class="hljs-tag"><span class="hljs-string">"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-comment">&lt;!-- 更多连接工厂配置...--&gt;</span></span><br><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">bean</span>&gt;</span></span><br><span class="language-xml"><span class="hljs-comment">&lt;!-- RedisTemplate 配置 --&gt;</span></span><br><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"redisTemplate"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"org.springframework.data.redis.core.RedisTemplate"</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-comment">&lt;!-- 设置 Redis 连接工厂--&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"connectionFactory"</span> <span class="hljs-attr">ref</span>=<span class="hljs-string">"jedisConnectionFactory"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-comment">&lt;!-- 设置默认 Serializer ，包含 keySerializer &amp; valueSerializer --&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"defaultSerializer"</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-comment">&lt;!-- 单独设置 keySerializer --&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"keySerializer"</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span></span><br><span class="language-xml">    <span class="hljs-comment">&lt;!-- 单独设置 valueSerializer --&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"valueSerializer"</span>&gt;</span></span><br><span class="language-xml">        <span class="hljs-tag">&lt;<span class="hljs-name">bean</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"com.alibaba.fastjson.support.spring.GenericFastJsonRedisSerializer"</span>/&gt;</span></span><br><span class="language-xml">    <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span></span><br><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">bean</span>&gt;</span></span><br></code></pre></td></tr></tbody></table></figure>
 
 <p><strong>编程式</strong></p>
 <p>如果是使用编程的方式（通常是基于 Spring Boot 项目）配置 RedisTemplate 的话只需在你的配置类 (被 @Configuration 注解修饰的类) 中显式创建 RedisTemplate Bean，设置 Serializer 即可。</p>
-<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">@Bean</span><br><span class="line">public RedisTemplate redisTemplate(RedisConnectionFactory redisConnectionFactory) {</span><br><span class="line">    RedisTemplate redisTemplate = new RedisTemplate();</span><br><span class="line">    redisTemplate.setConnectionFactory(redisConnectionFactory);</span><br><span class="line"></span><br><span class="line">    GenericFastJsonRedisSerializer fastJsonRedisSerializer = new GenericFastJsonRedisSerializer();</span><br><span class="line">    redisTemplate.setDefaultSerializer(fastJsonRedisSerializer);//设置默认的Serialize，包含 keySerializer &amp; valueSerializer</span><br><span class="line"></span><br><span class="line">    //redisTemplate.setKeySerializer(fastJsonRedisSerializer);//单独设置keySerializer</span><br><span class="line">    //redisTemplate.setValueSerializer(fastJsonRedisSerializer);//单独设置valueSerializer</span><br><span class="line">    return redisTemplate;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<figure class="highlight dart"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-meta">@Bean</span><br>public <span class="hljs-title class_">RedisTemplate</span> <span class="hljs-title function_">redisTemplate</span>(<span class="hljs-title class_">RedisConnectionFactory</span> redisConnectionFactory) {<br>    <span class="hljs-title class_">RedisTemplate</span> redisTemplate = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RedisTemplate</span>();<br>    redisTemplate.<span class="hljs-title function_">setConnectionFactory</span>(redisConnectionFactory);<br><br>    <span class="hljs-title class_">GenericFastJsonRedisSerializer</span> fastJsonRedisSerializer = <span class="hljs-keyword">new</span> <span class="hljs-title class_">GenericFastJsonRedisSerializer</span>();<br>    redisTemplate.<span class="hljs-title function_">setDefaultSerializer</span>(fastJsonRedisSerializer);<span class="hljs-comment">//设置默认的Serialize，包含 keySerializer &amp; valueSerializer</span><br><br>    <span class="hljs-comment">//redisTemplate.setKeySerializer(fastJsonRedisSerializer);//单独设置keySerializer</span><br>    <span class="hljs-comment">//redisTemplate.setValueSerializer(fastJsonRedisSerializer);//单独设置valueSerializer</span><br>    <span class="hljs-keyword">return</span> redisTemplate;<br>}<br></code></pre></td></tr></tbody></table></figure>
 
 <p>通常使用&nbsp;<code>GenericFastJsonRedisSerializer</code>&nbsp;即可满足大部分场景，如果你想定义特定类型专用的 RedisTemplate 可以使用&nbsp;<code>FastJsonRedisSerializer</code>来代替&nbsp;<code>GenericFastJsonRedisSerializer</code>，配置是类似的。</p>
 <p>参考：<a target="_blank" rel="noopener" href="https://github.com/alibaba/fastjson/wiki">https://github.com/alibaba/fastjson/wiki</a><br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/jajian/p/10051901.html">https://www.cnblogs.com/jajian/p/10051901.html</a></p>
 
-    </div>
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
 
+<span class="category-chains">
+  
+  
     
-    
-    
-
-    <footer class="post-footer">
-
+      <span class="category-chain">
         
+  <a href="/categories/JSON/" class="category-chain-item">JSON</a>
+  
+  
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="prev" title="MyBatis 中 #和 $ 的区别">
-                  <i class="fa fa-angle-left"></i> MyBatis 中 #和 $ 的区别
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/" rel="next" title="Lombok 常用注解">
-                  Lombok 常用注解 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
-</div>
-
-
-
-
-
-
-    <div class="comments gitalk-container"></div>
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Zong</span>
-  </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="站点总字数">139k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">7:42</span>
-  </span>
-</div>
-<div class="busuanzi-count">
-    <span class="post-meta-item" id="busuanzi_container_site_uv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
       </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
-  </div>
+    
+  
+</span>
 
     </div>
-  </footer>
+  
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2019/07/21/Lombok/Lombok%E5%B8%B8%E7%94%A8%E6%B3%A8%E8%A7%A3/" title="Lombok 常用注解">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Lombok 常用注解</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2019/05/23/MyBatis/MyBatis%E4%B8%AD#%E5%92%8C$%E7%9A%84%E5%8C%BA%E5%88%AB/" title="MyBatis 中 #和 $ 的区别">
+                        <span class="hidden-mobile">MyBatis 中 #和 $ 的区别</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"73066bdec38692537c94","clientSecret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","repo":"zkzong.github.io","owner":"zkzong","admin":["zkzong"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":true,"createIssueManually":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"},
+          {
+            id: 'f32f659e08598fdc035532c9ae09458f'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
   </div>
-  <div class="back-to-top" role="button" aria-label="返回顶部">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-  <div class="reading-progress-bar"></div>
+</div>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.css" integrity="sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U=" crossorigin="anonymous">
+    
 
-<script class="next-config" data-name="gitalk" type="application/json">{"enable":true,"github_id":"zkzong","repo":"zkzong.github.io","client_id":"73066bdec38692537c94","client_secret":"b1e5d41ba29fae3ae6eaae2b7920971f33730a9f","admin_user":"zkzong","distraction_free_mode":true,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","language":null,"body":null,"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/gitalk.min.js","integrity":"sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="},"path_md5":"649353dfade0a031818a54c68b2e16d6"}</script>
-<script src="/js/third-party/comments/gitalk.js" defer></script>
+    
+  </main>
 
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
 </body>
 </html>
